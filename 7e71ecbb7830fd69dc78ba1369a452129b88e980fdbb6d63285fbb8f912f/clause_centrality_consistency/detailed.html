@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Do short and long recalls agree on what matters?</title>
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js" charset="utf-8"></script>
+  <style>
+    :root {
+      --ink: #1a2332;
+      --muted: #5a6577;
+      --line: #d8dee8;
+      --bg: #f7f8fa;
+      --card: #fff;
+      --accent: #1f4e79;
+      --soft: #eef2f7;
+      --ok: #1e7a46;
+      --info: #2c6eaa;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.55;
+    }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 1.5rem 1.1rem 3rem; }
+    h1, h2, h3 {
+      font-family: system-ui, -apple-system, sans-serif;
+      font-weight: 600;
+      line-height: 1.25;
+    }
+    h1 { font-size: clamp(1.45rem, 3vw, 1.9rem); margin: 0 0 .75rem; }
+    h2 { font-size: 1.25rem; margin: 2rem 0 .65rem; padding-top: .5rem; border-top: 1px solid var(--line); }
+    h3 { font-size: 1.02rem; margin: 1.1rem 0 .45rem; }
+    p { margin: .55rem 0; }
+    .muted { color: var(--muted); font-size: .95rem; }
+    .nav { font-family: system-ui, sans-serif; font-size: .85rem; margin-bottom: 1rem; }
+    .nav a { color: var(--accent); }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 1rem 1.1rem;
+      margin: 1rem 0;
+    }
+    .card h3 { margin-top: 0; }
+    .callout {
+      background: #eaf3fb;
+      border: 1px solid #c5daf0;
+      border-left: 4px solid var(--info);
+      border-radius: 6px;
+      padding: .9rem 1rem;
+      margin: 1rem 0;
+    }
+    .callout strong { display: block; font-family: system-ui, sans-serif; margin-bottom: .35rem; }
+    .pills { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1rem 0 .4rem; }
+    .pill {
+      font-family: system-ui, sans-serif;
+      font-size: .85rem;
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--ink);
+      border-radius: 999px;
+      padding: .35rem .85rem;
+      cursor: pointer;
+    }
+    .pill.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: .75rem;
+      margin: 1rem 0;
+    }
+    .stat {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: .75rem .9rem;
+    }
+    .stat .v {
+      font-family: system-ui, sans-serif;
+      font-size: 1.35rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+    .stat.ok .v { color: var(--ok); }
+    .stat .l {
+      font-family: system-ui, sans-serif;
+      font-size: .72rem;
+      text-transform: uppercase;
+      letter-spacing: .03em;
+      color: var(--muted);
+      margin-top: .2rem;
+    }
+    .grid2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+    @media (max-width: 820px) { .grid2 { grid-template-columns: 1fr; } }
+    .plot { width: 100%; min-height: 240px; margin: .4rem 0 .6rem; }
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      font-size: .88rem;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--card);
+    }
+    th, td {
+      border-bottom: 1px solid var(--line);
+      padding: .4rem .55rem;
+      text-align: left;
+    }
+    th {
+      font-size: .72rem;
+      text-transform: uppercase;
+      letter-spacing: .03em;
+      color: var(--muted);
+      background: var(--soft);
+    }
+    td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+    tr.info td { background: #f0f7fc; }
+    .heatmap td.cell {
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+      font-weight: 500;
+    }
+    details {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: .7rem 1rem;
+      margin: 1rem 0;
+    }
+    details summary {
+      font-family: system-ui, sans-serif;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .scroll { overflow-x: auto; }
+    footer {
+      margin-top: 2.5rem;
+      color: var(--muted);
+      font-size: .85rem;
+      font-family: system-ui, sans-serif;
+    }
+    code { background: #f0f0f0; padding: .05rem .3rem; border-radius: 3px; font-size: .9em; }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <p class="nav"><a href="index.html">← Compact report</a></p>
+
+  <h1>Do short and long recalls agree on what matters?</h1>
+  <p>
+    When people (or language models) retell a story, some parts come up again and again.
+    Those repeated parts look “central” or important. This report asks a simple question:
+    if someone gives a short retelling instead of a long one, do we still find the same
+    important parts?
+  </p>
+  <p>
+    We also ask whether four large language models (LLMs) find the same important parts as
+    humans — and whether that agreement changes when the retelling is short or long.
+  </p>
+
+  <div class="card">
+    <h3>Introduction — what this study does</h3>
+    <p>
+      We work with <span id="n_stories"></span> autobiographical stories. For each story we have
+      human free recalls and model “emulation” recalls from gpt-4o, llama-4-maverick-17b,
+      deepseek, and gpt-oss-120b. Together that is <span id="n_recalls"></span> recalls. Each
+      recall is broken into short clauses, and each clause is mapped back to one or more
+      segments of the original story.
+    </p>
+    <p><strong>Importance (centrality).</strong> For each story segment we compute p-caught:
+      the share of recalls that mention that segment at least once. A high p-caught means many
+      people (or models) “catch” that part. Ranking segments by p-caught is our map of what
+      feels central in the story.</p>
+    <p><strong>Length.</strong> We measure length mainly by how many clauses a recall has
+      (n_clauses). As a check, we also use character count (char_len). Within each story and
+      each source (human or model), we split recalls into four equal groups: Q1 = shortest,
+      Q4 = longest. Groups with fewer than 10 recalls are skipped.</p>
+    <p><strong>Agreement.</strong> We compare two p-caught rankings with Spearman’s ρ (our
+      main number). 1 means the same order of importance; 0 means no relationship. We also
+      report Kendall’s τ (another rank score) and Jaccard overlap of the top 25% most-caught
+      segments (do the “most important” sets match?).</p>
+    <p class="muted">Use the pills below to switch the length measure. Numbers and charts update together.</p>
+  </div>
+
+  <div class="callout">
+    <strong>What we found in one paragraph</strong>
+    Inside one source (human or one model), the importance ranking stays very stable when
+    length changes (ρ about 0.83–0.85). Humans and models agree only moderately (ρ about
+    0.62 on the full sample). That agreement is weaker for the shortest recalls (about 0.49)
+    and stronger for the longest ones (about 0.60). Among models, gpt-4o is closest to humans
+    (0.657); gpt-oss-120b is farthest (0.551). Measuring length by characters instead of
+    clause count gives almost the same story.
+  </div>
+
+  <div class="pills">
+    <button class="pill active" data-axis="n_clauses" type="button">Primary: clause count</button>
+    <button class="pill" data-axis="char_len" type="button">Check: character length</button>
+  </div>
+  <p class="muted" id="axisHint"></p>
+
+  <div class="stats" id="stats"></div>
+  <p class="muted">
+    The first two numbers answer “does length change what looks important inside one source?”
+    The next two answer “do models match humans?” The last number asks whether the most-caught
+    quarter of segments is the same across length groups.
+  </p>
+
+  <h2>1. Does length change importance inside one source?</h2>
+  <p>
+    Imagine we only look at gpt-4o on one story. We take its short recalls (Q1) and its long
+    recalls (Q4), build a p-caught ranking from each group, and compare them. If ρ is high,
+    short and long retellings still point to the same central segments. We repeat this for
+    every story, every source, and every pair of length groups, then average.
+  </p>
+  <p>
+    Why this matters: if importance flipped when people wrote less, then “centrality” would
+    depend on how much someone chose to say. A high score here means the importance map is
+    fairly robust to length.
+  </p>
+
+  <div class="grid2">
+    <div class="card">
+      <h3>Stability score by source <span class="muted" id="axisTag1"></span></h3>
+      <p class="muted">Higher bars mean that source keeps a more similar importance ranking when we compare different length groups.</p>
+      <div class="plot" id="chartWithinModels"></div>
+      <p class="muted">Models score a bit higher than humans. That is expected: human recalls vary more in style and length, so their length groups are a noisier mix.</p>
+    </div>
+    <div class="card">
+      <h3>Which length pairs agree most? <span class="muted" id="axisTag2"></span></h3>
+      <p class="muted">Each bar is one pair of length groups. Neighbors should agree more than the extremes (Q1–Q4).</p>
+      <div class="plot" id="chartWithinPairs"></div>
+      <p class="muted" id="pairNote"></p>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div>
+      <h3>Full length-group comparison grid</h3>
+      <p class="muted">Read any cell as “how much do these two length groups agree on importance?” Values are mean Spearman across stories and sources.</p>
+      <div class="scroll" id="heatmapWithin"></div>
+    </div>
+    <div>
+      <h3>Three ways to measure the same idea</h3>
+      <p class="muted">Spearman and Kendall compare full rankings. Jaccard25 only looks at the most-caught quarter of segments.</p>
+      <div class="scroll" id="tableWithinModels"></div>
+      <p class="muted" id="metricNote"></p>
+    </div>
+  </div>
+
+  <h2>2. Do models match human importance?</h2>
+  <p>
+    Now we fix the human p-caught ranking as a reference and ask how close each model is.
+    We do this once with all recalls (“Full”), and again inside each length group so we
+    compare short humans to short model recalls, long to long, and so on.
+  </p>
+  <p>
+    If models only matched humans when both wrote long answers, that would tell us something
+    important: length would be mixing with content. If they matched even at short lengths,
+    the shared centrality map would look more fundamental.
+  </p>
+
+  <div class="card">
+    <h3>Human vs each model, by length group</h3>
+    <p class="muted" id="hmChartHint"></p>
+    <div class="plot" id="chartHmByBin"></div>
+    <p id="hmPooledNote"></p>
+  </div>
+
+  <div class="grid2">
+    <div>
+      <h3>Same numbers as a table</h3>
+      <p class="muted">Useful if you want the exact value for one model and one length group.</p>
+      <div class="scroll" id="tableHmByBin"></div>
+    </div>
+    <div>
+      <h3>Who is closest to humans overall?</h3>
+      <p class="muted">Full sample only (no length split). Mean over the 12 stories.</p>
+      <div class="plot" id="chartClosest"></div>
+      <p>
+        gpt-4o leads (0.657). deepseek and llama-4 sit close behind. gpt-oss-120b is clearly
+        lower (0.551). Even the best score is only moderate: models share a lot of the human
+        importance map, but they do not copy it.
+      </p>
+    </div>
+  </div>
+
+  <h2>3. How much do the sources agree with each other?</h2>
+  <p>
+    Beyond “human vs model,” we can compare every pair of sources — including model vs model —
+    using all recalls. This shows whether the models form a tight cluster among themselves,
+    and where humans sit in that picture.
+  </p>
+  <p>
+    In this dataset, two models often agree with each other more than either agrees with
+    humans. That can mean models share generation habits that people do not share — or that
+    people are simply more diverse.
+  </p>
+
+  <div class="grid2">
+    <div>
+      <h3>Agreement grid for all sources</h3>
+      <p class="muted">Each cell is the mean Spearman between two sources across stories.</p>
+      <div class="scroll" id="heatmapMatrix"></div>
+    </div>
+    <div>
+      <h3>Every pair, from closest to farthest</h3>
+      <p class="muted">Rows that include humans are highlighted.</p>
+      <div class="scroll" id="tableAcross"></div>
+      <p>
+        The closest pair overall is deepseek ↔ gpt-4o (0.731). The weakest human pair is
+        gpt-oss ↔ human (0.551). So models are not equally “human-like” on this centrality measure.
+      </p>
+    </div>
+  </div>
+
+  <h2>4. Does the pattern hold for every story?</h2>
+  <p>
+    Averages can hide big story-to-story differences. Some narratives may have a clear spine
+    of events that everyone (and every model) catches. Others may be more open to different
+    choices about what to retell.
+  </p>
+  <p>
+    Below, stories are ordered by how well models match humans on the full sample. Hester
+    stories sit at the top; Triplett stories, schissel_v1-pool, and costa sit lower.
+  </p>
+
+  <div class="card">
+    <h3>Human–model agreement by story (all recalls)</h3>
+    <p class="muted">Each bar averages the four models against humans for that story.</p>
+    <div class="plot" id="chartStoryHm"></div>
+    <p>
+      hester_v1-park reaches about 0.78. Several stories stay near 0.47–0.55. So “models match
+      humans” is not one number — it depends on the narrative.
+    </p>
+  </div>
+
+  <div class="card">
+    <h3>Short vs long: human–model gap inside each story</h3>
+    <p class="muted">
+      For each story we compare human vs model agreement in the shortest group (Q1) and the
+      longest group (Q4), using clause count.
+    </p>
+    <div class="plot" id="chartStoryQ1Q4"></div>
+    <p>
+      The biggest jump is boyscout (0.317 → 0.698): short retellings look quite different from
+      humans, but long ones align much better. Hester stories are already high even at Q1, so
+      length adds less there.
+    </p>
+  </div>
+
+  <details open>
+    <summary>Full per-story numbers</summary>
+    <p class="muted">
+      “Within” columns = how stable importance is across length inside that story (averaged
+      over sources). “HM” = human vs model. “nc” = clause length; “ch” = character length.
+    </p>
+    <div class="scroll" id="tableStories"></div>
+  </details>
+
+  <details>
+    <summary>Each model vs humans, story by story</summary>
+    <p class="muted">Full sample only. This is where single model–story failures show up.</p>
+    <div class="scroll" id="tableStoryModel"></div>
+    <p>
+      Clear outliers: llama on bear (0.330), and gpt-oss on schissel_v1-pool (0.256) and
+      triplett_v1-rookie (0.265). Those cells pull the averages down and are worth a closer
+      qualitative look.
+    </p>
+  </details>
+
+  <h2>5. What do the recalls look like?</h2>
+  <p>
+    Before you trust the length bins, it helps to see how long each source tends to write.
+    Humans have a lower median clause count but a long tail (mean higher than median).
+    gpt-oss writes the longest recalls on average; llama writes the shortest among the models.
+  </p>
+
+  <div class="grid2">
+    <div class="card">
+      <h3>Typical clause count (median)</h3>
+      <p class="muted">Half of that source’s recalls are shorter than this number, half are longer.</p>
+      <div class="plot" id="chartLenClauses"></div>
+    </div>
+    <div class="card">
+      <h3>Typical character count (median)</h3>
+      <p class="muted">Same idea for raw text length.</p>
+      <div class="plot" id="chartLenChars"></div>
+    </div>
+  </div>
+
+  <div class="scroll" id="tableLenStats"></div>
+  <p class="muted">
+    Nine deepseek recalls on bear could not be joined for character length. That is a small
+    gap and does not affect the clause-count analysis.
+  </p>
+
+  <details>
+    <summary>How many recalls per story and source?</summary>
+    <p class="muted">
+      Most cells are near 100. A few stories have more gpt-4o recalls; schissel_v1-pool has
+      only 54 human recalls.
+    </p>
+    <div class="scroll" id="tableCounts"></div>
+  </details>
+
+  <h2>6. How to read this carefully</h2>
+  <p><strong>What we measure.</strong> The unit of importance is a story segment, not a recall
+    clause. For each recall we collect the unique segments it maps to. p-caught is the percent
+    of recalls that include a segment. We then rank segments and compare ranks.</p>
+  <p><strong>How length groups are built.</strong> Quartiles are computed inside each story and
+    each source. So “short” for humans on costa is not the same absolute length as “short” for
+    gpt-oss on costa. That keeps the comparison fair when sources write at different typical
+    lengths.</p>
+  <p><strong>What high within-source ρ means.</strong> Short and long retellings from the same
+    source still highlight similar segments. Centrality is not just an artifact of writing a lot.</p>
+  <p><strong>What moderate human–model ρ means.</strong> Models recover a good part of the
+    human importance map, especially on some stories and at longer lengths, but they are not
+    a drop-in replacement for human centrality judgments.</p>
+  <p><strong>Data note.</strong> Emulation clause text is empty in the public HF CSV, so
+    character lengths for models are joined from the local processed files. Clause counts and
+    segment mappings do not need that join.</p>
+
+  <footer>
+    Export of the detailed Cursor canvas.
+    Generator: <code>experiments/clause_centrality_consistency.py</code>.
+    Compact tables/plots: <a href="index.html">index.html</a>.
+  </footer>
+</div>
+
+<script>
+const D = {"n_recalls": 6359, "n_stories": 12, "n_bins": 4, "overall": {"within_nc": 0.834, "within_nc_adj": 0.864, "within_ch": 0.845, "within_ch_adj": 0.87, "hm_full": 0.617, "hm_nc": 0.552, "hm_ch": 0.56, "jaccard_nc": 0.618, "jaccard_ch": 0.637, "kendall_nc": 0.719, "kendall_ch": 0.732}, "adjacent": {"n_clauses": {"adjacent": 0.864, "far": 0.805}, "char_len": {"adjacent": 0.87, "far": 0.82}}, "heatmaps": {"n_clauses": [[1.0, 0.858, 0.825, 0.771], [0.858, 1.0, 0.872, 0.82], [0.825, 0.872, 1.0, 0.86], [0.771, 0.82, 0.86, 1.0]], "char_len": [[1.0, 0.871, 0.837, 0.787], [0.871, 1.0, 0.883, 0.837], [0.837, 0.883, 1.0, 0.858], [0.787, 0.837, 0.858, 1.0]]}, "within_pairs": {"n_clauses": [{"pair": "Q1\u2013Q2", "spearman": 0.858, "kendall": 0.742, "jaccard25": 0.636}, {"pair": "Q1\u2013Q3", "spearman": 0.825, "kendall": 0.704, "jaccard25": 0.594}, {"pair": "Q1\u2013Q4", "spearman": 0.771, "kendall": 0.646, "jaccard25": 0.528}, {"pair": "Q2\u2013Q3", "spearman": 0.872, "kendall": 0.766, "jaccard25": 0.669}, {"pair": "Q2\u2013Q4", "spearman": 0.82, "kendall": 0.703, "jaccard25": 0.609}, {"pair": "Q3\u2013Q4", "spearman": 0.86, "kendall": 0.752, "jaccard25": 0.67}], "char_len": [{"pair": "Q1\u2013Q2", "spearman": 0.871, "kendall": 0.758, "jaccard25": 0.661}, {"pair": "Q1\u2013Q3", "spearman": 0.837, "kendall": 0.72, "jaccard25": 0.641}, {"pair": "Q1\u2013Q4", "spearman": 0.787, "kendall": 0.666, "jaccard25": 0.571}, {"pair": "Q2\u2013Q3", "spearman": 0.883, "kendall": 0.776, "jaccard25": 0.678}, {"pair": "Q2\u2013Q4", "spearman": 0.837, "kendall": 0.722, "jaccard25": 0.622}, {"pair": "Q3\u2013Q4", "spearman": 0.858, "kendall": 0.749, "jaccard25": 0.649}]}, "within_by_model": {"n_clauses": [{"model": "deepseek", "spearman": 0.867, "kendall": 0.757, "jaccard25": 0.613}, {"model": "llama-4-maverick-17b", "spearman": 0.855, "kendall": 0.728, "jaccard25": 0.634}, {"model": "gpt-oss-120b", "spearman": 0.849, "kendall": 0.75, "jaccard25": 0.673}, {"model": "gpt-4o", "spearman": 0.843, "kendall": 0.748, "jaccard25": 0.656}, {"model": "human", "spearman": 0.758, "kendall": 0.613, "jaccard25": 0.513}], "char_len": [{"model": "deepseek", "spearman": 0.883, "kendall": 0.775, "jaccard25": 0.638}, {"model": "gpt-4o", "spearman": 0.862, "kendall": 0.766, "jaccard25": 0.64}, {"model": "gpt-oss-120b", "spearman": 0.862, "kendall": 0.764, "jaccard25": 0.702}, {"model": "llama-4-maverick-17b", "spearman": 0.842, "kendall": 0.72, "jaccard25": 0.667}, {"model": "human", "spearman": 0.778, "kendall": 0.634, "jaccard25": 0.538}]}, "llmModels": ["deepseek", "gpt-4o", "gpt-oss-120b", "llama-4-maverick-17b"], "hm_n_clauses": [{"bin": "Q1", "deepseek": 0.488, "gpt-4o": 0.544, "gpt-oss-120b": 0.414, "llama-4-maverick-17b": 0.523}, {"bin": "Q2", "deepseek": 0.574, "gpt-4o": 0.586, "gpt-oss-120b": 0.504, "llama-4-maverick-17b": 0.54}, {"bin": "Q3", "deepseek": 0.583, "gpt-4o": 0.588, "gpt-oss-120b": 0.492, "llama-4-maverick-17b": 0.587}, {"bin": "Q4", "deepseek": 0.659, "gpt-4o": 0.579, "gpt-oss-120b": 0.573, "llama-4-maverick-17b": 0.598}, {"bin": "Full", "deepseek": 0.634, "gpt-4o": 0.657, "gpt-oss-120b": 0.551, "llama-4-maverick-17b": 0.626}], "hm_char_len": [{"bin": "Q1", "deepseek": 0.523, "gpt-4o": 0.566, "gpt-oss-120b": 0.46, "llama-4-maverick-17b": 0.526}, {"bin": "Q2", "deepseek": 0.594, "gpt-4o": 0.578, "gpt-oss-120b": 0.524, "llama-4-maverick-17b": 0.586}, {"bin": "Q3", "deepseek": 0.605, "gpt-4o": 0.592, "gpt-oss-120b": 0.505, "llama-4-maverick-17b": 0.551}, {"bin": "Q4", "deepseek": 0.641, "gpt-4o": 0.585, "gpt-oss-120b": 0.535, "llama-4-maverick-17b": 0.589}, {"bin": "Full", "deepseek": 0.634, "gpt-4o": 0.657, "gpt-oss-120b": 0.551, "llama-4-maverick-17b": 0.626}], "across_pairs": [{"a": "deepseek", "b": "gpt-4o", "rho": 0.731}, {"a": "gpt-4o", "b": "llama-4-maverick-17b", "rho": 0.699}, {"a": "gpt-4o", "b": "gpt-oss-120b", "rho": 0.691}, {"a": "deepseek", "b": "gpt-oss-120b", "rho": 0.678}, {"a": "deepseek", "b": "llama-4-maverick-17b", "rho": 0.665}, {"a": "gpt-4o", "b": "human", "rho": 0.657}, {"a": "deepseek", "b": "human", "rho": 0.634}, {"a": "human", "b": "llama-4-maverick-17b", "rho": 0.626}, {"a": "gpt-oss-120b", "b": "llama-4-maverick-17b", "rho": 0.586}, {"a": "gpt-oss-120b", "b": "human", "rho": 0.551}], "matrixModels": ["human", "gpt-4o", "deepseek", "llama-4-maverick-17b", "gpt-oss-120b"], "matrix": {"human": {"human": 1, "gpt-4o": 0.657, "deepseek": 0.634, "llama-4-maverick-17b": 0.626, "gpt-oss-120b": 0.551}, "gpt-4o": {"human": 0.657, "gpt-4o": 1, "deepseek": 0.731, "llama-4-maverick-17b": 0.699, "gpt-oss-120b": 0.691}, "deepseek": {"human": 0.634, "gpt-4o": 0.731, "deepseek": 1, "llama-4-maverick-17b": 0.665, "gpt-oss-120b": 0.678}, "llama-4-maverick-17b": {"human": 0.626, "gpt-4o": 0.699, "deepseek": 0.665, "llama-4-maverick-17b": 1, "gpt-oss-120b": 0.586}, "gpt-oss-120b": {"human": 0.551, "gpt-4o": 0.691, "deepseek": 0.678, "llama-4-maverick-17b": 0.586, "gpt-oss-120b": 1}}, "stories": [{"story": "hester_v1-park", "within_nc": 0.925, "within_ch": 0.935, "hm_full": 0.781, "hm_nc": 0.728, "hm_ch": 0.74, "hm_nc_q1": 0.728, "hm_nc_q4": 0.744}, {"story": "doSomething", "within_nc": 0.879, "within_ch": 0.877, "hm_full": 0.737, "hm_nc": 0.655, "hm_ch": 0.66, "hm_nc_q1": 0.656, "hm_nc_q4": 0.609}, {"story": "hester_v2-church", "within_nc": 0.87, "within_ch": 0.867, "hm_full": 0.756, "hm_nc": 0.703, "hm_ch": 0.704, "hm_nc_q1": 0.692, "hm_nc_q4": 0.696}, {"story": "panic", "within_nc": 0.872, "within_ch": 0.898, "hm_full": 0.612, "hm_nc": 0.557, "hm_ch": 0.575, "hm_nc_q1": 0.582, "hm_nc_q4": 0.615}, {"story": "schissel_v2-lake", "within_nc": 0.852, "within_ch": 0.848, "hm_full": 0.6, "hm_nc": 0.557, "hm_ch": 0.588, "hm_nc_q1": 0.519, "hm_nc_q4": 0.602}, {"story": "bear", "within_nc": 0.85, "within_ch": 0.849, "hm_full": 0.629, "hm_nc": 0.549, "hm_ch": 0.544, "hm_nc_q1": 0.424, "hm_nc_q4": 0.602}, {"story": "stein", "within_nc": 0.845, "within_ch": 0.864, "hm_full": 0.726, "hm_nc": 0.627, "hm_ch": 0.642, "hm_nc_q1": 0.49, "hm_nc_q4": 0.662}, {"story": "schissel_v1-pool", "within_nc": 0.811, "within_ch": 0.84, "hm_full": 0.493, "hm_nc": 0.461, "hm_ch": 0.452, "hm_nc_q1": 0.344, "hm_nc_q4": 0.423}, {"story": "triplett_v1-rookie", "within_nc": 0.788, "within_ch": 0.806, "hm_full": 0.473, "hm_nc": 0.44, "hm_ch": 0.443, "hm_nc_q1": 0.396, "hm_nc_q4": 0.47}, {"story": "boyscout", "within_nc": 0.785, "within_ch": 0.823, "hm_full": 0.577, "hm_nc": 0.489, "hm_ch": 0.557, "hm_nc_q1": 0.317, "hm_nc_q4": 0.698}, {"story": "triplett_v2-catlady", "within_nc": 0.775, "within_ch": 0.783, "hm_full": 0.469, "hm_nc": 0.435, "hm_ch": 0.389, "hm_nc_q1": 0.413, "hm_nc_q4": 0.61}, {"story": "costa", "within_nc": 0.763, "within_ch": 0.753, "hm_full": 0.551, "hm_nc": 0.423, "hm_ch": 0.425, "hm_nc_q1": 0.345, "hm_nc_q4": 0.498}], "hm_story_model": [{"story": "hester_v1-park", "deepseek": 0.723, "gpt-4o": 0.754, "gpt-oss-120b": 0.812, "llama-4-maverick-17b": 0.835}, {"story": "hester_v2-church", "deepseek": 0.743, "gpt-4o": 0.762, "gpt-oss-120b": 0.761, "llama-4-maverick-17b": 0.758}, {"story": "doSomething", "deepseek": 0.794, "gpt-4o": 0.759, "gpt-oss-120b": 0.625, "llama-4-maverick-17b": 0.769}, {"story": "stein", "deepseek": 0.784, "gpt-4o": 0.7, "gpt-oss-120b": 0.7, "llama-4-maverick-17b": 0.721}, {"story": "bear", "deepseek": 0.789, "gpt-4o": 0.694, "gpt-oss-120b": 0.702, "llama-4-maverick-17b": 0.33}, {"story": "panic", "deepseek": 0.546, "gpt-4o": 0.667, "gpt-oss-120b": 0.654, "llama-4-maverick-17b": 0.582}, {"story": "boyscout", "deepseek": 0.594, "gpt-4o": 0.726, "gpt-oss-120b": 0.538, "llama-4-maverick-17b": 0.449}, {"story": "schissel_v2-lake", "deepseek": 0.516, "gpt-4o": 0.789, "gpt-oss-120b": 0.392, "llama-4-maverick-17b": 0.702}, {"story": "costa", "deepseek": 0.565, "gpt-4o": 0.531, "gpt-oss-120b": 0.457, "llama-4-maverick-17b": 0.652}, {"story": "schissel_v1-pool", "deepseek": 0.527, "gpt-4o": 0.437, "gpt-oss-120b": 0.256, "llama-4-maverick-17b": 0.752}, {"story": "triplett_v1-rookie", "deepseek": 0.601, "gpt-4o": 0.576, "gpt-oss-120b": 0.265, "llama-4-maverick-17b": 0.451}, {"story": "triplett_v2-catlady", "deepseek": 0.43, "gpt-4o": 0.489, "gpt-oss-120b": 0.449, "llama-4-maverick-17b": 0.507}], "len_stats": [{"model": "human", "n_recalls": 1129, "n_clauses_median": 15, "n_clauses_mean": 18, "char_median": 560, "char_mean": 696, "char_missing": 0}, {"model": "llama-4-maverick-17b", "n_recalls": 1240, "n_clauses_median": 17, "n_clauses_mean": 17.5, "char_median": 506, "char_mean": 528, "char_missing": 0}, {"model": "gpt-4o", "n_recalls": 1456, "n_clauses_median": 20, "n_clauses_mean": 20, "char_median": 665, "char_mean": 626, "char_missing": 0}, {"model": "deepseek", "n_recalls": 1271, "n_clauses_median": 23, "n_clauses_mean": 23.1, "char_median": 691, "char_mean": 683, "char_missing": 9}, {"model": "gpt-oss-120b", "n_recalls": 1263, "n_clauses_median": 24, "n_clauses_mean": 24.1, "char_median": 793, "char_mean": 799, "char_missing": 0}], "story_counts": [{"story": "bear", "deepseek": 109, "gpt-4o": 108, "gpt-oss-120b": 104, "human": 100, "llama-4-maverick-17b": 106}, {"story": "boyscout", "deepseek": 100, "gpt-4o": 106, "gpt-oss-120b": 101, "human": 97, "llama-4-maverick-17b": 109}, {"story": "costa", "deepseek": 116, "gpt-4o": 171, "gpt-oss-120b": 101, "human": 93, "llama-4-maverick-17b": 101}, {"story": "doSomething", "deepseek": 106, "gpt-4o": 101, "gpt-oss-120b": 118, "human": 95, "llama-4-maverick-17b": 104}, {"story": "hester_v1-park", "deepseek": 108, "gpt-4o": 166, "gpt-oss-120b": 101, "human": 98, "llama-4-maverick-17b": 100}, {"story": "hester_v2-church", "deepseek": 100, "gpt-4o": 108, "gpt-oss-120b": 101, "human": 100, "llama-4-maverick-17b": 100}, {"story": "panic", "deepseek": 109, "gpt-4o": 106, "gpt-oss-120b": 100, "human": 100, "llama-4-maverick-17b": 103}, {"story": "schissel_v1-pool", "deepseek": 109, "gpt-4o": 105, "gpt-oss-120b": 100, "human": 54, "llama-4-maverick-17b": 105}, {"story": "schissel_v2-lake", "deepseek": 100, "gpt-4o": 101, "gpt-oss-120b": 106, "human": 98, "llama-4-maverick-17b": 108}, {"story": "stein", "deepseek": 105, "gpt-4o": 109, "gpt-oss-120b": 107, "human": 97, "llama-4-maverick-17b": 100}, {"story": "triplett_v1-rookie", "deepseek": 100, "gpt-4o": 167, "gpt-oss-120b": 116, "human": 99, "llama-4-maverick-17b": 101}, {"story": "triplett_v2-catlady", "deepseek": 109, "gpt-4o": 108, "gpt-oss-120b": 108, "human": 98, "llama-4-maverick-17b": 103}]};
+
+function fmt(x, d = 3) {
+  if (x == null || Number.isNaN(x)) return "—";
+  return Number(x).toFixed(d);
+}
+
+function shortModel(m) {
+  if (m === "llama-4-maverick-17b") return "llama-4";
+  if (m === "gpt-oss-120b") return "gpt-oss";
+  return m;
+}
+
+function heatColor(v) {
+  // light blue -> deep blue for 0..1
+  const t = Math.max(0, Math.min(1, v));
+  const r = Math.round(247 - t * (247 - 8));
+  const g = Math.round(251 - t * (251 - 81));
+  const b = Math.round(255 - t * (255 - 156));
+  return `rgb(${r},${g},${b})`;
+}
+
+function textColorFor(v) {
+  return v >= 0.72 ? "#fff" : "#1a2332";
+}
+
+function tableHtml(headers, rows, opts = {}) {
+  const aligns = opts.align || headers.map((_, i) => (i === 0 ? "left" : "right"));
+  const rowTone = opts.rowTone || [];
+  let h = "<table><thead><tr>";
+  headers.forEach((hdr, i) => {
+    h += `<th class="${aligns[i] === "right" ? "num" : ""}">${hdr}</th>`;
+  });
+  h += "</tr></thead><tbody>";
+  rows.forEach((row, ri) => {
+    const cls = rowTone[ri] ? ` class="${rowTone[ri]}"` : "";
+    h += `<tr${cls}>`;
+    row.forEach((cell, i) => {
+      h += `<td class="${aligns[i] === "right" ? "num" : ""}">${cell}</td>`;
+    });
+    h += "</tr>";
+  });
+  h += "</tbody></table>";
+  return h;
+}
+
+function heatmapTable(matrix, labels) {
+  let h = '<table class="heatmap"><thead><tr><th></th>';
+  labels.forEach((l) => { h += `<th class="num">${l}</th>`; });
+  h += "</tr></thead><tbody>";
+  matrix.forEach((row, i) => {
+    h += `<tr><th>${labels[i]}</th>`;
+    row.forEach((v) => {
+      h += `<td class="cell" style="background:${heatColor(v)};color:${textColorFor(v)}">${fmt(v)}</td>`;
+    });
+    h += "</tr>";
+  });
+  h += "</tbody></table>";
+  return h;
+}
+
+const layoutBase = {
+  margin: { l: 90, r: 20, t: 20, b: 40 },
+  paper_bgcolor: "rgba(0,0,0,0)",
+  plot_bgcolor: "#f4f6f9",
+  font: { family: "system-ui, sans-serif", size: 12, color: "#1a2332" },
+  yaxis: { range: [0, 1], gridcolor: "#e2e8f0" },
+  xaxis: { gridcolor: "#e2e8f0" },
+};
+
+function barH(el, categories, values, color, xrange) {
+  Plotly.newPlot(el, [{
+    type: "bar",
+    orientation: "h",
+    y: categories.slice().reverse(),
+    x: values.slice().reverse(),
+    marker: { color },
+    text: values.slice().reverse().map((v) => (typeof v === "number" && v <= 1.5 ? fmt(v) : String(v))),
+    textposition: "outside",
+    cliponaxis: false,
+  }], {
+    ...layoutBase,
+    margin: { l: 110, r: 50, t: 10, b: 30 },
+    xaxis: { ...(xrange ? { range: xrange } : {}), gridcolor: "#e2e8f0" },
+    yaxis: { automargin: true },
+    height: Math.max(220, categories.length * 42 + 40),
+  }, { displayModeBar: false, responsive: true });
+}
+
+function barV(el, categories, series, opts = {}) {
+  const colors = ["#1f4e79", "#c0392b", "#8e44ad", "#1e7a46", "#2c3e50", "#d35400"];
+  const data = series.map((s, i) => ({
+    type: "bar",
+    name: s.name,
+    x: categories,
+    y: s.data,
+    marker: { color: s.color || colors[i % colors.length] },
+  }));
+  const shapes = [];
+  if (opts.ref != null) {
+    shapes.push({
+      type: "line", xref: "paper", x0: 0, x1: 1,
+      y0: opts.ref, y1: opts.ref,
+      line: { color: "#888", width: 1, dash: "dot" },
+    });
+  }
+  Plotly.newPlot(el, data, {
+    ...layoutBase,
+    margin: { l: 50, r: 20, t: 30, b: 50 },
+    barmode: series.length > 1 ? "group" : "relative",
+    legend: { orientation: "h", y: 1.12 },
+    shapes,
+    height: opts.height || 280,
+    yaxis: { range: opts.yRange || [0, 1], title: opts.yTitle || "", gridcolor: "#e2e8f0" },
+  }, { displayModeBar: false, responsive: true });
+}
+
+let axis = "n_clauses";
+
+function render() {
+  const withinModels = D.within_by_model[axis];
+  const withinPairs = D.within_pairs[axis];
+  const heatmap = D.heatmaps[axis];
+  const hmRows = axis === "n_clauses" ? D.hm_n_clauses : D.hm_char_len;
+  const adj = D.adjacent[axis];
+  const withinMean = axis === "n_clauses" ? D.overall.within_nc : D.overall.within_ch;
+  const withinAdj = axis === "n_clauses" ? D.overall.within_nc_adj : D.overall.within_ch_adj;
+  const hmMean = axis === "n_clauses" ? D.overall.hm_nc : D.overall.hm_ch;
+  const jaccard = axis === "n_clauses" ? D.overall.jaccard_nc : D.overall.jaccard_ch;
+  const kendall = axis === "n_clauses" ? D.overall.kendall_nc : D.overall.kendall_ch;
+  const axisLabel = axis === "n_clauses" ? "clauses" : "chars";
+
+  document.getElementById("n_stories").textContent = D.n_stories;
+  document.getElementById("n_recalls").textContent = D.n_recalls.toLocaleString();
+  document.getElementById("axisHint").textContent =
+    axis === "n_clauses"
+      ? "Showing results when length = number of clauses in the recall."
+      : "Showing the sensitivity check: length = total characters in the recall.";
+  document.getElementById("axisTag1").textContent = "(" + axisLabel + ")";
+  document.getElementById("axisTag2").textContent = "(" + axisLabel + ")";
+
+  document.querySelectorAll(".pill").forEach((b) => {
+    b.classList.toggle("active", b.dataset.axis === axis);
+  });
+
+  document.getElementById("stats").innerHTML = `
+    <div class="stat ok"><div class="v">${fmt(withinMean)}</div><div class="l">Stability within source (${axisLabel})</div></div>
+    <div class="stat ok"><div class="v">${fmt(withinAdj)}</div><div class="l">Nearby length groups only</div></div>
+    <div class="stat"><div class="v">${fmt(D.overall.hm_full)}</div><div class="l">Human vs model (all recalls)</div></div>
+    <div class="stat"><div class="v">${fmt(hmMean)}</div><div class="l">Human vs model (same length bin)</div></div>
+    <div class="stat"><div class="v">${fmt(jaccard)}</div><div class="l">Overlap of top 25% segments</div></div>
+  `;
+
+  barH(
+    "chartWithinModels",
+    withinModels.map((m) => shortModel(m.model)),
+    withinModels.map((m) => m.spearman),
+    "#1e7a46",
+    [0, 1.05]
+  );
+
+  barV("chartWithinPairs", withinPairs.map((p) => p.pair), [{
+    name: "Spearman ρ",
+    data: withinPairs.map((p) => p.spearman),
+    color: "#2c6eaa",
+  }], { ref: withinMean, height: 260 });
+
+  document.getElementById("pairNote").textContent =
+    `The hardest pair is Q1–Q4 (ρ = ${fmt(withinPairs[2].spearman)}): shortest vs longest. Neighbor pairs stay near ${fmt(adj.adjacent)}. Pairs that skip a group average ${fmt(adj.far)}. So length still matters a little, but not enough to scramble the ranking.`;
+
+  document.getElementById("heatmapWithin").innerHTML = heatmapTable(heatmap, ["Q1", "Q2", "Q3", "Q4"]);
+  document.getElementById("tableWithinModels").innerHTML = tableHtml(
+    ["Source", "Spearman", "Kendall", "Top-25% overlap"],
+    withinModels.map((m) => [m.model, fmt(m.spearman), fmt(m.kendall), fmt(m.jaccard25)])
+  );
+  document.getElementById("metricNote").textContent =
+    `Average Kendall across all pairs is ${fmt(kendall)}. Top-25% overlap is lower than Spearman because matching exact “star” segments is harder than matching the whole order.`;
+
+  document.getElementById("hmChartHint").textContent =
+    `Bars show Spearman ρ between human and model p-caught rankings. Length measure: ${axis === "n_clauses" ? "clause count" : "characters"}.`;
+
+  barV(
+    "chartHmByBin",
+    hmRows.map((r) => r.bin),
+    D.llmModels.map((m) => ({
+      name: shortModel(m),
+      data: hmRows.map((r) => r[m]),
+    })),
+    { height: 300 }
+  );
+
+  const pooled = hmRows.map((r) => {
+    const vals = D.llmModels.map((m) => r[m]);
+    return vals.reduce((a, b) => a + b, 0) / vals.length;
+  });
+  document.getElementById("hmPooledNote").innerHTML =
+    `Averaged across the four models, agreement moves from <strong>${fmt(pooled[0])}</strong> in Q1 (short) to <strong>${fmt(pooled[3])}</strong> in Q4 (long), and <strong>${fmt(pooled[4])}</strong> when we use all recalls. So longer retellings bring models a bit closer to people. gpt-oss is the weakest match in the short groups; gpt-4o and deepseek are usually stronger.`;
+
+  document.getElementById("tableHmByBin").innerHTML = tableHtml(
+    ["Bin", ...D.llmModels.map(shortModel)],
+    hmRows.map((r) => [r.bin, ...D.llmModels.map((m) => fmt(r[m]))])
+  );
+
+  barH("chartClosest", ["gpt-4o", "deepseek", "llama-4", "gpt-oss"], [0.657, 0.634, 0.626, 0.551], "#2c6eaa", [0, 1.05]);
+
+  const matrix = D.matrixModels.map((m1) => D.matrixModels.map((m2) => D.matrix[m1][m2]));
+  document.getElementById("heatmapMatrix").innerHTML = heatmapTable(matrix, D.matrixModels.map(shortModel));
+
+  document.getElementById("tableAcross").innerHTML = tableHtml(
+    ["Pair", "Spearman ρ"],
+    D.across_pairs.map((p) => [`${shortModel(p.a)} ↔ ${shortModel(p.b)}`, fmt(p.rho)]),
+    { rowTone: D.across_pairs.map((p) => (p.a === "human" || p.b === "human" ? "info" : "")) }
+  );
+
+  const storiesByHm = [...D.stories].sort((a, b) => b.hm_full - a.hm_full);
+  barH(
+    "chartStoryHm",
+    storiesByHm.map((s) => s.story),
+    storiesByHm.map((s) => s.hm_full),
+    "#2c6eaa",
+    [0, 1.05]
+  );
+
+  Plotly.newPlot("chartStoryQ1Q4", [
+    {
+      type: "bar", orientation: "h", name: "Q1 (short)",
+      y: D.stories.map((s) => s.story).slice().reverse(),
+      x: D.stories.map((s) => s.hm_nc_q1).slice().reverse(),
+      marker: { color: "#8e9aab" },
+    },
+    {
+      type: "bar", orientation: "h", name: "Q4 (long)",
+      y: D.stories.map((s) => s.story).slice().reverse(),
+      x: D.stories.map((s) => s.hm_nc_q4).slice().reverse(),
+      marker: { color: "#1f4e79" },
+    },
+  ], {
+    ...layoutBase,
+    barmode: "group",
+    margin: { l: 130, r: 20, t: 30, b: 30 },
+    legend: { orientation: "h", y: 1.1 },
+    xaxis: { range: [0, 1], gridcolor: "#e2e8f0" },
+    height: 420,
+  }, { displayModeBar: false, responsive: true });
+
+  document.getElementById("tableStories").innerHTML = tableHtml(
+    ["Story", "Within nc", "Within ch", "HM full", "HM nc", "HM ch", "HM Q1", "HM Q4"],
+    storiesByHm.map((s) => [
+      s.story, fmt(s.within_nc), fmt(s.within_ch), fmt(s.hm_full),
+      fmt(s.hm_nc), fmt(s.hm_ch), fmt(s.hm_nc_q1), fmt(s.hm_nc_q4),
+    ])
+  );
+
+  document.getElementById("tableStoryModel").innerHTML = tableHtml(
+    ["Story", ...D.llmModels.map(shortModel)],
+    D.hm_story_model.map((r) => [r.story, ...D.llmModels.map((m) => fmt(r[m]))])
+  );
+
+  barH(
+    "chartLenClauses",
+    D.len_stats.map((m) => shortModel(m.model)),
+    D.len_stats.map((m) => m.n_clauses_median),
+    "#2c6eaa"
+  );
+  barH(
+    "chartLenChars",
+    D.len_stats.map((m) => shortModel(m.model)),
+    D.len_stats.map((m) => m.char_median),
+    "#1e7a46"
+  );
+
+  document.getElementById("tableLenStats").innerHTML = tableHtml(
+    ["Source", "Recalls", "Clauses med / mean", "Chars med / mean", "Missing char text"],
+    D.len_stats.map((m) => [
+      m.model,
+      String(m.n_recalls),
+      `${m.n_clauses_median} / ${m.n_clauses_mean}`,
+      `${m.char_median} / ${m.char_mean}`,
+      String(m.char_missing),
+    ])
+  );
+
+  document.getElementById("tableCounts").innerHTML = tableHtml(
+    ["Story", "human", ...D.llmModels.map(shortModel)],
+    D.story_counts.map((r) => [
+      r.story, String(r.human), ...D.llmModels.map((m) => String(r[m])),
+    ])
+  );
+}
+
+document.querySelectorAll(".pill").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    axis = btn.dataset.axis;
+    render();
+  });
+});
+
+render();
+</script>
+</body>
+</html>
