@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Ensemble of models vs gpt-4o alone</title>
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js" charset="utf-8"></script>
+  <style>
+    :root {
+      --ink:#1a2332; --muted:#5a6577; --line:#d8dee8; --bg:#f7f8fa;
+      --card:#fff; --accent:#1f4e79; --soft:#eef2f7; --ok:#1e7a46; --info:#2c6eaa; --warn:#9a6b00;
+    }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family: Georgia,"Times New Roman",serif; color:var(--ink); background:var(--bg); line-height:1.55; }
+    .wrap { max-width:1080px; margin:0 auto; padding:1.5rem 1.1rem 3rem; }
+    h1,h2,h3 { font-family: system-ui,-apple-system,sans-serif; font-weight:600; line-height:1.25; }
+    h1 { font-size:clamp(1.45rem,3vw,1.9rem); margin:0 0 .75rem; }
+    h2 { font-size:1.25rem; margin:2rem 0 .65rem; padding-top:.5rem; border-top:1px solid var(--line); }
+    h3 { font-size:1.02rem; margin:1.1rem 0 .45rem; }
+    p { margin:.55rem 0; }
+    .muted { color:var(--muted); font-size:.95rem; }
+    .nav { font-family:system-ui,sans-serif; font-size:.85rem; margin-bottom:1rem; }
+    .nav a { color:var(--accent); }
+    .card { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:1rem 1.1rem; margin:1rem 0; }
+    .card h3 { margin-top:0; }
+    .callout { background:#e8f6ee; border:1px solid #b7dfc6; border-left:4px solid var(--ok); border-radius:6px; padding:.9rem 1rem; margin:1rem 0; }
+    .callout strong { display:block; font-family:system-ui,sans-serif; margin-bottom:.35rem; }
+    .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:.75rem; margin:1rem 0; }
+    .stat { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:.75rem .9rem; }
+    .stat .v { font-family:system-ui,sans-serif; font-size:1.35rem; font-weight:600; color:var(--accent); }
+    .stat.ok .v { color:var(--ok); }
+    .stat .l { font-family:system-ui,sans-serif; font-size:.72rem; text-transform:uppercase; letter-spacing:.03em; color:var(--muted); margin-top:.2rem; }
+    .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+    @media (max-width:820px){ .grid2 { grid-template-columns:1fr; } }
+    .plot { width:100%; min-height:240px; margin:.4rem 0 .6rem; }
+    table { border-collapse:collapse; width:100%; font-size:.88rem; font-family:system-ui,-apple-system,sans-serif; background:var(--card); }
+    th,td { border-bottom:1px solid var(--line); padding:.4rem .55rem; text-align:left; }
+    th { font-size:.72rem; text-transform:uppercase; letter-spacing:.03em; color:var(--muted); background:var(--soft); }
+    td.num, th.num { text-align:right; font-variant-numeric:tabular-nums; }
+    tr.info td { background:#f0f7fc; }
+    tr.warn td { background:#fff7e6; }
+    .scroll { overflow-x:auto; }
+    details { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:.7rem 1rem; margin:1rem 0; }
+    details summary { font-family:system-ui,sans-serif; font-weight:600; cursor:pointer; }
+    footer { margin-top:2.5rem; color:var(--muted); font-size:.85rem; font-family:system-ui,sans-serif; }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <p class="nav">
+    <a href="detailed.html">← Length consistency report</a> ·
+    <a href="index.html">Compact tables</a>
+  </p>
+
+  <h1>Ensemble of models vs gpt-4o alone</h1>
+  <p>
+    We already saw that language models partly match humans on which story parts feel
+    important. A natural next question is: should we trust one strong model (gpt-4o), or
+    combine several models into an ensemble?
+  </p>
+  <p>
+    This report compares both options against human p-caught rankings — for the average
+    across <span id="nStories"></span> stories, and for each story on its own.
+  </p>
+
+  <div class="card">
+    <h3>Introduction — what “ensemble” means here</h3>
+    <p>
+      For each story we build an importance map (p-caught): how often each story segment is
+      mentioned across recalls. Humans give one map. gpt-4o gives another. The other models
+      (deepseek, llama-4, gpt-oss) each give their own maps too.
+    </p>
+    <p><strong>Ensemble (4 models).</strong> We take the four model maps and average them,
+      with equal weight. So each model counts the same, even if one produced more recalls.
+      The result is one combined importance ranking.</p>
+    <p><strong>gpt-4o only.</strong> We use gpt-4o’s map by itself — no help from the other models.</p>
+    <p>
+      We then ask: which ranking is closer to the human map? Closer means higher Spearman ρ
+      (1 = same order of importance, 0 = no link). We also check Kendall τ and overlap of the
+      top 25% most caught segments.
+    </p>
+    <p class="muted">
+      As a side check we also build a 3-model ensemble without gpt-4o, to see whether averaging
+      still helps when gpt-4o is left out.
+    </p>
+  </div>
+
+  <div class="callout" id="mainResult"></div>
+  <div class="stats" id="stats"></div>
+  <p class="muted" id="stdNote"></p>
+
+  <h2>1. Average picture: one model vs the team</h2>
+  <p>
+    First look at the big picture. Each single model already has some agreement with humans.
+    gpt-4o is the best single model here. The ensemble sits higher still — so combining models
+    recovers a bit more of the human importance map than the best model alone.
+  </p>
+
+  <div class="grid2">
+    <div class="card">
+      <h3>Human agreement: singles vs ensemble</h3>
+      <p class="muted">Mean Spearman ρ across stories. Higher = closer to humans.</p>
+      <div class="plot" id="chartPerModel"></div>
+      <p>
+        gpt-oss is the weakest alone (0.551). Averaging still helps because the stronger models
+        pull the map toward humans, and different models catch slightly different segments.
+      </p>
+    </div>
+    <div class="card">
+      <h3>More than Spearman</h3>
+      <p class="muted">Same comparison with other scores (full sample average).</p>
+      <div class="scroll" id="tableMetrics"></div>
+      <p id="ens3Note"></p>
+    </div>
+  </div>
+
+  <h2>2. Does the gain depend on recall length?</h2>
+  <p>
+    We split recalls into length groups by clause count (Q1 = shortest, Q4 = longest), rebuild
+    human / gpt-4o / ensemble maps inside each group, and compare again. If the ensemble only
+    helps for long answers, length is doing part of the work.
+  </p>
+
+  <div class="card">
+    <h3>Human agreement by length group</h3>
+    <p class="muted">Mean Spearman across stories. Length = number of clauses.</p>
+    <div class="plot" id="chartByBin"></div>
+    <p id="binNote"></p>
+  </div>
+  <div class="scroll" id="tableByBin"></div>
+
+  <h2>3. Every story: average is not the whole story</h2>
+  <p>
+    Averages can hide exceptions. Here we show each story twice: once ordered by how well the
+    ensemble matches humans, and once ordered by how much the ensemble beats (or loses to) gpt-4o.
+  </p>
+
+  <div class="card">
+    <h3>Human agreement by story</h3>
+    <p class="muted">Sorted by ensemble ρ (highest first). Two bars per story.</p>
+    <div class="plot" id="chartStories"></div>
+    <p>
+      Hester stories and doSomething / stein sit at the top for the ensemble. schissel_v1-pool
+      stays hardest for both methods, but the ensemble still improves it.
+    </p>
+  </div>
+
+  <div class="card">
+    <h3>Where ensembling helps most (or hurts)</h3>
+    <p class="muted">Difference = ensemble ρ − gpt-4o ρ. Positive means the team beats gpt-4o on that story.</p>
+    <div class="plot" id="chartDelta"></div>
+    <p>
+      Biggest gain: stein (+0.116). The only losses: schissel_v2-lake (−0.097) and boyscout
+      (−0.061). On those two short stories, gpt-4o alone was already a strong match, and averaging
+      in weaker models pulled the map away from humans.
+    </p>
+  </div>
+
+  <h3>Full per-story table (with average row)</h3>
+  <p class="muted">
+    “ens3” = ensemble of the three models without gpt-4o. “gpt↔ens3” = how similar gpt-4o is to
+    that 3-model team. J25 = top-25% segment overlap with humans.
+  </p>
+  <div class="scroll" id="tableStories"></div>
+  <p class="muted">Highlighted story rows are the two cases where gpt-4o alone wins. The bottom row is the mean across stories.</p>
+
+  <h2>4. Length bins inside each story</h2>
+  <p>
+    The chart above uses the full sample. For completeness, here is human↔gpt-4o and
+    human↔ensemble inside each clause-count quartile, story by story.
+  </p>
+  <details open>
+    <summary>Per-story Q1–Q4 comparison</summary>
+    <p class="muted">
+      Each cell pair is gpt-4o / ensemble Spearman vs humans in that length group. Low values on
+      short stories can be noisier because each bin has fewer recalls.
+    </p>
+    <div class="scroll" id="tableStoryBins"></div>
+  </details>
+
+  <h2>5. How to read this carefully</h2>
+  <p><strong>Equal-weight average.</strong> The ensemble averages p-caught values per segment
+    across models. It is not a single mixed pool of all model recalls (that would give more
+    weight to models with more recalls).</p>
+  <p><strong>Why ensembling can help.</strong> Models make different mistakes. Averaging
+    smooths idiosyncratic peaks and keeps segments that several models catch — which often
+    matches what humans catch too.</p>
+  <p><strong>Why ensembling can hurt.</strong> On a few stories gpt-4o is already very close
+    to humans. Adding weaker maps can move the ranking away. That is what we see on
+    schissel_v2-lake and boyscout.</p>
+  <p><strong>Practical takeaway.</strong> If you want one automatic importance map and you
+    can run several models, the 4-model ensemble is the better default on this dataset. If you
+    can run only one model, gpt-4o is still the strongest single choice here.</p>
+
+  <footer>
+    Export of the Cursor canvas <code>ensemble-vs-gpt4o-centrality</code>.
+    Related: <a href="detailed.html">length consistency</a> · <a href="index.html">compact report</a>.
+  </footer>
+</div>
+
+<script>
+const D = {"n_stories": 12, "overall": {"human_gpt4o": 0.657, "human_gpt4o_std": 0.119, "human_ensemble": 0.7, "human_ensemble_std": 0.115, "human_ensemble3": 0.681, "gpt4o_vs_ensemble3": 0.766, "delta": 0.043, "jaccard_gpt4o": 0.415, "jaccard_ensemble": 0.471, "kendall_gpt4o": 0.505, "kendall_ensemble": 0.539, "wins_ensemble": 10, "wins_gpt4o": 2}, "per_model": [{"model": "gpt-4o", "rho": 0.657}, {"model": "deepseek", "rho": 0.634}, {"model": "llama-4", "rho": 0.626}, {"model": "gpt-oss", "rho": 0.551}, {"model": "ensemble (4)", "rho": 0.7}], "by_bin": [{"bin": "Q1", "gpt4o": 0.544, "ensemble": 0.571, "delta": 0.027}, {"bin": "Q2", "gpt4o": 0.586, "ensemble": 0.626, "delta": 0.04}, {"bin": "Q3", "gpt4o": 0.588, "ensemble": 0.662, "delta": 0.074}, {"bin": "Q4", "gpt4o": 0.579, "ensemble": 0.71, "delta": 0.131}, {"bin": "Full", "gpt4o": 0.657, "ensemble": 0.7, "delta": 0.043}], "stories_by_ensemble": [{"story": "hester_v1-park", "gpt4o": 0.754, "ensemble": 0.843, "delta": 0.089, "j_g": 0.5, "j_e": 0.647, "ens3": 0.829, "g_vs_e3": 0.749, "n": 54}, {"story": "hester_v2-church", "gpt4o": 0.762, "ensemble": 0.843, "delta": 0.081, "j_g": 0.556, "j_e": 0.647, "ens3": 0.837, "g_vs_e3": 0.858, "n": 54}, {"story": "doSomething", "gpt4o": 0.759, "ensemble": 0.817, "delta": 0.058, "j_g": 0.464, "j_e": 0.556, "ens3": 0.813, "g_vs_e3": 0.859, "n": 81}, {"story": "stein", "gpt4o": 0.7, "ensemble": 0.816, "delta": 0.116, "j_g": 0.5, "j_e": 0.535, "ens3": 0.82, "g_vs_e3": 0.805, "n": 130}, {"story": "bear", "gpt4o": 0.694, "ensemble": 0.741, "delta": 0.047, "j_g": 0.442, "j_e": 0.476, "ens3": 0.727, "g_vs_e3": 0.825, "n": 122}, {"story": "panic", "gpt4o": 0.667, "ensemble": 0.715, "delta": 0.048, "j_g": 0.474, "j_e": 0.474, "ens3": 0.692, "g_vs_e3": 0.741, "n": 56}, {"story": "schissel_v2-lake", "gpt4o": 0.789, "ensemble": 0.693, "delta": -0.097, "j_g": 0.429, "j_e": 0.429, "ens3": 0.613, "g_vs_e3": 0.745, "n": 18}, {"story": "boyscout", "gpt4o": 0.726, "ensemble": 0.666, "delta": -0.061, "j_g": 0.429, "j_e": 0.667, "ens3": 0.592, "g_vs_e3": 0.714, "n": 19}, {"story": "triplett_v1-rookie", "gpt4o": 0.576, "ensemble": 0.61, "delta": 0.035, "j_g": 0.143, "j_e": 0.231, "ens3": 0.59, "g_vs_e3": 0.592, "n": 32}, {"story": "costa", "gpt4o": 0.531, "ensemble": 0.583, "delta": 0.052, "j_g": 0.463, "j_e": 0.508, "ens3": 0.568, "g_vs_e3": 0.698, "n": 194}, {"story": "triplett_v2-catlady", "gpt4o": 0.489, "ensemble": 0.549, "delta": 0.061, "j_g": 0.333, "j_e": 0.231, "ens3": 0.567, "g_vs_e3": 0.833, "n": 32}, {"story": "schissel_v1-pool", "gpt4o": 0.437, "ensemble": 0.529, "delta": 0.092, "j_g": 0.25, "j_e": 0.25, "ens3": 0.529, "g_vs_e3": 0.778, "n": 18}], "stories_by_delta": [{"story": "stein", "gpt4o": 0.7, "ensemble": 0.816, "delta": 0.116}, {"story": "schissel_v1-pool", "gpt4o": 0.437, "ensemble": 0.529, "delta": 0.092}, {"story": "hester_v1-park", "gpt4o": 0.754, "ensemble": 0.843, "delta": 0.089}, {"story": "hester_v2-church", "gpt4o": 0.762, "ensemble": 0.843, "delta": 0.081}, {"story": "triplett_v2-catlady", "gpt4o": 0.489, "ensemble": 0.549, "delta": 0.061}, {"story": "doSomething", "gpt4o": 0.759, "ensemble": 0.817, "delta": 0.058}, {"story": "costa", "gpt4o": 0.531, "ensemble": 0.583, "delta": 0.052}, {"story": "panic", "gpt4o": 0.667, "ensemble": 0.715, "delta": 0.048}, {"story": "bear", "gpt4o": 0.694, "ensemble": 0.741, "delta": 0.047}, {"story": "triplett_v1-rookie", "gpt4o": 0.576, "ensemble": 0.61, "delta": 0.035}, {"story": "boyscout", "gpt4o": 0.726, "ensemble": 0.666, "delta": -0.061}, {"story": "schissel_v2-lake", "gpt4o": 0.789, "ensemble": 0.693, "delta": -0.097}], "by_story_bin": [{"story": "hester_v1-park", "Q1": {"g": 0.794, "e": 0.789}, "Q2": {"g": 0.649, "e": 0.757}, "Q3": {"g": 0.713, "e": 0.833}, "Q4": {"g": 0.647, "e": 0.846}}, {"story": "hester_v2-church", "Q1": {"g": 0.694, "e": 0.806}, "Q2": {"g": 0.724, "e": 0.834}, "Q3": {"g": 0.749, "e": 0.767}, "Q4": {"g": 0.623, "e": 0.799}}, {"story": "doSomething", "Q1": {"g": 0.592, "e": 0.73}, "Q2": {"g": 0.654, "e": 0.762}, "Q3": {"g": 0.704, "e": 0.774}, "Q4": {"g": 0.618, "e": 0.696}}, {"story": "stein", "Q1": {"g": 0.507, "e": 0.573}, "Q2": {"g": 0.644, "e": 0.801}, "Q3": {"g": 0.645, "e": 0.786}, "Q4": {"g": 0.644, "e": 0.774}}, {"story": "bear", "Q1": {"g": 0.499, "e": 0.498}, "Q2": {"g": 0.711, "e": 0.706}, "Q3": {"g": 0.646, "e": 0.718}, "Q4": {"g": 0.611, "e": 0.727}}, {"story": "panic", "Q1": {"g": 0.596, "e": 0.684}, "Q2": {"g": 0.618, "e": 0.677}, "Q3": {"g": 0.448, "e": 0.594}, "Q4": {"g": 0.581, "e": 0.751}}, {"story": "schissel_v2-lake", "Q1": {"g": 0.684, "e": 0.596}, "Q2": {"g": 0.663, "e": 0.605}, "Q3": {"g": 0.715, "e": 0.732}, "Q4": {"g": 0.695, "e": 0.715}}, {"story": "boyscout", "Q1": {"g": 0.452, "e": 0.379}, "Q2": {"g": 0.465, "e": 0.471}, "Q3": {"g": 0.557, "e": 0.533}, "Q4": {"g": 0.749, "e": 0.813}}, {"story": "triplett_v1-rookie", "Q1": {"g": 0.61, "e": 0.475}, "Q2": {"g": 0.345, "e": 0.506}, "Q3": {"g": 0.419, "e": 0.753}, "Q4": {"g": 0.48, "e": 0.598}}, {"story": "costa", "Q1": {"g": 0.419, "e": 0.362}, "Q2": {"g": 0.51, "e": 0.59}, "Q3": {"g": 0.468, "e": 0.323}, "Q4": {"g": 0.415, "e": 0.587}}, {"story": "triplett_v2-catlady", "Q1": {"g": 0.385, "e": 0.563}, "Q2": {"g": 0.481, "e": 0.383}, "Q3": {"g": 0.285, "e": 0.493}, "Q4": {"g": 0.581, "e": 0.749}}, {"story": "schissel_v1-pool", "Q1": {"g": 0.296, "e": 0.397}, "Q2": {"g": 0.567, "e": 0.42}, "Q3": {"g": 0.705, "e": 0.641}, "Q4": {"g": 0.305, "e": 0.463}}]};
+
+function fmt(x, d=3) {
+  if (x == null || Number.isNaN(x)) return "—";
+  return Number(x).toFixed(d);
+}
+function signed(x, d=3) {
+  const s = x >= 0 ? "+" : "";
+  return s + Number(x).toFixed(d);
+}
+
+function tableHtml(headers, rows, opts={}) {
+  const aligns = opts.align || headers.map((_,i)=> i===0 ? "left":"right");
+  const tones = opts.rowTone || [];
+  let h = "<table><thead><tr>";
+  headers.forEach((hdr,i)=>{ h += `<th class="${aligns[i]==='right'?'num':''}">${hdr}</th>`; });
+  h += "</tr></thead><tbody>";
+  rows.forEach((row,ri)=>{
+    const cls = tones[ri] ? ` class="${tones[ri]}"` : "";
+    h += `<tr${cls}>`;
+    row.forEach((cell,i)=>{ h += `<td class="${aligns[i]==='right'?'num':''}">${cell}</td>`; });
+    h += "</tr>";
+  });
+  return h + "</tbody></table>";
+}
+
+const layoutBase = {
+  margin:{l:90,r:20,t:20,b:40},
+  paper_bgcolor:"rgba(0,0,0,0)",
+  plot_bgcolor:"#f4f6f9",
+  font:{family:"system-ui, sans-serif", size:12, color:"#1a2332"},
+};
+
+function barH(el, categories, series, opts={}) {
+  const colors = ["#8e9aab", "#1e7a46", "#2c6eaa", "#1f4e79"];
+  const data = series.map((s,i)=>({
+    type:"bar", orientation:"h", name:s.name,
+    y: categories.slice().reverse(),
+    x: s.data.slice().reverse(),
+    marker:{color: s.color || colors[i%colors.length]},
+  }));
+  const shapes = [];
+  if (opts.ref != null) {
+    shapes.push({type:"line", yref:"paper", y0:0, y1:1, x0:opts.ref, x1:opts.ref,
+      line:{color:"#888", width:1, dash:"dot"}});
+  }
+  if (opts.zero) {
+    shapes.push({type:"line", yref:"paper", y0:0, y1:1, x0:0, x1:0,
+      line:{color:"#888", width:1, dash:"dot"}});
+  }
+  Plotly.newPlot(el, data, {
+    ...layoutBase,
+    barmode: series.length>1 ? "group":"relative",
+    margin:{l:130,r:30,t:30,b:30},
+    legend:{orientation:"h", y:1.12},
+    shapes,
+    xaxis:{...(opts.xRange?{range:opts.xRange}:{}), gridcolor:"#e2e8f0"},
+    height: opts.height || Math.max(240, categories.length*36+50),
+  }, {displayModeBar:false, responsive:true});
+}
+
+function barV(el, categories, series, opts={}) {
+  const colors = ["#8e9aab", "#1e7a46"];
+  const data = series.map((s,i)=>({
+    type:"bar", name:s.name, x:categories, y:s.data,
+    marker:{color:s.color || colors[i%colors.length]},
+  }));
+  Plotly.newPlot(el, data, {
+    ...layoutBase,
+    barmode:"group",
+    margin:{l:50,r:20,t:30,b:50},
+    legend:{orientation:"h", y:1.12},
+    yaxis:{range:opts.yRange||[0,1], gridcolor:"#e2e8f0"},
+    height:opts.height||280,
+  }, {displayModeBar:false, responsive:true});
+}
+
+const o = D.overall;
+document.getElementById("nStories").textContent = D.n_stories;
+document.getElementById("mainResult").innerHTML =
+  `<strong>Main result</strong> On average, the 4-model ensemble matches humans better than gpt-4o alone (ρ = ${fmt(o.human_ensemble)} vs ${fmt(o.human_gpt4o)}; gain ≈ ${signed(o.delta)}). The ensemble wins on ${o.wins_ensemble} of ${D.n_stories} stories; gpt-4o wins on ${o.wins_gpt4o}. The gain is small at short lengths and larger for long recalls.`;
+
+document.getElementById("stats").innerHTML = `
+  <div class="stat ok"><div class="v">${fmt(o.human_ensemble)}</div><div class="l">Human ↔ ensemble</div></div>
+  <div class="stat"><div class="v">${fmt(o.human_gpt4o)}</div><div class="l">Human ↔ gpt-4o only</div></div>
+  <div class="stat ok"><div class="v">${signed(o.delta)}</div><div class="l">Average gain from ensemble</div></div>
+  <div class="stat"><div class="v">${o.wins_ensemble} / ${D.n_stories}</div><div class="l">Stories where ensemble wins</div></div>
+  <div class="stat"><div class="v">${fmt(o.human_ensemble3)}</div><div class="l">Human ↔ ensemble without gpt-4o</div></div>
+`;
+document.getElementById("stdNote").textContent =
+  `Averages are means across ${D.n_stories} stories (full sample). ± ${fmt(o.human_ensemble_std)} for ensemble, ± ${fmt(o.human_gpt4o_std)} for gpt-4o.`;
+
+barH("chartPerModel", D.per_model.map(m=>m.model), [{
+  name:"Spearman ρ vs human", data:D.per_model.map(m=>m.rho), color:"#2c6eaa"
+}], {xRange:[0,1.05], ref:o.human_gpt4o, height:260});
+
+document.getElementById("tableMetrics").innerHTML = tableHtml(
+  ["Metric","gpt-4o only","Ensemble (4)","Gain"],
+  [
+    ["Spearman ρ", fmt(o.human_gpt4o), fmt(o.human_ensemble), signed(o.delta)],
+    ["Kendall τ", fmt(o.kendall_gpt4o), fmt(o.kendall_ensemble), signed(o.kendall_ensemble-o.kendall_gpt4o)],
+    ["Top-25% Jaccard", fmt(o.jaccard_gpt4o), fmt(o.jaccard_ensemble), signed(o.jaccard_ensemble-o.jaccard_gpt4o)],
+    ["Ensemble without gpt-4o", "—", fmt(o.human_ensemble3), signed(o.human_ensemble3-o.human_gpt4o)],
+    ["gpt-4o ↔ other 3 models", fmt(o.gpt4o_vs_ensemble3), "—", "—"],
+  ]
+);
+document.getElementById("ens3Note").innerHTML =
+  `Even without gpt-4o, a 3-model ensemble (${fmt(o.human_ensemble3)}) still beats gpt-4o alone on average. gpt-4o and that 3-model team also agree strongly with each other (${fmt(o.gpt4o_vs_ensemble3)}), so they share a lot of structure — but the average still moves closer to humans.`;
+
+barV("chartByBin", D.by_bin.map(b=>b.bin), [
+  {name:"gpt-4o only", data:D.by_bin.map(b=>b.gpt4o), color:"#8e9aab"},
+  {name:"Ensemble (4)", data:D.by_bin.map(b=>b.ensemble), color:"#1e7a46"},
+], {height:300});
+document.getElementById("binNote").innerHTML =
+  `The ensemble stays ahead in every bin. The gap grows with length: about ${signed(D.by_bin[0].delta)} in Q1, up to ${signed(D.by_bin[3].delta)} in Q4. Long recalls give each model more room to disagree — and averaging those differences helps more.`;
+document.getElementById("tableByBin").innerHTML = tableHtml(
+  ["Length bin","Human ↔ gpt-4o","Human ↔ ensemble","Gain"],
+  D.by_bin.map(b=>[b.bin, fmt(b.gpt4o), fmt(b.ensemble), signed(b.delta)])
+);
+
+barH("chartStories", D.stories_by_ensemble.map(s=>s.story), [
+  {name:"gpt-4o only", data:D.stories_by_ensemble.map(s=>s.gpt4o), color:"#8e9aab"},
+  {name:"Ensemble (4)", data:D.stories_by_ensemble.map(s=>s.ensemble), color:"#1e7a46"},
+], {xRange:[0,1.05], height:420});
+
+barH("chartDelta", D.stories_by_delta.map(s=>s.story), [{
+  name:"Ensemble gain vs gpt-4o",
+  data:D.stories_by_delta.map(s=>s.delta),
+  color:"#2c6eaa",
+}], {zero:true, height:420});
+
+document.getElementById("tableStories").innerHTML = tableHtml(
+  ["Story","Segs","gpt-4o","Ensemble","Gain","ens3","gpt↔ens3","J25 gpt","J25 ens"],
+  [
+    ...D.stories_by_ensemble.map(s=>[
+      s.story, String(s.n), fmt(s.gpt4o), fmt(s.ensemble), signed(s.delta),
+      fmt(s.ens3), fmt(s.g_vs_e3), fmt(s.j_g), fmt(s.j_e)
+    ]),
+    ["AVERAGE","—",fmt(o.human_gpt4o),fmt(o.human_ensemble),signed(o.delta),
+     fmt(o.human_ensemble3),fmt(o.gpt4o_vs_ensemble3),fmt(o.jaccard_gpt4o),fmt(o.jaccard_ensemble)],
+  ],
+  {rowTone:[
+    ...D.stories_by_ensemble.map(s=> s.delta<0 ? "warn":""),
+    "info"
+  ]}
+);
+
+const binByStory = Object.fromEntries(D.by_story_bin.map(b=>[b.story,b]));
+document.getElementById("tableStoryBins").innerHTML = tableHtml(
+  ["Story","Q1 gpt","Q1 ens","Q2 gpt","Q2 ens","Q3 gpt","Q3 ens","Q4 gpt","Q4 ens"],
+  [
+    ...D.stories_by_ensemble.map(s=>{
+      const b = binByStory[s.story];
+      return [s.story, fmt(b.Q1.g), fmt(b.Q1.e), fmt(b.Q2.g), fmt(b.Q2.e), fmt(b.Q3.g), fmt(b.Q3.e), fmt(b.Q4.g), fmt(b.Q4.e)];
+    }),
+    ["AVERAGE",
+      fmt(D.by_bin[0].gpt4o), fmt(D.by_bin[0].ensemble),
+      fmt(D.by_bin[1].gpt4o), fmt(D.by_bin[1].ensemble),
+      fmt(D.by_bin[2].gpt4o), fmt(D.by_bin[2].ensemble),
+      fmt(D.by_bin[3].gpt4o), fmt(D.by_bin[3].ensemble)],
+  ],
+  {rowTone:[...D.stories_by_ensemble.map(()=> ""), "info"]}
+);
+</script>
+</body>
+</html>
