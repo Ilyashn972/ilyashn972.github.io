@@ -59,12 +59,36 @@
       <p class="report-desc">For Costa lengths 1000 and 1175: m-bit rate of one held-out summary, one length-matched recall, and that recall rewritten more briefly, against each remaining rephrased GPT-4o summary. Pages: <a href="costa_matched_length_brevity_rate_1000.html">1000</a> · <a href="costa_matched_length_brevity_rate_1175.html">1175</a>.</p>
     </li>
     <li>
+      <div class="report-title"><a href="qwen_avg_recall_rate.html">Qwen average-recall rate</a></div>
+      <p class="report-desc">Every story: one average-length recall, the GPT-4o summary nearest 60% of that length, a brevity rewrite, and two more recalls matched to those lengths. Mean rates are the <a href="qwen_avg_recall_rate_means.html">bar charts</a>. Qwen3.5 9B.</p>
+    </li>
+    <li>
+      <div class="report-title"><a href="rewrite_efficiency_scatters.html">Per-story total m-bit scatters</a></div>
+      <p class="report-desc">One page per story for Bonsai and for Qwen3.5 9B. The first scatter is the GPT-4o summary and human recall with the smallest length gap; four more are paired by length rank. Dotted vertical lines mark each context length.</p>
+    </li>
+    <li>
+      <div class="report-title"><a href="qwen_rewrite_efficiency_report.html">Qwen3.5 9B rewrite efficiency</a></div>
+      <p class="report-desc">Same 12-story sample as the Bonsai page, scored with Qwen/Qwen3.5-9B. Four texts each of a GPT-4o summary, a human recall, an own-words rewrite, and a brevity rewrite, against the same rephrased summary targets.</p>
+    </li>
+    <li>
+      <div class="report-title"><a href="bonsai_rewrite_efficiency_report.html">Bonsai rewrite efficiency</a></div>
+      <p class="report-desc">All 12 stories, scored with Ternary Bonsai 27B. Four texts each of a GPT-4o summary, a human recall, an own-words rewrite, and a brevity rewrite, against the same rephrased summary targets. Raise the sample with <code>--n</code>; cached pairs are kept.</p>
+    </li>
+    <li>
+      <div class="report-title"><a href="recall_rewrite_efficiency_report.html">Summary efficiency vs rewritten recalls</a></div>
+      <p class="report-desc">All 12 stories. m-bit rate of a GPT-4o summary, the human recall, a rewrite in the model’s own words, and a brevity rewrite, scored on the same rephrased summary targets. Every story is plotted; the event-set gate is only a side count.</p>
+    </li>
+    <li>
       <div class="report-title"><a href="recall_brevity_rewrite_report.html">Recall brevity rewrite</a></div>
       <p class="report-desc">Meaning-preserving brevity rewrite of human recalls (same events, shorter wording). Asks what happens to m-bit rate when an LLM compresses a recall without adding or removing facts. Paired original vs rewrite, gated by segment-set overlap.</p>
     </li>
     <li>
       <div class="report-title"><a href="mbits.html">Mbits report</a></div>
       <p class="report-desc">Results related to meaningful bits (difference in sum of log-probabilities with vs without recall as preceding context). Includes prompts, same-subject mbits plots, recall-vs-summaries plots, and links to various mbits visualizations and code.</p>
+    </li>
+    <li>
+      <div class="report-title"><a href="cefr_estimate_sampled_report.html">Sampled linguistic profile (CEFR + native metrics)</a></div>
+      <p class="report-desc">Seed-42 sample of 12 original stories, 4 human recalls, and 4 GPT-4o summaries: register, lexical density, MATTR, rare-word rate, and a gpt-5.6 CEFR-like judge. Native-text metrics are the headline; CEFR is a caveated secondary estimate.</p>
     </li>
     <li>
       <div class="report-title"><a href="mbits_vs_pcaught_segments_report.html">Do m-bits and p-caught mark the same segments?</a></div>
@@ -78,6 +102,10 @@
 
   <h2>Emulation and recall simulation</h2>
   <ul class="report-list">
+    <li>
+      <div class="report-title"><a href="hf_clause_level_dataset.html">Hugging Face clause-level dataset</a></div>
+      <p class="report-desc">How the Hugging Face release CSV is generated: stories → human/emulation recalls → clause segmentation → segment alignment → <code>build_hf_clause_level_dataset.py</code>. Schema, current counts (~130k clauses), anonymization, and rebuild/push commands.</p>
+    </li>
     <li>
       <div class="report-title"><a href="emulation.html">Emulation report</a></div>
       <p class="report-desc">Toward emulating human recall: LLM-based emulation (keypoints vs clauses, correlation vs GPT-4o max clause id, heatmaps, etc.) and links to plots grouped by story. Compares emulated vs real recall patterns.</p>

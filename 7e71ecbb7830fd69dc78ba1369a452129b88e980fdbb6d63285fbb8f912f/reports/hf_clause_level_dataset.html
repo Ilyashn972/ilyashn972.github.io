@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Hugging Face clause-level dataset</title>
+  <style>
+    :root {
+      --ink: #1a2332;
+      --muted: #5a6577;
+      --line: #d8dee8;
+      --bg: #f7f8fa;
+      --card: #fff;
+      --accent: #1f4e79;
+      --soft: #eef2f7;
+      --ok: #1e7a46;
+      --info: #2c6eaa;
+      --warn: #8a5a00;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.55;
+    }
+    .wrap { max-width: 920px; margin: 0 auto; padding: 1.5rem 1.1rem 3rem; }
+    h1, h2, h3 {
+      font-family: system-ui, -apple-system, sans-serif;
+      font-weight: 600;
+      line-height: 1.25;
+    }
+    h1 { font-size: clamp(1.45rem, 3vw, 1.9rem); margin: 0 0 .75rem; }
+    h2 {
+      font-size: 1.25rem;
+      margin: 2rem 0 .65rem;
+      padding-top: .5rem;
+      border-top: 1px solid var(--line);
+    }
+    h3 { font-size: 1.02rem; margin: 1.1rem 0 .45rem; }
+    p { margin: .55rem 0; }
+    ul, ol { margin: .45rem 0 .7rem; padding-left: 1.25rem; }
+    li { margin: .25rem 0; }
+    .muted { color: var(--muted); font-size: .95rem; }
+    .nav { font-family: system-ui, sans-serif; font-size: .85rem; margin-bottom: 1rem; }
+    .nav a { color: var(--accent); }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 1rem 1.1rem;
+      margin: 1rem 0;
+    }
+    .card h3 { margin-top: 0; }
+    .callout {
+      background: #eaf3fb;
+      border: 1px solid #c5daf0;
+      border-left: 4px solid var(--info);
+      border-radius: 6px;
+      padding: .9rem 1rem;
+      margin: 1rem 0;
+    }
+    .callout.warn {
+      background: #fff8e8;
+      border-color: #f0d9a0;
+      border-left-color: var(--warn);
+    }
+    .callout strong {
+      display: block;
+      font-family: system-ui, sans-serif;
+      margin-bottom: .35rem;
+    }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: .75rem;
+      margin: 1rem 0;
+    }
+    .stat {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: .75rem .9rem;
+    }
+    .stat .v {
+      font-family: system-ui, sans-serif;
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+    .stat .l {
+      font-family: system-ui, sans-serif;
+      font-size: .72rem;
+      text-transform: uppercase;
+      letter-spacing: .03em;
+      color: var(--muted);
+      margin-top: .2rem;
+    }
+    .flow {
+      display: grid;
+      gap: .55rem;
+      margin: 1rem 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: .9rem;
+    }
+    .flow-step {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: .75rem .9rem;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: .75rem;
+      align-items: start;
+    }
+    .flow-num {
+      width: 1.7rem;
+      height: 1.7rem;
+      border-radius: 999px;
+      background: var(--soft);
+      color: var(--accent);
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: .85rem;
+    }
+    .flow-step code {
+      font-size: .82rem;
+    }
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      font-size: .88rem;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--card);
+    }
+    th, td {
+      border-bottom: 1px solid var(--line);
+      padding: .45rem .55rem;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      font-size: .72rem;
+      text-transform: uppercase;
+      letter-spacing: .03em;
+      color: var(--muted);
+      background: var(--soft);
+    }
+    code, pre {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    code {
+      background: var(--soft);
+      padding: .08rem .3rem;
+      border-radius: 4px;
+      font-size: .86em;
+    }
+    pre {
+      background: #1a2332;
+      color: #e8eef7;
+      border-radius: 8px;
+      padding: .9rem 1rem;
+      overflow-x: auto;
+      font-size: .82rem;
+      line-height: 1.45;
+    }
+    .toc {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: .85rem 1rem;
+      font-family: system-ui, sans-serif;
+      font-size: .9rem;
+    }
+    .toc ol { margin: .4rem 0 0; }
+    .toc a { color: var(--accent); text-decoration: none; }
+    .toc a:hover { text-decoration: underline; }
+    .pill-row { display: flex; flex-wrap: wrap; gap: .4rem; margin: .6rem 0; }
+    .pill {
+      font-family: system-ui, sans-serif;
+      font-size: .78rem;
+      background: var(--soft);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: .2rem .65rem;
+      color: var(--ink);
+    }
+    footer {
+      margin-top: 2.5rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: .85rem;
+      font-family: system-ui, sans-serif;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="nav">
+      <a href="../index.html">Home</a> ·
+      <a href="index.html">Reports</a> ·
+      <a href="recall_emulation_report.html">Recall emulation</a>
+    </div>
+
+    <h1>How the Hugging Face clause-level dataset is generated</h1>
+    <p class="muted">
+      Explains the pipeline behind
+      <code>output/hf/hf_clause_level_dataset.csv</code>,
+      built by <code>tools/build_hf_clause_level_dataset.py</code>
+      for sharing or publishing on Hugging Face.
+    </p>
+
+    <div class="callout">
+      <strong>One sentence</strong>
+      One row = one recall clause (human or LLM emulation), mapped to zero or more
+      sentence-like story segments from the same autobiographical narrative.
+    </div>
+
+    <div class="stats">
+      <div class="stat"><div class="v">129,699</div><div class="l">Clause rows</div></div>
+      <div class="stat"><div class="v">12</div><div class="l">Stories</div></div>
+      <div class="stat"><div class="v">942</div><div class="l">Human recalls</div></div>
+      <div class="stat"><div class="v">5,230</div><div class="l">Emulation recalls</div></div>
+      <div class="stat"><div class="v">4</div><div class="l">Models</div></div>
+      <div class="stat"><div class="v">2.13</div><div class="l">Mean segments / clause</div></div>
+    </div>
+
+    <nav class="toc" aria-label="Contents">
+      <strong style="font-family: system-ui, sans-serif;">Contents</strong>
+      <ol>
+        <li><a href="#overview">Overview</a></li>
+        <li><a href="#pipeline">Generation pipeline</a></li>
+        <li><a href="#sources">Source files on disk</a></li>
+        <li><a href="#builder">Builder script</a></li>
+        <li><a href="#schema">Schema</a></li>
+        <li><a href="#counts">Current counts</a></li>
+        <li><a href="#privacy">Anonymization</a></li>
+        <li><a href="#rebuild">Rebuild and push</a></li>
+        <li><a href="#uses">Intended uses and caveats</a></li>
+      </ol>
+    </nav>
+
+    <h2 id="overview">Overview</h2>
+    <p>
+      The released table unifies three kinds of material for every story in
+      <code>story_names.txt</code>:
+    </p>
+    <ul>
+      <li><strong>Original narratives</strong>, split into numbered story segments.</li>
+      <li><strong>Human free recalls</strong>, split into clauses and aligned to those segments.</li>
+      <li><strong>LLM emulation recalls</strong> from up to four models, processed by the same clause and alignment pipeline.</li>
+    </ul>
+    <div class="pill-row">
+      <span class="pill">schissel_v1-pool</span>
+      <span class="pill">schissel_v2-lake</span>
+      <span class="pill">boyscout</span>
+      <span class="pill">triplett_v1-rookie</span>
+      <span class="pill">triplett_v2-catlady</span>
+      <span class="pill">hester_v1-park</span>
+      <span class="pill">hester_v2-church</span>
+      <span class="pill">panic</span>
+      <span class="pill">doSomething</span>
+      <span class="pill">bear</span>
+      <span class="pill">stein</span>
+      <span class="pill">costa</span>
+    </div>
+    <p class="muted">
+      Models included when emulation directories exist:
+      <code>gpt-4o</code>,
+      <code>llama-4-maverick-17b</code>,
+      <code>deepseek</code>,
+      <code>gpt-oss-120b</code>.
+      The builder only aggregates already-processed data; it does not call models.
+    </p>
+
+    <h2 id="pipeline">Generation pipeline</h2>
+    <p>
+      End-to-end, the public CSV is the last aggregation step. Upstream steps create
+      the per-story CSVs that the builder reads.
+    </p>
+    <div class="flow">
+      <div class="flow-step">
+        <div class="flow-num">1</div>
+        <div>
+          <strong>Stories → segments</strong><br/>
+          Autobiographical narratives are segmented into sentence-like units
+          (<code>segments.csv</code>). Labov-origin stories reuse clause boundaries
+          from that tradition; GPT-4 paraphrases inherit corresponding boundaries.
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-num">2</div>
+        <div>
+          <strong>Human recalls</strong><br/>
+          ~100 Prolific participants per story produce free-text recalls after reading.
+          Text is clause-segmented into <code>recalls_segmented.csv</code>.
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-num">3</div>
+        <div>
+          <strong>Emulation recalls</strong><br/>
+          Models are prompted to emit multiple independent human-like recalls of the
+          full narrative (delimiter <code>&lt;&lt;&lt;RECALL&gt;&gt;&gt;</code>).
+          Outputs go through the same clause segmentation as humans, under
+          <code>data/processed/&lt;story&gt;_emulate-recall-&lt;model&gt;/</code>.
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-num">4</div>
+        <div>
+          <strong>Clause → segment alignment</strong><br/>
+          Each recall clause is mapped to zero or more story segments
+          (many-to-many allowed). Stored as
+          <code>clauses_to_segments_set.csv</code>
+          (or <code>mappings_to_segments.csv</code> when needed).
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-num">5</div>
+        <div>
+          <strong>HF builder aggregation</strong><br/>
+          <code>tools/build_hf_clause_level_dataset.py</code> joins human + emulation
+          tables, anonymizes human <code>recall_id</code> values, writes the unified CSV,
+          and optionally pushes a Hugging Face <code>datasets.Dataset</code>.
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Emulation prompt (summary)</h3>
+      <p class="muted" style="margin-top:0">
+        Models receive the full narrative and instructions to generate N independent
+        free-form recalls that may vary in wording, detail, order, and omissions.
+        Responses are split on <code>&lt;&lt;&lt;RECALL&gt;&gt;&gt;</code>, optionally
+        stripped of provider thinking tags, then segmented and aligned like human recalls.
+      </p>
+    </div>
+
+    <h2 id="sources">Source files on disk</h2>
+    <table>
+      <thead>
+        <tr><th>Material</th><th>Path pattern</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Story segments</td>
+          <td><code>data/processed/&lt;story&gt;/segments.csv</code><br/>
+            <span class="muted">(fallback: under an emulate-recall directory)</span></td>
+        </tr>
+        <tr>
+          <td>Human clauses</td>
+          <td><code>data/processed/&lt;story&gt;/recalls_segmented.csv</code></td>
+        </tr>
+        <tr>
+          <td>Human clause→segment maps</td>
+          <td><code>data/processed/&lt;story&gt;/clauses_to_segments_set.csv</code></td>
+        </tr>
+        <tr>
+          <td>Emulation clauses + maps</td>
+          <td><code>data/processed/&lt;story&gt;_emulate-recall-&lt;model&gt;/</code>
+            with the same CSV names</td>
+        </tr>
+        <tr>
+          <td>Story list</td>
+          <td><code>story_names.txt</code></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2 id="builder">Builder script</h2>
+    <p>
+      The script loads those artifacts for every story, normalizes segment-ID lists,
+      joins segment texts, anonymizes human recall IDs, and concatenates everything
+      into one table. Missing (story, model) directories are skipped — the script does
+      not regenerate emulations.
+    </p>
+    <pre>python tools/build_hf_clause_level_dataset.py --stories-file story_names.txt</pre>
+    <p>Default outputs (under gitignored <code>output/</code>):</p>
+    <ul>
+      <li><code>output/hf/hf_clause_level_dataset.csv</code> — public-facing dataset</li>
+      <li><code>output/hf/hf_human_recall_id_map.csv</code> — private original→anonymized human IDs</li>
+    </ul>
+
+    <h2 id="schema">Schema</h2>
+    <p>Each row is one clause.</p>
+    <table>
+      <thead>
+        <tr><th>Column</th><th>Description</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>story_id</code></td><td>Base story name (e.g. <code>costa</code>).</td></tr>
+        <tr><td><code>source</code></td><td><code>human</code> or <code>emulation</code>.</td></tr>
+        <tr>
+          <td><code>model</code></td>
+          <td><code>human</code>, or one of
+            <code>gpt-4o</code> /
+            <code>llama-4-maverick-17b</code> /
+            <code>deepseek</code> /
+            <code>gpt-oss-120b</code>.</td>
+        </tr>
+        <tr>
+          <td><code>recall_id</code></td>
+          <td>Humans: anonymized <code>H0001</code>… Emulations: pipeline ID.</td>
+        </tr>
+        <tr><td><code>recall_clause_id</code></td><td>Clause index within that recall.</td></tr>
+        <tr><td><code>recall_clause_text</code></td><td>Clause text.</td></tr>
+        <tr><td><code>story_segment_ids</code></td><td>Mapped segment IDs (may be empty).</td></tr>
+        <tr><td><code>story_segment_texts</code></td><td>Texts aligned with those IDs.</td></tr>
+        <tr><td><code>n_segments_mapped</code></td><td>Fan-out: <code>len(story_segment_ids)</code>.</td></tr>
+      </tbody>
+    </table>
+    <p class="muted">
+      Example row: story <code>schissel_v1-pool</code>, human clause
+      “My best friend pushed me into the pool” mapped to segments
+      <code>[1, 11, 12]</code>.
+    </p>
+
+    <h2 id="counts">Current counts</h2>
+    <p class="muted">From the existing <code>output/hf/hf_clause_level_dataset.csv</code> (April 2026 build).</p>
+    <table>
+      <thead>
+        <tr><th>Source / model</th><th>Recalls</th><th>Clauses</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>human</td><td>942</td><td>20,383</td></tr>
+        <tr><td>emulation / gpt-4o</td><td>1,456</td><td>28,832</td></tr>
+        <tr><td>emulation / deepseek</td><td>1,271</td><td>28,880</td></tr>
+        <tr><td>emulation / gpt-oss-120b</td><td>1,263</td><td>30,186</td></tr>
+        <tr><td>emulation / llama-4-maverick-17b</td><td>1,240</td><td>21,418</td></tr>
+        <tr><td><strong>Total</strong></td><td><strong>6,172</strong></td><td><strong>129,699</strong></td></tr>
+      </tbody>
+    </table>
+    <p>~0.4% of clauses have no mapped segments (<code>n_segments_mapped = 0</code>).</p>
+
+    <h2 id="privacy">Anonymization</h2>
+    <ul>
+      <li>Only human <code>recall_id</code> is anonymized (stable <code>H0001</code>, <code>H0002</code>, … across stories).</li>
+      <li>Story text and clause text are <em>not</em> rewritten.</li>
+      <li><code>hf_human_recall_id_map.csv</code> stays private and must not be uploaded with the Hub dataset.</li>
+      <li>Emulation <code>recall_id</code> values stay as produced by the pipeline.</li>
+    </ul>
+    <div class="callout warn">
+      <strong>Privacy caveat</strong>
+      Anonymized IDs do not make the clause text non-identifying. Narratives include
+      emotionally intense / medical / grief content; handle downstream use carefully.
+    </div>
+
+    <h2 id="rebuild">Rebuild and push</h2>
+    <pre># Rebuild CSV + private ID map
+python tools/build_hf_clause_level_dataset.py \
+  --stories-file story_names.txt
+
+# Optional: push to Hugging Face (needs `datasets` + HF auth)
+python tools/build_hf_clause_level_dataset.py \
+  --stories-file story_names.txt \
+  --push-to-hub your-username/narrative-emulation-clauses</pre>
+    <p class="muted">
+      Hub card text lives in <code>hf/README.md</code>.
+      Longer write-up:
+      <code>docs/hf_narrative_emulation_dataset.md</code>.
+      Paper-style construction notes:
+      <code>papers/llm_recall_memory_dataset/</code>.
+    </p>
+
+    <h2 id="uses">Intended uses and caveats</h2>
+    <div class="grid" style="display:grid; gap:.75rem;">
+      <div class="card">
+        <h3>Intended uses</h3>
+        <ul>
+          <li>Compare human vs LLM recall structure at clause and segment level.</li>
+          <li>Analyze alignment / coverage conditioned on narrative segments.</li>
+          <li>Train or evaluate models on clause-level recalls tied to story structure.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Caveats</h3>
+        <ul>
+          <li>Not every (story, model) pair is present.</li>
+          <li>Text fields are unredacted beyond ID anonymization.</li>
+          <li>Sensitive narrative content; license field in the Hub README is still <code>other</code> / TODO.</li>
+        </ul>
+      </div>
+    </div>
+
+    <footer>
+      Local explainer for the HF clause-level release.
+      Stats reflect <code>output/hf/hf_clause_level_dataset.csv</code>.
+      See also <a href="recall_emulation_report.html">Recall emulation report</a>.
+    </footer>
+  </div>
+</body>
+</html>
