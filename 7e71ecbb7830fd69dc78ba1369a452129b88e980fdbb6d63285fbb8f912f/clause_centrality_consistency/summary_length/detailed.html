@@ -34,8 +34,10 @@
 <div class="wrap">
   <p class="nav">
     <a href="index.html">Compact tables</a> ·
+    <a href="../summary_vs_measures/index.html">Question 2 vs other measures</a> ·
     <a href="../index.html">Recall length consistency</a> ·
-    <a href="../ensemble_vs_gpt4o.html">Ensemble vs gpt-4o</a>
+    <a href="../ensemble_vs_gpt4o.html">Ensemble vs gpt-4o</a> ·
+    <a href="../../reports/index.html">Reports index</a>
   </p>
   <h1>Do short and long GPT-4o summaries agree on what matters?</h1>
   <p class="muted">
@@ -116,7 +118,9 @@
     Full-sample Spearman between the pooled GPT-4o summary ranking and
     human / gpt-4o emulation / 4-model ensemble emulation rankings.
     The last column averages matched relative quartiles (summary n_keypoints Qk vs gpt-4o emulation n_clauses Qk).
-    This is still about ranking agreement, not the full Question 2 benchmark against other importance measures.
+    This is ranking agreement only. The Question 2 benchmark against semantic,
+    causal, and hierarchical importance is
+    <a href="../summary_vs_measures/detailed.html">summary_vs_measures/detailed.html</a>.
   </p>
   <div class="scroll"><table>
     <thead><tr>
@@ -267,7 +271,8 @@
     Rankings, not rates, answer Question 1. A high within-summary ρ means compression
     changes how often segments are mentioned without reordering which segments look central.
     Split-half shows how much of the remaining gap is sampling noise.
-    Human recall is reserved as the empirical benchmark for Question 2.
+    Human recall is the empirical benchmark in
+    <a href="../summary_vs_measures/detailed.html">Question 2</a>.
   </p>
   <p class="muted">
     Generator: <code>experiments/summary_importance_length_stability.py</code>.

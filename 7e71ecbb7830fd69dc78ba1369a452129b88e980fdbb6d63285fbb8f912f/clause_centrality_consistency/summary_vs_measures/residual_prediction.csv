@@ -1,0 +1,181 @@
+story,measure,label,kind,partial_given_theory,partial_given_summary
+schissel_v1-pool,summary_pooled,Summary p-caught (pooled),candidate,0.6697626418988648,
+schissel_v1-pool,summary_q1,Summary p-caught (Q1 short),candidate,0.6697626418988648,0.5100671820672313
+schissel_v1-pool,summary_mid,Summary p-caught (Q2–Q3 mid),candidate,0.4757481940144479,-0.5389778725487749
+schissel_v1-pool,summary_q4,Summary p-caught (Q4 long),candidate,0.16821465428276572,-0.43985550518348293
+schissel_v1-pool,semantic,Semantic centrality,theory,0.4757481940144479,0.44272445820433437
+schissel_v1-pool,causal,Causal consequence,theory,0.09597523219814243,0.3106295149638803
+schissel_v1-pool,hierarchical,Hierarchical key-point span,theory,0.15583075335397317,0.16202270381836945
+schissel_v1-pool,causal_graph,Causal-graph descendants,theory,0.43653250773993807,0.1991744066047472
+schissel_v1-pool,emul_gpt4o,gpt-4o emulation p-caught,behavioral,0.2425180598555212,-0.2054724073509697
+schissel_v1-pool,emul_ens4,4-model ensemble p-caught,behavioral,0.3787409700722394,-0.08771929824561403
+schissel_v1-pool,seg_len,Segment length,control,0.32094943240454077,0.22612290055207224
+schissel_v1-pool,primacy_recency,Primacy/recency,control,-0.717234262125903,-0.6243550051599587
+schissel_v1-pool,p_rec,Prompt-5 p-rec,control,0.8802889576883385,0.6367389060887513
+schissel_v1-pool,mbits_recall,Segment m-bits (recall context),control,0.23632610939112486,0.027863777089783277
+schissel_v1-pool,mbits_summary,Segment m-bits (summary context),control,0.054695562435500514,-0.283797729618163
+schissel_v2-lake,summary_pooled,Summary p-caught (pooled),candidate,0.6553147574819401,
+schissel_v2-lake,summary_q1,Summary p-caught (Q1 short),candidate,0.5025799793601652,-0.20454545454545456
+schissel_v2-lake,summary_mid,Summary p-caught (Q2–Q3 mid),candidate,0.5706914344685242,-0.039256198347107446
+schissel_v2-lake,summary_q4,Summary p-caught (Q4 long),candidate,0.3973168214654283,0.21074380165289258
+schissel_v2-lake,semantic,Semantic centrality,theory,0.37254901960784315,0.514197280707452
+schissel_v2-lake,causal,Causal consequence,theory,0.564499484004128,0.23644814715262344
+schissel_v2-lake,hierarchical,Hierarchical key-point span,theory,0.24045407636738902,0.012913223140495868
+schissel_v2-lake,causal_graph,Causal-graph descendants,theory,-0.21568627450980388,0.1503099173553719
+schissel_v2-lake,emul_gpt4o,gpt-4o emulation p-caught,behavioral,0.7770897832817338,0.47882231404958686
+schissel_v2-lake,emul_ens4,4-model ensemble p-caught,behavioral,0.7007223942208461,0.3644812049994589
+schissel_v2-lake,seg_len,Segment length,control,-0.2982456140350877,-0.09189469474490607
+schissel_v2-lake,primacy_recency,Primacy/recency,control,-0.1393188854489164,0.3479608104385769
+schissel_v2-lake,p_rec,Prompt-5 p-rec,control,0.4633642930856553,0.39545694480111254
+schissel_v2-lake,mbits_recall,Segment m-bits (recall context),control,-0.07533539731682146,0.22509037589201708
+schissel_v2-lake,mbits_summary,Segment m-bits (summary context),control,0.021671826625386997,-0.07847187416418944
+boyscout,summary_pooled,Summary p-caught (pooled),candidate,0.6754385964912282,
+boyscout,summary_q1,Summary p-caught (Q1 short),candidate,0.5789473684210525,0.04991729748139845
+boyscout,summary_mid,Summary p-caught (Q2–Q3 mid),candidate,0.6263157894736843,0.32446243362908994
+boyscout,summary_q4,Summary p-caught (Q4 long),candidate,0.29473684210526313,0.36830691238229274
+boyscout,semantic,Semantic centrality,theory,0.5824561403508772,0.6192982456140351
+boyscout,causal,Causal consequence,theory,0.22982456140350876,-0.5283019376509565
+boyscout,hierarchical,Hierarchical key-point span,theory,0.08421052631578947,0.28809862510545403
+boyscout,causal_graph,Causal-graph descendants,theory,-0.27017543859649124,-0.46376851846243816
+boyscout,emul_gpt4o,gpt-4o emulation p-caught,behavioral,0.5631578947368421,0.5383937085493691
+boyscout,emul_ens4,4-model ensemble p-caught,behavioral,0.5052631578947369,0.468832489735609
+boyscout,seg_len,Segment length,control,0.41754385964912283,0.5491228070175439
+boyscout,primacy_recency,Primacy/recency,control,-0.4508771929824561,-0.19649122807017544
+boyscout,p_rec,Prompt-5 p-rec,control,0.5070175438596491,0.7403508771929824
+boyscout,mbits_recall,Segment m-bits (recall context),control,0.22456140350877193,0.3175438596491228
+boyscout,mbits_summary,Segment m-bits (summary context),control,0.21403508771929824,0.2596491228070175
+triplett_v1-rookie,summary_pooled,Summary p-caught (pooled),candidate,0.7639296187683283,
+triplett_v1-rookie,summary_q1,Summary p-caught (Q1 short),candidate,0.5208944281524927,0.11626628326481829
+triplett_v1-rookie,summary_mid,Summary p-caught (Q2–Q3 mid),candidate,0.7371700879765396,0.22370955279159094
+triplett_v1-rookie,summary_q4,Summary p-caught (Q4 long),candidate,0.6323313782991201,-0.0022010274792178285
+triplett_v1-rookie,semantic,Semantic centrality,theory,0.6135093051154117,0.5187425555651674
+triplett_v1-rookie,causal,Causal consequence,theory,0.2855571847507331,0.06205316223648031
+triplett_v1-rookie,hierarchical,Hierarchical key-point span,theory,-0.05535190615835778,0.24493537549053976
+triplett_v1-rookie,causal_graph,Causal-graph descendants,theory,0.07441348973607037,-0.11862853151363581
+triplett_v1-rookie,emul_gpt4o,gpt-4o emulation p-caught,behavioral,0.249633431085044,0.3589179652833077
+triplett_v1-rookie,emul_ens4,4-model ensemble p-caught,behavioral,0.5927419354838709,0.48006599046825915
+triplett_v1-rookie,seg_len,Segment length,control,-0.063049853372434,0.3422234456679037
+triplett_v1-rookie,primacy_recency,Primacy/recency,control,0.03115835777126099,0.25863807275704986
+triplett_v1-rookie,p_rec,Prompt-5 p-rec,control,0.6176686217008797,0.44652186055008747
+triplett_v1-rookie,mbits_recall,Segment m-bits (recall context),control,0.17375366568914952,0.5997617108866529
+triplett_v1-rookie,mbits_summary,Segment m-bits (summary context),control,0.09017595307917887,0.33104206902851313
+triplett_v2-catlady,summary_pooled,Summary p-caught (pooled),candidate,0.33687683284457476,
+triplett_v2-catlady,summary_q1,Summary p-caught (Q1 short),candidate,0.2694281524926686,-0.3382584085534269
+triplett_v2-catlady,summary_mid,Summary p-caught (Q2–Q3 mid),candidate,0.4270527859237536,0.2182253107813481
+triplett_v2-catlady,summary_q4,Summary p-caught (Q4 long),candidate,0.2551319648093841,0.16413759174578274
+triplett_v2-catlady,semantic,Semantic centrality,theory,0.3921173301450218,0.29514207645324225
+triplett_v2-catlady,causal,Causal consequence,theory,-0.2445014662756598,-0.17498166988075992
+triplett_v2-catlady,hierarchical,Hierarchical key-point span,theory,0.5058651026392962,0.4436492133244815
+triplett_v2-catlady,causal_graph,Causal-graph descendants,theory,0.17631964809384162,-0.03432454357693038
+triplett_v2-catlady,emul_gpt4o,gpt-4o emulation p-caught,behavioral,0.1224340175953079,0.3143800651736085
+triplett_v2-catlady,emul_ens4,4-model ensemble p-caught,behavioral,0.2445014662756598,0.22152943706448205
+triplett_v2-catlady,seg_len,Segment length,control,0.5527859237536655,0.47956004472154135
+triplett_v2-catlady,primacy_recency,Primacy/recency,control,-0.09054252199413489,-0.12300641819883572
+triplett_v2-catlady,p_rec,Prompt-5 p-rec,control,0.688782991202346,0.6927589483955294
+triplett_v2-catlady,mbits_recall,Segment m-bits (recall context),control,0.6770527859237536,0.7329056035155668
+triplett_v2-catlady,mbits_summary,Segment m-bits (summary context),control,0.5612170087976538,0.572868937215144
+hester_v1-park,summary_pooled,Summary p-caught (pooled),candidate,0.6490184867543357,
+hester_v1-park,summary_q1,Summary p-caught (Q1 short),candidate,0.4467695826186392,0.14634518252920412
+hester_v1-park,summary_mid,Summary p-caught (Q2–Q3 mid),candidate,0.6205069563560128,-0.15942360487338839
+hester_v1-park,summary_q4,Summary p-caught (Q4 long),candidate,0.559443491518963,-0.07604925094346815
+hester_v1-park,semantic,Semantic centrality,theory,0.3584143319992376,0.24315773441466798
+hester_v1-park,causal,Causal consequence,theory,0.022069754145225842,0.0020584367320337833
+hester_v1-park,hierarchical,Hierarchical key-point span,theory,0.6906422717743472,0.30935498650108717
+hester_v1-park,causal_graph,Causal-graph descendants,theory,0.12651038688774535,0.042015365583972064
+hester_v1-park,emul_gpt4o,gpt-4o emulation p-caught,behavioral,0.2552696779111873,0.052191151759129695
+hester_v1-park,emul_ens4,4-model ensemble p-caught,behavioral,0.6643415284924719,0.290234047630237
+hester_v1-park,seg_len,Segment length,control,0.26883933676386507,0.41221315879608394
+hester_v1-park,primacy_recency,Primacy/recency,control,-0.2596912521440823,-0.12232217741600088
+hester_v1-park,p_rec,Prompt-5 p-rec,control,0.687364208118925,0.647213540151536
+hester_v1-park,mbits_recall,Segment m-bits (recall context),control,0.276462740613684,0.3375390716792421
+hester_v1-park,mbits_summary,Segment m-bits (summary context),control,0.3597103106537068,0.12914538394684044
+hester_v2-church,summary_pooled,Summary p-caught (pooled),candidate,0.5728606822946444,
+hester_v2-church,summary_q1,Summary p-caught (Q1 short),candidate,0.49190013340956734,0.163798197229662
+hester_v2-church,summary_mid,Summary p-caught (Q2–Q3 mid),candidate,0.5668381932532874,-0.001600975834051741
+hester_v2-church,summary_q4,Summary p-caught (Q4 long),candidate,0.44821802935010474,0.015781047507081446
+hester_v2-church,semantic,Semantic centrality,theory,0.11294072803506763,-0.042500476462740605
+hester_v2-church,causal,Causal consequence,theory,0.41086335048599193,0.09544865448727523
+hester_v2-church,hierarchical,Hierarchical key-point span,theory,0.559062321326472,0.4670186206036026
+hester_v2-church,causal_graph,Causal-graph descendants,theory,-0.005450733752620545,0.1895085989019418
+hester_v2-church,emul_gpt4o,gpt-4o emulation p-caught,behavioral,0.5315418334286257,0.3157232704402515
+hester_v2-church,emul_ens4,4-model ensemble p-caught,behavioral,0.7290642271774346,0.44349151896321704
+hester_v2-church,seg_len,Segment length,control,0.24985706117781584,0.11080617495711834
+hester_v2-church,primacy_recency,Primacy/recency,control,-0.16981132075471694,-0.03007432818753573
+hester_v2-church,p_rec,Prompt-5 p-rec,control,0.7801410329712215,0.7188488660186773
+hester_v2-church,mbits_recall,Segment m-bits (recall context),control,0.4723842195540308,0.35810939584524487
+hester_v2-church,mbits_summary,Segment m-bits (summary context),control,0.25122927387078325,-0.09289117591004382
+panic,summary_pooled,Summary p-caught (pooled),candidate,0.5265208475734793,
+panic,summary_q1,Summary p-caught (Q1 short),candidate,0.5857826384142174,0.42462148423583357
+panic,summary_mid,Summary p-caught (Q2–Q3 mid),candidate,0.4983595352016405,-0.10539986329460015
+panic,summary_q4,Summary p-caught (Q4 long),candidate,0.24224196855775806,-0.36641717099906407
+panic,semantic,Semantic centrality,theory,-0.01804511278195489,-0.1272727272727273
+panic,causal,Causal consequence,theory,0.23137388926862612,0.22724631750515595
+panic,hierarchical,Hierarchical key-point span,theory,0.4117566643882433,0.17673496613960132
+panic,causal_graph,Causal-graph descendants,theory,0.0735475051264525,0.048260304986634354
+panic,emul_gpt4o,gpt-4o emulation p-caught,behavioral,0.5225563909774437,0.380041011619959
+panic,emul_ens4,4-model ensemble p-caught,behavioral,0.5600136705399864,0.4699931647300069
+panic,seg_len,Segment length,control,-0.0937799043062201,-0.1479835953520164
+panic,primacy_recency,Primacy/recency,control,-0.03301435406698564,-0.3005468215994532
+panic,p_rec,Prompt-5 p-rec,control,0.8559125085440875,0.7501708817498292
+panic,mbits_recall,Segment m-bits (recall context),control,0.5252904989747095,0.31927546138072455
+panic,mbits_summary,Segment m-bits (summary context),control,0.4598086124401914,-0.02911825017088175
+doSomething,summary_pooled,Summary p-caught (pooled),candidate,0.7802619692863595,
+doSomething,summary_q1,Summary p-caught (Q1 short),candidate,0.7976513098464317,0.4829182639997022
+doSomething,summary_mid,Summary p-caught (Q2–Q3 mid),candidate,0.7666214995483289,-0.2704878696391214
+doSomething,summary_q4,Summary p-caught (Q4 long),candidate,0.5950767841011743,-0.3298930656608877
+doSomething,semantic,Semantic centrality,theory,0.18977071912406754,0.07899728997289973
+doSomething,causal,Causal consequence,theory,0.2505871725383921,0.10522928218017502
+doSomething,hierarchical,Hierarchical key-point span,theory,0.6370596205962059,0.5261547321376324
+doSomething,causal_graph,Causal-graph descendants,theory,0.03360433604336043,0.004799358592770669
+doSomething,emul_gpt4o,gpt-4o emulation p-caught,behavioral,0.6275519421860886,0.09306737278475333
+doSomething,emul_ens4,4-model ensemble p-caught,behavioral,0.7850722673893406,0.32545167118337853
+doSomething,seg_len,Segment length,control,0.06061427280939476,-0.23624661246612466
+doSomething,primacy_recency,Primacy/recency,control,0.056029810298102986,0.10661698283649503
+doSomething,p_rec,Prompt-5 p-rec,control,0.6634598012646793,0.35085282614833185
+doSomething,mbits_recall,Segment m-bits (recall context),control,0.34724480578139116,-0.013730803974706414
+doSomething,mbits_summary,Segment m-bits (summary context),control,0.3623983739837398,-0.3124661246612466
+bear,summary_pooled,Summary p-caught (pooled),candidate,0.7892148925553745,
+bear,summary_q1,Summary p-caught (Q1 short),candidate,0.4739228275631896,0.11194641429189593
+bear,summary_mid,Summary p-caught (Q2–Q3 mid),candidate,0.7782110296377318,-0.03773073644020627
+bear,summary_q4,Summary p-caught (Q4 long),candidate,0.7190941805096144,-0.06907376779684168
+bear,semantic,Semantic centrality,theory,0.014242260521035038,0.309920031724645
+bear,causal,Causal consequence,theory,0.3017470697671345,0.29784843548765766
+bear,hierarchical,Hierarchical key-point span,theory,0.3203644162169843,0.07201488345081584
+bear,causal_graph,Causal-graph descendants,theory,0.2064992184944204,0.42793247539753076
+bear,emul_gpt4o,gpt-4o emulation p-caught,behavioral,0.6601623813284604,0.1824640595339524
+bear,emul_ens4,4-model ensemble p-caught,behavioral,0.748061106136058,0.32015729297643575
+bear,seg_len,Segment length,control,0.19431896662822473,0.2191551092297576
+bear,primacy_recency,Primacy/recency,control,-0.24091189970292876,0.024776988925070048
+bear,p_rec,Prompt-5 p-rec,control,0.5708427372852511,0.2623521247783804
+bear,mbits_recall,Segment m-bits (recall context),control,0.38799356290541637,0.10711122860411398
+bear,mbits_summary,Segment m-bits (summary context),control,0.3244883864635964,-0.15222391117656306
+stein,summary_pooled,Summary p-caught (pooled),candidate,0.6737959005312102,
+stein,summary_q1,Summary p-caught (Q1 short),candidate,0.532491226153573,0.22458642082256539
+stein,summary_mid,Summary p-caught (Q2–Q3 mid),candidate,0.6353302653320405,-0.08962202960535764
+stein,summary_q4,Summary p-caught (Q4 long),candidate,0.50996463149845,-0.1130839717695952
+stein,semantic,Semantic centrality,theory,0.044285854745839,0.1444082563516459
+stein,causal,Causal consequence,theory,0.49204823225771216,0.15354697920372687
+stein,hierarchical,Hierarchical key-point span,theory,0.24977809337830642,0.09991082323969105
+stein,causal_graph,Causal-graph descendants,theory,0.3091480151306176,0.11156426704876196
+stein,emul_gpt4o,gpt-4o emulation p-caught,behavioral,0.4538720998511518,-0.020143146080916132
+stein,emul_ens4,4-model ensemble p-caught,behavioral,0.6667058132706987,0.2817349552947735
+stein,seg_len,Segment length,control,0.06307064141255514,0.22992582113293733
+stein,primacy_recency,Primacy/recency,control,0.017192642259214245,0.09969069419925536
+stein,p_rec,Prompt-5 p-rec,control,0.37671141214546144,0.25377249500356147
+stein,mbits_recall,Segment m-bits (recall context),control,0.22532330087806743,0.19382890541702838
+stein,mbits_summary,Segment m-bits (summary context),control,0.12048505373554191,-0.05614753818657822
+costa,summary_pooled,Summary p-caught (pooled),candidate,0.5877570642593878,
+costa,summary_q1,Summary p-caught (Q1 short),candidate,0.6648354583293956,0.43204648038085347
+costa,summary_mid,Summary p-caught (Q2–Q3 mid),candidate,0.5601286913503141,-0.10056144595343088
+costa,summary_q4,Summary p-caught (Q4 long),candidate,0.4548516063819733,-0.2692940627805866
+costa,semantic,Semantic centrality,theory,0.06061581035586875,0.13913497961822305
+costa,causal,Causal consequence,theory,0.2779430248807723,0.30063881866069725
+costa,hierarchical,Hierarchical key-point span,theory,0.2798602473817165,0.46793668334205224
+costa,causal_graph,Causal-graph descendants,theory,0.025965914857408255,0.023487517047620476
+costa,emul_gpt4o,gpt-4o emulation p-caught,behavioral,0.46208330422848876,0.2618587124139963
+costa,emul_ens4,4-model ensemble p-caught,behavioral,0.5938727796427705,0.2881050965959973
+costa,seg_len,Segment length,control,-0.00215307456171186,-0.13749433994557184
+costa,primacy_recency,Primacy/recency,control,-0.1421036844678744,0.0855421919424935
+costa,p_rec,Prompt-5 p-rec,control,0.4048361979348571,0.07359396475818947
+costa,mbits_recall,Segment m-bits (recall context),control,0.2611423617245956,0.09335902237063948
+costa,mbits_summary,Segment m-bits (summary context),control,0.181986498091407,-0.09660672147198861

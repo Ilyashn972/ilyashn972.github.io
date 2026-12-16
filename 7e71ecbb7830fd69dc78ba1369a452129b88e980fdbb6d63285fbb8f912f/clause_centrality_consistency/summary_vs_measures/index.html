@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <title>Summary importance vs other measures</title>
+  <style>
+    :root { color-scheme: light; }
+    body { font-family: Georgia, serif; max-width: 1100px; margin: 2rem auto; padding: 0 1rem; line-height: 1.45; background: #fff; color: #111; }
+    h1,h2 { font-family: system-ui, sans-serif; color: #111; }
+    a { color: #0645ad; }
+    table { border-collapse: collapse; width: 100%; font-size: .9rem; }
+    th,td { border-bottom: 1px solid #ddd; padding: .35rem .45rem; text-align: left; color: #111; }
+    th { font-family: system-ui, sans-serif; font-size: .72rem; text-transform: uppercase; color: #555; }
+    .muted { color: #555; }
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: .75rem; }
+    .card { border: 1px solid #ddd; padding: .75rem 1rem; background: #fafafa; color: #111; }
+    .card .label { font-size: .8rem; color: #666; text-transform: uppercase; }
+    .card .value { font-size: 1.15rem; font-family: system-ui, sans-serif; color: #111; }
+    .scroll { overflow-x: auto; }
+  </style>
+</head>
+<body>
+  <h1>Summary importance vs other measures</h1>
+  <p class="muted">
+    Question 2. Human recall is the benchmark.
+    Full write-up: <a href="detailed.html">detailed.html</a>.
+    Question 1: <a href="../summary_length/index.html">summary length</a>.
+    Reports index: <a href="../../reports/index.html">reports/index.html</a>.
+  </p>
+  <div class="cards">
+    <div class="card"><div class="label">Reading</div><div class="value">summary measure predicts humans better than the other importance measures, and is additive</div></div>
+    <div class="card"><div class="label">Human ceiling</div><div class="value">0.908</div></div>
+    <div class="card"><div class="label">Summary vs human ρ</div><div class="value">0.743</div></div>
+    <div class="card"><div class="label">Semantic vs human ρ</div><div class="value">0.408</div></div>
+    <div class="card"><div class="label">Causal vs human ρ</div><div class="value">0.370</div></div>
+    <div class="card"><div class="label">Hierarchical vs human ρ</div><div class="value">0.407</div></div>
+    <div class="card"><div class="label">Causal graph vs human ρ</div><div class="value">0.291</div></div>
+    <div class="card"><div class="label">Summary residual ρ</div><div class="value">0.640</div></div>
+  </div>
+  <h2>Per-story summary</h2>
+  <div class="scroll"><table>
+    <thead><tr>
+      <th>Story</th><th>Summary</th><th>Semantic</th><th>Causal</th>
+      <th>Hierarchical</th><th>Causal graph</th><th>Ens4</th><th>Residual</th><th>Ceiling</th>
+    </tr></thead>
+    <tbody>
+      <tr><td>bear</td><td>0.806</td><td>0.132</td><td>0.462</td><td>0.170</td><td>0.405</td><td>0.741</td><td>0.789</td><td>0.884</td></tr>
+<tr><td>boyscout</td><td>0.583</td><td>0.624</td><td>-0.097</td><td>0.348</td><td>-0.076</td><td>0.666</td><td>0.675</td><td>0.867</td></tr>
+<tr><td>costa</td><td>0.533</td><td>0.199</td><td>0.377</td><td>0.345</td><td>0.193</td><td>0.583</td><td>0.588</td><td>0.780</td></tr>
+<tr><td>doSomething</td><td>0.832</td><td>0.298</td><td>0.368</td><td>0.593</td><td>0.339</td><td>0.817</td><td>0.780</td><td>0.933</td></tr>
+<tr><td>hester_v1-park</td><td>0.848</td><td>0.516</td><td>0.382</td><td>0.663</td><td>0.323</td><td>0.843</td><td>0.649</td><td>0.939</td></tr>
+<tr><td>hester_v2-church</td><td>0.757</td><td>0.189</td><td>0.520</td><td>0.522</td><td>0.465</td><td>0.843</td><td>0.573</td><td>0.955</td></tr>
+<tr><td>panic</td><td>0.653</td><td>0.172</td><td>0.300</td><td>0.428</td><td>0.255</td><td>0.715</td><td>0.527</td><td>0.939</td></tr>
+<tr><td>schissel_v1-pool</td><td>0.838</td><td>0.718</td><td>0.453</td><td>0.444</td><td>0.428</td><td>0.529</td><td>0.670</td><td>0.910</td></tr>
+<tr><td>schissel_v2-lake</td><td>0.822</td><td>0.666</td><td>0.652</td><td>0.066</td><td>0.407</td><td>0.693</td><td>0.655</td><td>0.931</td></tr>
+<tr><td>stein</td><td>0.844</td><td>0.320</td><td>0.630</td><td>0.342</td><td>0.554</td><td>0.816</td><td>0.674</td><td>0.921</td></tr>
+<tr><td>triplett_v1-rookie</td><td>0.824</td><td>0.605</td><td>0.401</td><td>0.342</td><td>0.155</td><td>0.610</td><td>0.764</td><td>0.929</td></tr>
+<tr><td>triplett_v2-catlady</td><td>0.579</td><td>0.458</td><td>-0.009</td><td>0.621</td><td>0.042</td><td>0.549</td><td>0.337</td><td>0.906</td></tr>
+
+    </tbody>
+  </table></div>
+  <p class="muted">Generator: <code>experiments/summary_importance_vs_other_measures.py</code>.</p>
+</body>
+</html>
