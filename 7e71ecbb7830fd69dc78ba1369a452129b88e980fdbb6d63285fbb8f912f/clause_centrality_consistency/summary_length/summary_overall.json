@@ -1,0 +1,17 @@
+{
+  "n_stories": 12,
+  "mean_within_n": 0.6996253122004497,
+  "mean_q1_q4_n": 0.4681577424787715,
+  "mean_adjacent_n": 0.8137391855597618,
+  "mean_bin_vs_pooled": 0.857390551829934,
+  "mean_split_half": 0.8791941967764977,
+  "mean_within_char": 0.7293361768756151,
+  "mean_q1_jaccard": 0.28116327296508187,
+  "mean_q1_pcaught": 52.382625433010524,
+  "mean_q4_pcaught": 72.20351545355503,
+  "mean_summary_vs_human": 0.7432910038143534,
+  "mean_summary_vs_gpt4o": 0.6911364494507355,
+  "mean_summary_vs_ens4": 0.7475671586835307,
+  "reading": "length-dependent",
+  "recall_within_reference": 0.834
+}

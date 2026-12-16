@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <title>Summary importance vs length</title>
+  <style>
+    body { font-family: Georgia, serif; max-width: 1100px; margin: 2rem auto; padding: 0 1rem; line-height: 1.45; }
+    h1,h2 { font-family: system-ui, sans-serif; }
+    table { border-collapse: collapse; width: 100%; font-size: .9rem; }
+    th,td { border-bottom: 1px solid #ddd; padding: .35rem .45rem; text-align: left; }
+    th { font-family: system-ui, sans-serif; font-size: .72rem; text-transform: uppercase; color: #555; }
+    .muted { color: #555; }
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: .75rem; }
+    .card { border: 1px solid #ddd; padding: .75rem 1rem; background: #fafafa; }
+    .card .label { font-size: .8rem; color: #666; text-transform: uppercase; }
+    .card .value { font-size: 1.15rem; font-family: system-ui, sans-serif; }
+  </style>
+</head>
+<body>
+  <h1>GPT-4o summary importance across length</h1>
+  <p class="muted">
+    Question 1. Rankings from original GPT-4o keypoint summaries, split by n_keypoints quartiles.
+    Full write-up: <a href="detailed.html">detailed.html</a>.
+    Recall-length report: <a href="../detailed.html">../detailed.html</a>.
+  </p>
+  <div class="cards">
+    <div class="card"><div class="label">Reading</div><div class="value">length-dependent</div></div>
+    <div class="card"><div class="label">Within n_keypoints ρ</div><div class="value">0.700</div></div>
+    <div class="card"><div class="label">Q1 vs Q4 ρ</div><div class="value">0.468</div></div>
+    <div class="card"><div class="label">Bin vs pooled ρ</div><div class="value">0.857</div></div>
+    <div class="card"><div class="label">Split-half ceiling</div><div class="value">0.879</div></div>
+    <div class="card"><div class="label">Summary vs human ρ</div><div class="value">0.743</div></div>
+  </div>
+  <h2>Per-story summary</h2>
+  <table>
+    <thead><tr>
+      <th>Story</th><th>Within n ρ</th><th>Q1–Q4 ρ</th><th>Bin vs pooled</th>
+      <th>Split-half</th><th>Summary vs human</th>
+    </tr></thead>
+    <tbody>
+<tr><td>bear</td><td>0.703</td><td>0.449</td><td>0.877</td><td>0.910</td><td>0.806</td></tr>
+<tr><td>boyscout</td><td>0.679</td><td>0.600</td><td>0.804</td><td>0.802</td><td>0.583</td></tr>
+<tr><td>costa</td><td>0.744</td><td>0.534</td><td>0.890</td><td>0.895</td><td>0.533</td></tr>
+<tr><td>doSomething</td><td>0.812</td><td>0.665</td><td>0.923</td><td>0.918</td><td>0.832</td></tr>
+<tr><td>hester_v1-park</td><td>0.804</td><td>0.608</td><td>0.917</td><td>0.914</td><td>0.848</td></tr>
+<tr><td>hester_v2-church</td><td>0.627</td><td>0.317</td><td>0.837</td><td>0.890</td><td>0.757</td></tr>
+<tr><td>panic</td><td>0.623</td><td>0.272</td><td>0.830</td><td>0.896</td><td>0.653</td></tr>
+<tr><td>schissel_v1-pool</td><td>0.734</td><td>0.461</td><td>0.872</td><td>0.843</td><td>0.838</td></tr>
+<tr><td>schissel_v2-lake</td><td>0.507</td><td>0.070</td><td>0.744</td><td>0.826</td><td>0.822</td></tr>
+<tr><td>stein</td><td>0.787</td><td>0.597</td><td>0.912</td><td>0.920</td><td>0.844</td></tr>
+<tr><td>triplett_v1-rookie</td><td>0.658</td><td>0.404</td><td>0.832</td><td>0.872</td><td>0.824</td></tr>
+<tr><td>triplett_v2-catlady</td><td>0.716</td><td>0.639</td><td>0.850</td><td>0.865</td><td>0.579</td></tr>
+
+    </tbody>
+  </table>
+  <p class="muted">Generator: <code>experiments/summary_importance_length_stability.py</code>.</p>
+</body>
+</html>
