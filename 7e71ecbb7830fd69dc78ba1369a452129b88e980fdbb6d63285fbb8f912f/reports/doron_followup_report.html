@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Follow-up on three suggestions — report for Doron</title>
+  <style>
+    :root {
+      --ink:#1a2332; --muted:#5a6577; --line:#d8dee8; --bg:#f7f8fa;
+      --card:#fff; --accent:#1f4e79; --soft:#eef2f7; --ok:#1e7a46;
+    }
+    body { margin:0; font-family: Georgia, "Times New Roman", serif; color:var(--ink);
+           background:var(--bg); line-height:1.6; }
+    .wrap { max-width:980px; margin:0 auto; padding:1.5rem 1.1rem 3rem; }
+    h1,h2,h3 { font-family: system-ui, -apple-system, sans-serif; font-weight:600; }
+    h1 { font-size:1.65rem; line-height:1.25; }
+    h2 { font-size:1.2rem; margin-top:2.1rem; padding-top:.55rem; border-top:1px solid var(--line); }
+    h3 { font-size:1.02rem; margin:1.3rem 0 .4rem; }
+    .muted { color:var(--muted); }
+    .nav { font-family:system-ui,sans-serif; font-size:.85rem; }
+    a { color:#0645ad; }
+    .callout { background:#e8f6ee; border:1px solid #b7dfc6; border-left:4px solid var(--ok);
+                border-radius:6px; padding:.9rem 1rem; margin:1rem 0; }
+    .note { background:#fff8e8; border:1px solid #ead7a4; border-left:4px solid #c48a12;
+            border-radius:6px; padding:.9rem 1rem; margin:1rem 0; }
+    .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:.75rem; }
+    .stat { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:.75rem .9rem; }
+    .stat .v { font-family:system-ui,sans-serif; font-size:1.2rem; font-weight:600; color:var(--accent); }
+    .stat .l { font-family:system-ui,sans-serif; font-size:.75rem; color:var(--muted); margin-top:.2rem; }
+    table { border-collapse:collapse; width:100%; font-size:.88rem; font-family:system-ui,sans-serif; background:var(--card); }
+    th,td { border-bottom:1px solid var(--line); padding:.4rem .55rem; text-align:left; vertical-align:top; }
+    th { font-size:.72rem; text-transform:uppercase; color:var(--muted); background:var(--soft); }
+    td.num, th.num { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
+    .scroll { overflow-x:auto; }
+    ul.links { padding-left:1.2rem; }
+    ul.links li { margin:.25rem 0; }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size:.86em; }
+    blockquote { margin:1rem 0; padding:.2rem 0 .2rem 1rem; border-left:3px solid var(--line); color:var(--muted); }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <p class="nav">
+    <a href="index.html">Reports index</a> ·
+    <a href="../clause_centrality_consistency/summary_length/index.html">Question 1</a> ·
+    <a href="../clause_centrality_consistency/summary_vs_measures/index.html">Question 2</a>
+  </p>
+
+  <h1>Follow-up on three suggestions</h1>
+  <p class="muted">
+    Report for Doron. Human recall is the benchmark. Importance is segment p-caught:
+    the share of texts that catch each story segment. Rankings are compared with Spearman ρ.
+    All 12 stories. This report and the source pages linked below are live on GitHub Pages.
+  </p>
+
+  <div class="callout">
+    <strong>Short answer.</strong>
+    Clause importance does change with summary length, and the moving clauses are readable:
+    short summaries keep plot turns and restatements; long summaries name local facts.
+    After the literature measures were re-scored from their original definitions, pooled
+    summary p-caught still predicts human recall better than those measures.
+    Matching summaries to typical human recall length did not improve that agreement.
+  </div>
+
+  <div class="stats">
+    <div class="stat"><div class="v">0.468</div><div class="l">Short vs long summary ranking ρ</div></div>
+    <div class="stat"><div class="v">0.743</div><div class="l">Pooled summary vs human ρ</div></div>
+    <div class="stat"><div class="v">0.715</div><div class="l">Length-matched summary vs human ρ</div></div>
+    <div class="stat"><div class="v">0.908</div><div class="l">Human split-half ceiling</div></div>
+  </div>
+
+  <h2>The three suggestions</h2>
+  <blockquote>
+    Understanding the length dependence: look at a few concrete examples of clauses whose
+    importance changes substantially between short and long summaries.<br/><br/>
+    Importance measures: implement the original measures as closely as possible
+    (causal degree vs. descendant count, and Marcu’s hierarchical promotion vs. inverse span).<br/><br/>
+    Length matching: compare the pooled summary p-caught with one obtained by matching
+    the actual distribution of human recall lengths.
+  </blockquote>
+
+  <h2>1. Length dependence: which clauses move, and why</h2>
+  <p>
+    Neighboring summary lengths keep a similar ranking (adjacent-bin ρ = 0.814).
+    The shortest and longest quartiles do not (Q1 vs Q4 ρ = 0.468).
+    Short-summary rankings agree with human recall at 0.699; long-summary rankings at 0.573.
+    The pooled map, mixing all lengths, agrees at 0.743.
+  </p>
+  <p>
+    Three habits reorder the ranking:
+  </p>
+  <ul>
+    <li>
+      <strong>The same event is told twice.</strong>
+      In Bear, “the biggest old bear I’d ever seen” stays high in long summaries (97%),
+      while “I’d never even seen a PICTURE of one THAT big” falls from 67% to 3%.
+      In Costa, “My husband had a heart attack” stays at 100%; “Yes, he had a heart attack”
+      falls from 74% to 20%. A short summary covers both wordings with one sentence.
+      A long summary keeps the first wording.
+    </li>
+    <li>
+      <strong>Long summaries fill in the day.</strong>
+      Costa’s “ten dollars more for her board” rises from rank 190 to 23 (14% → 93%).
+      Only 26% of people mention that fee. Panic’s “organizing merchandise” and
+      “it was getting late” rise from near the bottom to the top of the long-summary ranking.
+    </li>
+    <li>
+      <strong>Endings and second speeches lose a slot.</strong>
+      Panic’s “make sure to properly rest” falls from 78% to 13%. People still recall it at 72%.
+      Long Panic summaries often stop at the glass of water.
+    </li>
+  </ul>
+  <p>
+    Two measurement caveats: one short-summary sentence is linked on average to 4.3 story
+    clauses, against 1.4 for a long-summary sentence; and very short stories saturate in
+    the long quartile (Boyscout: 84% of clauses appear in every long summary).
+  </p>
+  <h3>Pages</h3>
+  <ul class="links">
+    <li><a href="https://ilyashn972.github.io/7e71ecbb7830fd69dc78ba1369a452129b88e980fdbb6d63285fbb8f912f/clause_centrality_consistency/summary_length/rank_shifts.html">Plain-English clause examples (rank_shifts.html)</a></li>
+    <li><a href="https://ilyashn972.github.io/7e71ecbb7830fd69dc78ba1369a452129b88e980fdbb6d63285fbb8f912f/clause_centrality_consistency/summary_length/index.html">Question 1 compact tables</a></li>
+    <li><a href="https://ilyashn972.github.io/7e71ecbb7830fd69dc78ba1369a452129b88e980fdbb6d63285fbb8f912f/clause_centrality_consistency/summary_length/detailed.html">Question 1 detailed write-up</a></li>
+  </ul>
+  <h3>Chat</h3>
+  <p class="muted">
+    Inspect clauses whose importance shifts with summary length
+    · chat <code>a680fa8c-39e9-4ad7-b9b5-69829411e48f</code>
+    · 19 Dec 2026
+  </p>
+
+  <h2>2. Original importance measures</h2>
+  <p>
+    The first Question 2 benchmark used proxies: 0–10 causal ratings, causal-graph
+    descendant count, and key-point inverse span. Those proxies are now diagnostic rows.
+    The literature scores are:
+  </p>
+  <ul>
+    <li>Lee &amp; Chen semantic degree: sum of cosine similarities to the other segments.</li>
+    <li>Trabasso causal degree: number of direct causal connections, annotated with temporal priority, operativity, necessity, and sufficiency.</li>
+    <li>Trabasso causal-chain membership: segments on the opening-to-outcome chain.</li>
+    <li>Marcu hierarchical promotion: a unit promoted closer to the root of a nuclearity tree scores higher.</li>
+  </ul>
+  <p>
+    Clause–narrative cosine is kept as the semantic measure already used on these stories.
+    Mean Spearman vs human p-caught:
+  </p>
+  <div class="scroll"><table>
+    <thead><tr>
+      <th>Measure</th><th>Role</th><th class="num">Spearman vs human</th>
+    </tr></thead>
+    <tbody>
+      <tr><td>Human split-half</td><td>ceiling</td><td class="num">0.908</td></tr>
+      <tr><td>Summary p-caught, pooled</td><td>candidate</td><td class="num">0.743</td></tr>
+      <tr><td>Summary p-caught, short</td><td>candidate</td><td class="num">0.699</td></tr>
+      <tr><td>Summary p-caught, mid length</td><td>candidate</td><td class="num">0.714</td></tr>
+      <tr><td>Summary p-caught, long</td><td>candidate</td><td class="num">0.573</td></tr>
+      <tr><td>Semantic centrality, clause–narrative</td><td>theory</td><td class="num">0.408</td></tr>
+      <tr><td>Causal-chain membership</td><td>theory</td><td class="num">0.338</td></tr>
+      <tr><td>Causal degree, Trabasso</td><td>theory</td><td class="num">0.291</td></tr>
+      <tr><td>Marcu hierarchical promotion</td><td>theory</td><td class="num">0.214</td></tr>
+      <tr><td>Semantic network degree, Lee &amp; Chen</td><td>theory</td><td class="num">0.091</td></tr>
+      <tr><td>Causal-consequence rating</td><td>earlier proxy</td><td class="num">0.370</td></tr>
+      <tr><td>Causal-graph descendants</td><td>earlier proxy</td><td class="num">0.291</td></tr>
+      <tr><td>Key-point inverse span</td><td>earlier proxy</td><td class="num">0.407</td></tr>
+    </tbody>
+  </table></div>
+  <p>
+    After the theory scores are partialled out, pooled summary p-caught still predicts
+    humans at ρ = 0.657. The earlier inverse-span proxy scored 0.407, close to
+    clause–narrative semantic centrality; Marcu promotion scores 0.214.
+    Descendant count and Trabasso causal degree both land near 0.291, so the causal
+    conclusion is similar, while the hierarchical conclusion is weaker once the original
+    promotion score is used.
+  </p>
+  <h3>Pages</h3>
+  <ul class="links">
+    <li><a href="https://ilyashn972.github.io/7e71ecbb7830fd69dc78ba1369a452129b88e980fdbb6d63285fbb8f912f/clause_centrality_consistency/summary_vs_measures/index.html">Question 2 compact tables</a></li>
+    <li><a href="https://ilyashn972.github.io/7e71ecbb7830fd69dc78ba1369a452129b88e980fdbb6d63285fbb8f912f/clause_centrality_consistency/summary_vs_measures/detailed.html">Question 2 detailed write-up</a></li>
+  </ul>
+  <h3>Chat</h3>
+  <p class="muted">
+    Re-implement the original measures faithfully
+    · chat <code>74d78c18-5b06-41a1-bc4c-e9b9b8996a00</code>
+    · 19 Dec 2026
+  </p>
+
+  <h2>3. Length matching to human recall</h2>
+  <p>
+    The completed check keeps the 25% of GPT-4o summaries closest in character length
+    to the median human recall of that story.     Across stories, the mean of those per-story median lengths is 645 characters
+    for the matched summaries, against 647 for human recalls.
+    That is a match to typical human length. It is not a reweighting of summaries
+    to the full human length histogram.
+  </p>
+  <div class="scroll"><table>
+    <thead><tr>
+      <th>Ranking vs human p-caught</th>
+      <th class="num">All segments</th>
+      <th class="num">Middle segments</th>
+    </tr></thead>
+    <tbody>
+      <tr><td>Pooled GPT-4o summaries</td><td class="num">0.743</td><td class="num">0.574</td></tr>
+      <tr><td>Length-matched to median human recall</td><td class="num">0.715</td><td class="num">0.523</td></tr>
+      <tr><td>Closest n_keypoints length bin</td><td class="num">—</td><td class="num">0.594</td></tr>
+      <tr><td>Human split-half ceiling</td><td class="num">0.908</td><td class="num">0.850</td></tr>
+    </tbody>
+  </table></div>
+  <p>
+    On all segments, length matching beats the pooled map on 2 of 12 stories
+    (triplett_v1-rookie and costa) and lowers the 12-story mean from 0.743 to 0.715.
+    On middle segments the mean falls from 0.574 to 0.523. The closest length bin
+    is a little higher on the middle band (0.594) and still far from the middle ceiling.
+  </p>
+  <p>
+    A second check asked whether more summaries at that human length would help.
+    Human-length summaries match middle human ranks at 0.523. Random groups of the
+    same size score 0.552. The full pool scores 0.574. Projecting the human-length
+    ranking up to a full-sized set lands at 0.538. The same pattern holds for the
+    3-model emulation ensemble: full ensemble 0.597, human-length 0.576.
+  </p>
+  <div class="note">
+    Matching typical human recall length does not improve agreement with human recall.
+    The remaining useful comparison, if wanted, is a reweighting of the existing
+    summaries so their length histogram follows the human recall histogram, rather
+    than keeping only the median-length quarter.
+  </div>
+  <h3>Pages</h3>
+  <ul class="links">
+    <li><a href="https://ilyashn972.github.io/7e71ecbb7830fd69dc78ba1369a452129b88e980fdbb6d63285fbb8f912f/clause_centrality_consistency/middle_ranks/index.html">Middle-rank compact tables, including length matching</a></li>
+    <li><a href="https://ilyashn972.github.io/7e71ecbb7830fd69dc78ba1369a452129b88e980fdbb6d63285fbb8f912f/clause_centrality_consistency/middle_ranks/detailed.html">Middle-rank detailed write-up</a></li>
+    <li><a href="https://ilyashn972.github.io/7e71ecbb7830fd69dc78ba1369a452129b88e980fdbb6d63285fbb8f912f/clause_centrality_consistency/middle_ranks/length_sample/index.html">Would more human-length summaries help?</a></li>
+    <li><a href="https://ilyashn972.github.io/7e71ecbb7830fd69dc78ba1369a452129b88e980fdbb6d63285fbb8f912f/clause_centrality_consistency/middle_ranks/length_sample_ensemble/index.html">Same check on the 3-model emulation ensemble</a></li>
+  </ul>
+  <h3>Chats</h3>
+  <p class="muted">
+    Middle-segment discrepancy, including length matching to typical human recall
+    · chat <code>3685a2c8-b201-4ddf-b145-1f7126c3e4d4</code>
+    · 17 Dec 2026<br/>
+    Human-length sample-size check, GPT-4o summaries and the 3-model ensemble
+    · chat <code>39d8ede1-6c79-4801-9f6b-512f124319e3</code>
+    · 18 Dec 2026
+  </p>
+
+  <h2>Index of public pages</h2>
+  <ul class="links">
+    <li><a href="https://ilyashn972.github.io/7e71ecbb7830fd69dc78ba1369a452129b88e980fdbb6d63285fbb8f912f/reports/index.html">Reports index</a></li>
+    <li><a href="https://ilyashn972.github.io/7e71ecbb7830fd69dc78ba1369a452129b88e980fdbb6d63285fbb8f912f/clause_centrality_consistency/summary_length/rank_shifts.html">Clause rank shifts with summary length</a></li>
+    <li><a href="https://ilyashn972.github.io/7e71ecbb7830fd69dc78ba1369a452129b88e980fdbb6d63285fbb8f912f/clause_centrality_consistency/summary_length/detailed.html">Question 1 length stability</a></li>
+    <li><a href="https://ilyashn972.github.io/7e71ecbb7830fd69dc78ba1369a452129b88e980fdbb6d63285fbb8f912f/clause_centrality_consistency/summary_vs_measures/detailed.html">Question 2 vs original importance measures</a></li>
+    <li><a href="https://ilyashn972.github.io/7e71ecbb7830fd69dc78ba1369a452129b88e980fdbb6d63285fbb8f912f/clause_centrality_consistency/middle_ranks/detailed.html">Length matching and middle-rank discrepancy</a></li>
+  </ul>
+
+  <p class="muted">
+    Sources: GPT-4o keypoint summaries; human mappings in
+    <code>data/processed/&lt;story&gt;/clauses_to_segments_set.csv</code>;
+    tables under <code>html/clause_centrality_consistency/</code>.
+  </p>
+</div>
+</body>
+</html>
