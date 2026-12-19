@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Why some clauses change rank in short and long summaries</title>
+  <style>
+    :root {
+      --ink:#1a2332; --muted:#5a6577; --line:#d8dee8; --bg:#f7f8fa;
+      --card:#fff; --accent:#1f4e79; --soft:#eef2f7; --ok:#1e7a46;
+      --warn:#8a5a00; --drop:#9b2c2c; --rise:#1e7a46;
+    }
+    body { margin:0; font-family: Georgia, "Times New Roman", serif; color:var(--ink);
+           background:var(--bg); line-height:1.6; }
+    .wrap { max-width:980px; margin:0 auto; padding:1.5rem 1.1rem 3rem; }
+    h1,h2,h3 { font-family: system-ui, -apple-system, sans-serif; font-weight:600; }
+    h1 { font-size:1.65rem; line-height:1.25; }
+    h2 { font-size:1.2rem; margin-top:2.1rem; padding-top:.55rem; border-top:1px solid var(--line); }
+    h3 { font-size:1.02rem; margin:1.3rem 0 .4rem; }
+    .muted { color:var(--muted); }
+    .nav { font-family:system-ui,sans-serif; font-size:.85rem; }
+    .nav a, a { color:#0645ad; }
+    .callout { background:#e8f6ee; border:1px solid #b7dfc6; border-left:4px solid var(--ok);
+                border-radius:6px; padding:.9rem 1rem; margin:1rem 0; }
+    .note { background:#fff8e8; border:1px solid #ead7a4; border-left:4px solid #c48a12;
+            border-radius:6px; padding:.9rem 1rem; margin:1rem 0; }
+    .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:.75rem; }
+    .stat { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:.75rem .9rem; }
+    .stat .v { font-family:system-ui,sans-serif; font-size:1.25rem; font-weight:600; color:var(--accent); }
+    .stat .l { font-family:system-ui,sans-serif; font-size:.75rem; color:var(--muted); margin-top:.2rem; }
+    table { border-collapse:collapse; width:100%; font-size:.86rem; font-family:system-ui,sans-serif; background:var(--card); }
+    th,td { border-bottom:1px solid var(--line); padding:.45rem .55rem; text-align:left; vertical-align:top; }
+    th { font-size:.72rem; text-transform:uppercase; color:var(--muted); background:var(--soft); }
+    td.num, th.num { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
+    .scroll { overflow-x:auto; }
+    .clause { font-style:italic; }
+    .pair { display:grid; grid-template-columns:1fr 1fr; gap:.9rem; }
+    .box { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:.9rem 1rem; }
+    .box h3 { margin-top:0; }
+    .box ol { margin:.3rem 0 0; padding-left:1.2rem; }
+    .chart { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:.7rem .8rem .4rem; margin:.6rem 0 1rem; }
+    .legend { display:flex; flex-wrap:wrap; gap:.45rem 1rem; font-family:system-ui,sans-serif; font-size:.78rem; margin:.2rem 0 .5rem; }
+    .legend span { display:inline-flex; align-items:center; gap:.35rem; }
+    .swatch { width:.75rem; height:.75rem; border-radius:2px; display:inline-block; }
+    .gloss { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:.2rem 1rem .6rem; }
+    .gloss dt { font-family:system-ui,sans-serif; font-weight:600; margin-top:.7rem; }
+    .gloss dd { margin:.15rem 0 0; }
+    @media (max-width: 760px) { .pair { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <p class="nav">
+    <a href="index.html">Summary length tables</a> ·
+    <a href="detailed.html">Technical write-up</a> ·
+    <a href="../summary_vs_measures/index.html">Question 2</a> ·
+    <a href="../../reports/index.html">Reports index</a>
+  </p>
+
+  <h1>Why some clauses look important in short summaries and unimportant in long ones</h1>
+  <p class="muted">
+    A plain-English page, written at about CEFR B+. It explains real examples from 12 stories.
+    The technical numbers are on the <a href="detailed.html">Question 1 page</a>.
+  </p>
+
+  <div class="callout">
+    <strong>Short answer.</strong>
+    Short summaries keep the main events. Long summaries also name small facts from the day:
+    the time, the place, a job task, a price. Spoken stories often say the same event twice.
+    A short summary can cover both wordings with one sentence. A long summary often keeps
+    only the first wording. So the second wording falls in the ranking.
+  </div>
+
+  <div class="stats">
+    <div class="stat"><div class="v">12</div><div class="l">stories in this check</div></div>
+    <div class="stat"><div class="v">0.47</div><div class="l">average agreement between short and long rankings</div></div>
+    <div class="stat"><div class="v">4.3 → 1.4</div><div class="l">story clauses marked by one summary sentence, short group then long group</div></div>
+    <div class="stat"><div class="v">0.70 vs 0.57</div><div class="l">agreement with human memory, short rankings then long rankings</div></div>
+  </div>
+
+  <h2>Words used on this page</h2>
+  <dl class="gloss">
+    <dt>Clause</dt>
+    <dd>One short piece of a story. In the Bear story, “played cards” is one clause.</dd>
+    <dt>Summary</dt>
+    <dd>A shorter version of the story. Here, GPT-4o wrote each summary as a list of key points.</dd>
+    <dt>Short group and long group</dt>
+    <dd>For each story, we put the summaries in order by length. The short group is the shortest quarter. The long group is the longest quarter.</dd>
+    <dt>Importance score</dt>
+    <dd>The percent of summaries in a group that include a clause. If 80 of 100 short summaries include a clause, the score is 80%.</dd>
+    <dt>Rank</dt>
+    <dd>The place of a clause in the list. Rank 1 is the clause with the highest importance score in that story.</dd>
+    <dt>Agreement score</dt>
+    <dd>A number from 0 to 1 that compares two rankings. 1 means the same order. 0 means no clear relation. The usual name is Spearman correlation.</dd>
+    <dt>Human memory score</dt>
+    <dd>The percent of people who include a clause when they retell the story.</dd>
+  </dl>
+
+  <h2>What we asked</h2>
+  <p>
+    We wanted to know why some clauses move a long way in the ranking when summaries get longer.
+    We looked at the actual story text, the summary text, and the computer links between a
+    summary sentence and the story clauses.
+  </p>
+  <p>
+    A high agreement score would mean short and long summaries pick the same important clauses.
+    The average score between the short group and the long group is 0.47.
+    Nearby length groups agree more: 0.81 on average. So length really does change the ranking.
+  </p>
+
+  <h2>Three reasons the ranking changes</h2>
+
+  <h3>1. The same event is told twice</h3>
+  <p>
+    People who tell a story often repeat a beat with stronger words.
+    In Bear, the speaker says “the biggest old bear I'd ever seen,” and then
+    “I'd never even seen a PICTURE of one THAT big.”
+    In Costa, she says “My husband had a heart attack,” and then
+    “Yes, he had a heart attack.”
+  </p>
+  <p>
+    A short summary has room for one sentence about that beat.
+    The computer then links that sentence to both clauses, because they describe the same event.
+    A long summary has room for many short sentences. It usually keeps the first wording
+    and leaves out the repeat. The first wording stays high. The repeat falls.
+  </p>
+
+  <div class="chart">
+    <strong>Bear: importance score (%) from the short group to the long group</strong>
+    <div class="legend">
+      <span><i class="swatch" style="background:#1f4e79"></i> biggest bear I’d ever seen</span>
+      <span><i class="swatch" style="background:#9b2c2c"></i> never seen a picture that big</span>
+      <span><i class="swatch" style="background:#1e7a46"></i> I ran as hard as I could</span>
+      <span><i class="swatch" style="background:#c47b12"></i> whipping down there</span>
+      <span><i class="swatch" style="background:#6b4c9a"></i> played cards</span>
+    </div>
+    <svg viewBox="0 0 680 250" width="100%" role="img" aria-label="Bear importance scores across four length groups">
+      <line x1="48" y1="16" x2="48" y2="200" stroke="#d8dee8"/>
+      <line x1="48" y1="200" x2="656" y2="200" stroke="#d8dee8"/>
+      <text x="8" y="22" font-size="11" fill="#5a6577">100</text>
+      <text x="14" y="108" font-size="11" fill="#5a6577">50</text>
+      <text x="20" y="204" font-size="11" fill="#5a6577">0</text>
+      <text x="48" y="222" font-size="11" fill="#5a6577">short</text>
+      <text x="230" y="222" font-size="11" fill="#5a6577">group 2</text>
+      <text x="420" y="222" font-size="11" fill="#5a6577">group 3</text>
+      <text x="610" y="222" font-size="11" fill="#5a6577">long</text>
+      <polyline fill="none" stroke="#1f4e79" stroke-width="2.4" points="48,53.7 250,41.6 452,21.2 656,21.2"/>
+      <polyline fill="none" stroke="#9b2c2c" stroke-width="2.4" points="48,77.3 250,113.2 452,184.7 656,194.8"/>
+      <polyline fill="none" stroke="#1e7a46" stroke-width="2.4" points="48,91.4 250,51.7 452,41.6 656,46.7"/>
+      <polyline fill="none" stroke="#c47b12" stroke-width="2.4" points="48,48.9 250,72.3 452,169.3 656,169.3"/>
+      <polyline fill="none" stroke="#6b4c9a" stroke-width="2.4" points="48,143.2 250,46.7 452,41.6 656,16.0"/>
+    </svg>
+    <p class="muted" style="margin:.2rem 0 .4rem; font-size:.85rem;">
+      The main event stays high: the huge bear, and the run. The extra strong words fall.
+      “Played cards” rises, because long summaries have a line for the quiet days in the cabin.
+    </p>
+  </div>
+
+  <h3>2. Long summaries fill in the day</h3>
+  <p>
+    A long summary can follow the story almost step by step.
+    It can say that the operation was late on Saturday, that the hospital asked for ten dollars more,
+    that the worker was organizing merchandise, or that the sister was away at college.
+    A short summary usually skips these facts and keeps the main turn of the plot.
+  </p>
+  <p>
+    So these small facts have a low rank in the short group and a high rank in the long group.
+    People often skip the same facts when they retell the story.
+    For example, only 26% of people mention the extra ten dollars.
+  </p>
+
+  <div class="chart">
+    <strong>Panic: importance score (%) from the short group to the long group</strong>
+    <div class="legend">
+      <span><i class="swatch" style="background:#1f4e79"></i> pressure in my chest</span>
+      <span><i class="swatch" style="background:#c47b12"></i> it was a panic attack</span>
+      <span><i class="swatch" style="background:#9b2c2c"></i> make sure to rest</span>
+      <span><i class="swatch" style="background:#1e7a46"></i> organizing merchandise</span>
+      <span><i class="swatch" style="background:#6b4c9a"></i> it was getting late</span>
+    </div>
+    <svg viewBox="0 0 680 250" width="100%" role="img" aria-label="Panic importance scores across four length groups">
+      <line x1="48" y1="16" x2="48" y2="200" stroke="#d8dee8"/>
+      <line x1="48" y1="200" x2="656" y2="200" stroke="#d8dee8"/>
+      <text x="8" y="22" font-size="11" fill="#5a6577">100</text>
+      <text x="14" y="108" font-size="11" fill="#5a6577">50</text>
+      <text x="20" y="204" font-size="11" fill="#5a6577">0</text>
+      <text x="48" y="222" font-size="11" fill="#5a6577">short</text>
+      <text x="230" y="222" font-size="11" fill="#5a6577">group 2</text>
+      <text x="420" y="222" font-size="11" fill="#5a6577">group 3</text>
+      <text x="610" y="222" font-size="11" fill="#5a6577">long</text>
+      <polyline fill="none" stroke="#1f4e79" stroke-width="2.4" points="48,16.0 250,16.0 452,16.0 656,31.3"/>
+      <polyline fill="none" stroke="#c47b12" stroke-width="2.4" points="48,43.2 250,100.3 452,97.7 656,115.7"/>
+      <polyline fill="none" stroke="#9b2c2c" stroke-width="2.4" points="48,57.0 250,54.3 452,118.3 656,177.0"/>
+      <polyline fill="none" stroke="#1e7a46" stroke-width="2.4" points="48,186.4 250,146.3 452,36.4 656,16.0"/>
+      <polyline fill="none" stroke="#6b4c9a" stroke-width="2.4" points="48,193.2 250,177.0 452,125.1 656,16.0"/>
+    </svg>
+    <p class="muted" style="margin:.2rem 0 .4rem; font-size:.85rem;">
+      The chest pain stays high at every length. The opening work details rise in long summaries.
+      The name of the illness, and the advice to rest, fall. People still remember both of those
+      ending points: 86% remember “panic attack,” and 72% remember the advice to rest.
+    </p>
+  </div>
+
+  <h3>3. Endings and second speeches lose a place</h3>
+  <p>
+    Short Panic summaries often put recovery, the name “panic attack,” and the advice to rest
+    into one last key point. Long Panic summaries spend those key points on water, sitting down,
+    and the pain becoming weaker. Many of them stop there.
+  </p>
+  <p>
+    Stein has a similar pattern in a speech. Short summaries treat the mother’s whole talk to
+    the neighbors as one block. Long summaries keep her strongest line, the offer that the
+    neighbors should give her money to move, and they leave out later lines such as
+    “you can all see what has happened.”
+  </p>
+
+  <h2>Clauses that fall when summaries get longer</h2>
+  <p>
+    In most of these examples, a nearby clause about the same event stays common in long summaries.
+    The long summary still tells the event. It just stops counting the extra wording.
+  </p>
+  <div class="scroll"><table>
+    <thead>
+      <tr>
+        <th>Story</th>
+        <th>Clause</th>
+        <th class="num">Rank, short → long</th>
+        <th class="num">Score, short → long</th>
+        <th class="num">People</th>
+        <th>What a long summary still says</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Bear</td>
+        <td class="clause">I'd never even seen a PICTURE of one THAT big.</td>
+        <td class="num">38 → 118 of 122</td>
+        <td class="num">67% → 3%</td>
+        <td class="num">47%</td>
+        <td>“the biggest old bear I'd ever seen” stays at 97%</td>
+      </tr>
+      <tr>
+        <td>Bear</td>
+        <td class="clause">Man I was whipping down there just as hard as I could go,</td>
+        <td class="num">19 → 106 of 122</td>
+        <td class="num">82% → 17%</td>
+        <td class="num">52%</td>
+        <td>“I ran as hard as I could go” stays at 83%</td>
+      </tr>
+      <tr>
+        <td>Costa</td>
+        <td class="clause">Yes, he had a heart attack.</td>
+        <td class="num">15 → 159 of 194</td>
+        <td class="num">74% → 20%</td>
+        <td class="num">65%</td>
+        <td>“My husband had a heart attack” stays at 100%</td>
+      </tr>
+      <tr>
+        <td>Costa</td>
+        <td class="clause">You killed my daughter – what did you do to her?</td>
+        <td class="num">36 → 149 of 194</td>
+        <td class="num">58% → 29%</td>
+        <td class="num">71%</td>
+        <td>The first cry, “kill my daughter?”, stays at 96%</td>
+      </tr>
+      <tr>
+        <td>Stein</td>
+        <td class="clause">But you can all see what has happened.</td>
+        <td class="num">33 → 110 of 130</td>
+        <td class="num">67% → 6%</td>
+        <td class="num">35%</td>
+        <td>The money-to-move line rises to 97%</td>
+      </tr>
+      <tr>
+        <td>Panic</td>
+        <td class="clause">make sure to properly rest</td>
+        <td class="num">15 → 50 of 56</td>
+        <td class="num">78% → 13%</td>
+        <td class="num">72%</td>
+        <td>Many long summaries stop at the glass of water</td>
+      </tr>
+      <tr>
+        <td>Panic</td>
+        <td class="clause">It turned out I had been having a panic attack</td>
+        <td class="num">9 → 43 of 56</td>
+        <td class="num">85% → 46%</td>
+        <td class="num">86%</td>
+        <td>The body symptoms stay; the name of the illness is often left out</td>
+      </tr>
+      <tr>
+        <td>Do Something</td>
+        <td class="clause">and this guy's right on my tail.</td>
+        <td class="num">4 → 52 of 81</td>
+        <td class="num">97% → 43%</td>
+        <td class="num">77%</td>
+        <td>The chase is still there; this repeated line is often dropped</td>
+      </tr>
+      <tr>
+        <td>Hester, church</td>
+        <td class="clause">He hadn't been able to leave his bed for months without assistance.</td>
+        <td class="num">11 → 45 of 54</td>
+        <td class="num">85% → 38%</td>
+        <td class="num">84%</td>
+        <td>“I found my grandpa sitting in the living room” stays at 100%</td>
+      </tr>
+    </tbody>
+  </table></div>
+
+  <h2>Clauses that rise when summaries get longer</h2>
+  <p>
+    These clauses name a local fact. Long summaries have a key point for that fact.
+    Short summaries keep the main event and leave the fact out.
+  </p>
+  <div class="scroll"><table>
+    <thead>
+      <tr>
+        <th>Story</th>
+        <th>Clause</th>
+        <th class="num">Rank, short → long</th>
+        <th class="num">Score, short → long</th>
+        <th class="num">People</th>
+        <th>Why a long summary names it</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Costa</td>
+        <td class="clause">They told me on the phone, it would be ten dollars more for her board.</td>
+        <td class="num">190 → 23 of 194</td>
+        <td class="num">14% → 93%</td>
+        <td class="num">26%</td>
+        <td>A hospital cost that short summaries skip</td>
+      </tr>
+      <tr>
+        <td>Costa</td>
+        <td class="clause">It was late Saturday afternoon when they operated, very late.</td>
+        <td class="num">187 → 23 of 194</td>
+        <td class="num">16% → 93%</td>
+        <td class="num">30%</td>
+        <td>A time fact; short summaries just say “operation”</td>
+      </tr>
+      <tr>
+        <td>Costa</td>
+        <td class="clause">She saw me from the windows, from Wolf Street.</td>
+        <td class="num">182 → 18 of 194</td>
+        <td class="num">18% → 95%</td>
+        <td class="num">40%</td>
+        <td>A small arrival detail</td>
+      </tr>
+      <tr>
+        <td>Bear</td>
+        <td class="clause">played cards,</td>
+        <td class="num">101 → 9 of 122</td>
+        <td class="num">31% → 100%</td>
+        <td class="num">74%</td>
+        <td>The quiet days in the cabin; people often remember this too</td>
+      </tr>
+      <tr>
+        <td>Bear</td>
+        <td class="clause">Now all this happened thirty years ago,</td>
+        <td class="num">109 → 20 of 122</td>
+        <td class="num">26% → 97%</td>
+        <td class="num">55%</td>
+        <td>A closing time line that long summaries give its own sentence</td>
+      </tr>
+      <tr>
+        <td>Stein</td>
+        <td class="clause">But that was our welcoming to the neighborhood.</td>
+        <td class="num">109 → 17 of 130</td>
+        <td class="num">8% → 94%</td>
+        <td class="num">19%</td>
+        <td>The speaker’s name for the whole event</td>
+      </tr>
+      <tr>
+        <td>Panic</td>
+        <td class="clause">organizing merchandise</td>
+        <td class="num">51 → 9 of 56</td>
+        <td class="num">7% → 100%</td>
+        <td class="num">54%</td>
+        <td>The opening work task</td>
+      </tr>
+      <tr>
+        <td>Panic</td>
+        <td class="clause">it was getting late</td>
+        <td class="num">53 → 9 of 56</td>
+        <td class="num">4% → 100%</td>
+        <td class="num">16%</td>
+        <td>The same opening walk through the work day</td>
+      </tr>
+      <tr>
+        <td>Hester, park</td>
+        <td class="clause">My younger sister was away at college –</td>
+        <td class="num">52 → 7 of 54</td>
+        <td class="num">0% → 100%</td>
+        <td class="num">49%</td>
+        <td>Who was at home; short summaries jump to the prayer</td>
+      </tr>
+      <tr>
+        <td>Hester, church</td>
+        <td class="clause">My parents had gone out of town for the weekend.</td>
+        <td class="num">52 → 7 of 54</td>
+        <td class="num">0% → 100%</td>
+        <td class="num">41%</td>
+        <td>The same kind of home setup</td>
+      </tr>
+      <tr>
+        <td>Do Something</td>
+        <td class="clause">Looked like he's about in his middle fifties.</td>
+        <td class="num">56 → 13 of 81</td>
+        <td class="num">23% → 97%</td>
+        <td class="num">48%</td>
+        <td>A description of the other driver</td>
+      </tr>
+      <tr>
+        <td>Schissel, pool</td>
+        <td class="clause">Course friends, y'know, they don't always think things through.</td>
+        <td class="num">18 → 10 of 18</td>
+        <td class="num">0% → 96%</td>
+        <td class="num">24%</td>
+        <td>A comment from the speaker; short summaries keep the push and the pool</td>
+      </tr>
+    </tbody>
+  </table></div>
+
+  <h2>One short Bear summary and one long Bear summary</h2>
+  <div class="pair">
+    <div class="box">
+      <h3>Short summary, 3 key points</h3>
+      <ol>
+        <li>I became friends with three city guys in college after high school.</li>
+        <li>I joined them on a bear hunting trip in Canada, despite not liking hunting.</li>
+        <li>I accidentally led a bear into our cabin and haven't been asked to hunt since.</li>
+      </ol>
+      <p>
+        The last sentence is linked to a long stretch of the story, from settling in the cabin
+        to the last line. That is why “played cards,” the picture sentence, and the chase words
+        can get credit even when the summary does not use those words.
+      </p>
+    </div>
+    <div class="box">
+      <h3>Long summary, 40 key points</h3>
+      <ol>
+        <li>We settled in the cabin.</li>
+        <li>We played cards and ate for days.</li>
+        <li>I saw a huge bear.</li>
+        <li>I ran as fast as I could.</li>
+        <li>The bear went inside the cabin.</li>
+        <li>This happened thirty years ago.</li>
+      </ol>
+      <p>
+        Each line links to one or two story clauses. “Picture that big” and
+        “whipping down there” are missing, so their scores fall. The huge bear
+        and the run stay in the summary.
+      </p>
+    </div>
+  </div>
+
+  <div class="chart">
+    <strong>Costa: importance score (%) from the short group to the long group</strong>
+    <div class="legend">
+      <span><i class="swatch" style="background:#1f4e79"></i> husband had a heart attack</span>
+      <span><i class="swatch" style="background:#9b2c2c"></i> yes, he had a heart attack</span>
+      <span><i class="swatch" style="background:#1e7a46"></i> what did you do, kill my daughter?</span>
+      <span><i class="swatch" style="background:#c47b12"></i> you killed my daughter – what did you do?</span>
+      <span><i class="swatch" style="background:#6b4c9a"></i> ten dollars more for her board</span>
+    </div>
+    <svg viewBox="0 0 680 250" width="100%" role="img" aria-label="Costa importance scores across four length groups">
+      <line x1="48" y1="16" x2="48" y2="200" stroke="#d8dee8"/>
+      <line x1="48" y1="200" x2="656" y2="200" stroke="#d8dee8"/>
+      <text x="8" y="22" font-size="11" fill="#5a6577">100</text>
+      <text x="14" y="108" font-size="11" fill="#5a6577">50</text>
+      <text x="20" y="204" font-size="11" fill="#5a6577">0</text>
+      <text x="48" y="222" font-size="11" fill="#5a6577">short</text>
+      <text x="230" y="222" font-size="11" fill="#5a6577">group 2</text>
+      <text x="420" y="222" font-size="11" fill="#5a6577">group 3</text>
+      <text x="610" y="222" font-size="11" fill="#5a6577">long</text>
+      <polyline fill="none" stroke="#1f4e79" stroke-width="2.4" points="48,35.3 250,32.2 452,22.4 656,16.0"/>
+      <polyline fill="none" stroke="#9b2c2c" stroke-width="2.4" points="48,64.4 250,103.2 452,164.5 656,163.2"/>
+      <polyline fill="none" stroke="#1e7a46" stroke-width="2.4" points="48,64.4 250,16.0 452,16.0 656,22.6"/>
+      <polyline fill="none" stroke="#c47b12" stroke-width="2.4" points="48,93.5 250,58.0 452,119.2 656,146.5"/>
+      <polyline fill="none" stroke="#6b4c9a" stroke-width="2.4" points="48,174.2 250,112.8 452,48.2 656,29.4"/>
+    </svg>
+    <p class="muted" style="margin:.2rem 0 .4rem; font-size:.85rem;">
+      The first telling of the heart attack, and the first cry of blame, stay high.
+      The repeats fall. The hospital fee rises from a rare short-summary detail to a common long-summary fact.
+    </p>
+  </div>
+
+  <h2>Two cautions</h2>
+  <div class="note">
+    <p>
+      First, short summaries use wide computer links. On average, one short-summary sentence
+      is linked to 4.3 story clauses. One long-summary sentence is linked to 1.4 story clauses.
+      Some rank drops happen because the links become narrower, even when the event is still in the summary.
+      A useful check is the nearby clause: if the nearby event is still common in long summaries,
+      the falling clause is often a repeat or a stronger wording of that event.
+    </p>
+    <p>
+      Second, very short stories can fill up. In the Boy Scout story, 84% of clauses appear in
+      every summary in the long group. When almost every clause has a score of 100%, the ranks
+      become ties, and a rank change is hard to read. The Lake story has the same problem:
+      its short-to-long agreement score is only 0.07.
+    </p>
+  </div>
+
+  <h2>What this means</h2>
+  <p>
+    A summary ranking is useful, and it is close to human memory when we mix all lengths:
+    the agreement score with people is 0.74. Short-group rankings agree with people at 0.70.
+    Long-group rankings agree at 0.57. Long summaries give high scores to local facts that
+    people often leave out.
+  </p>
+  <p>
+    If we want one importance list from summaries, we should say which length we used.
+    A short-summary list favors plot turns, repeats, and endings. A long-summary list favors
+    named details from the day. Those are two different pictures of the same story.
+  </p>
+
+  <p class="muted">
+    Sources: GPT-4o keypoint summaries and story-clause links in
+    <code>data/processed/&lt;story&gt;/</code>; length groups from
+    <code>html/clause_centrality_consistency/summary_length/</code>;
+    human scores from <code>html/clause_centrality_consistency/summary_vs_measures/human_pcaught.csv</code>.
+  </p>
+</div>
+</body>
+</html>
