@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Human attention span vs LLM maps</title>
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js" charset="utf-8"></script>
+  <style>
+    :root { color-scheme: light; --ink:#1a2332; --muted:#5a6577; --line:#d8dee8; --bg:#f7f8fa;
+             --card:#fff; --accent:#1f4e79; --soft:#eef2f7; --ok:#1e7a46; }
+    body { margin:0; font-family: Georgia,"Times New Roman",serif; color:var(--ink);
+            background:#fff; line-height:1.55; }
+    .wrap { max-width:1180px; margin:0 auto; padding:1.5rem 1.1rem 3rem; }
+    h1,h2 { font-family: system-ui,-apple-system,sans-serif; font-weight:600; color:#111; }
+    h1 { font-size:1.7rem; }
+    h2 { font-size:1.2rem; margin-top:2rem; padding-top:.5rem; border-top:1px solid var(--line); }
+    .muted { color:var(--muted); }
+    .nav { font-family:system-ui,sans-serif; font-size:.85rem; }
+    .nav a, a { color:#0645ad; }
+    .callout { background:#e8f6ee; border:1px solid #b7dfc6; border-left:4px solid var(--ok);
+                border-radius:6px; padding:.9rem 1rem; margin:1rem 0; color:#111; }
+    .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:.75rem; }
+    .stat { background:#fafafa; border:1px solid var(--line); border-radius:8px; padding:.75rem .9rem; color:#111; }
+    .stat .v { font-family:system-ui,sans-serif; font-size:1.15rem; font-weight:600; color:var(--accent); }
+    .stat .l { font-family:system-ui,sans-serif; font-size:.72rem; text-transform:uppercase; color:var(--muted); }
+    table { border-collapse:collapse; width:100%; font-size:.88rem; font-family:system-ui,sans-serif; background:#fff; }
+    th,td { border-bottom:1px solid var(--line); padding:.4rem .55rem; text-align:left; color:#111; }
+    th { font-size:.72rem; text-transform:uppercase; color:var(--muted); background:var(--soft); }
+    td.num, th.num { text-align:right; font-variant-numeric:tabular-nums; }
+    .scroll { overflow-x:auto; }
+    </style>
+</head>
+<body>
+<div class="wrap">
+  <p class="nav">
+    <a href="index.html">Compact tables</a> ·
+    <a href="../summary_length/index.html">Question 1</a> ·
+    <a href="../summary_vs_measures/index.html">Question 2</a> ·
+    <a href="../../reports/index.html">Reports index</a>
+  </p>
+  <h1>Do people remember a local span that LLMs do not?</h1>
+  <p class="muted">
+    Hypothesis: human recall has an attention span. If one segment is caught,
+    neighboring segments are more likely to be caught, and a caught stretch is
+    remembered as a gist. If summaries and emulation lack that span, middle
+    segments can rank differently from humans even when the high core stays shared.
+  </p>
+  <div class="callout">The span hypothesis is only partly supported. Human lag-1 lift is 1.266, against 1.139 for pooled summaries and 1.118 for gpt-4o emulation. The human lift sits 0.158 above a same-count shuffle. Middle rank gap is 0.216 and core rank gap is 0.252. Mean-window smoothing changes middle Spearman by -0.324.</div>
+  <div class="stats">
+    <div class="stat"><div class="v">partial</div><div class="l">Reading</div></div>
+    <div class="stat"><div class="v">1.266</div><div class="l">Human lag-1 lift</div></div>
+    <div class="stat"><div class="v">1.139</div><div class="l">Summary lag-1 lift</div></div>
+    <div class="stat"><div class="v">1.118</div><div class="l">Emulation lag-1 lift</div></div>
+    <div class="stat"><div class="v">12/12</div><div class="l">Span-advantage stories</div></div>
+    <div class="stat"><div class="v">4/12</div><div class="l">Middle gap larger</div></div>
+    <div class="stat"><div class="v">1/12</div><div class="l">Smoothing helps middle</div></div>
+  </div>
+
+  <h2>What was measured</h2>
+  <p>
+    Each text is reduced to the set of story segments it catches. Neighbor lift
+    is the chance that a segment k steps away is also caught, given that the
+    center is caught, divided by that neighbor's base catch rate. A same-count
+    shuffle keeps each text's number of caught segments and destroys order.
+    Interior lift drops the first and last 10% of segments to limit primacy and
+    recency. Semantic far lift asks whether catching a segment also raises catch
+    of its most similar non-neighbor, at least four segments away. That control
+    checks local content similarity. Clause fan-out is reported separately, then
+    ignored for the span tests, because one clause can map onto several segments.
+  </p>
+  <p>
+    Middle segments are interior segments whose short-summary (Q1) p-caught sits
+    between 0.20 and 0.80. Core segments are those with Q1 p-caught at least 0.80.
+    Rank gap is the mean absolute rank difference between human and pooled-summary
+    p-caught, scaled by n−1. Span smoothing replaces each summary catch with the
+    mean or max of a local window, then recomputes summary p-caught and its
+    Spearman with human p-caught. Q1 versus Q4 lift is a side check only.
+  </p>
+  <p>
+    Support needs three things together: humans show a local lift above the shuffle
+    and above both LLM maps; the human–summary rank gap is larger in the middle
+    than in the core; and span smoothing improves middle-segment prediction.
+    Partial support means the local human lift is real, while the middle-rank
+    explanation fails. No support means the local lift is not specifically human.
+  </p>
+
+  <h2>Neighbor lift</h2>
+  <div>                            <div id="46fdc97b-98a9-41b5-862b-a0518589e6db" class="plotly-graph-div" style="height:420px; width:100%;"></div>            <script type="text/javascript">                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("46fdc97b-98a9-41b5-862b-a0518589e6db")) {                    Plotly.newPlot(                        "46fdc97b-98a9-41b5-862b-a0518589e6db",                        [{"line":{"color":"#2c3e50","width":2},"mode":"lines+markers","name":"Human recall","x":{"dtype":"i1","bdata":"AQIDBAU="},"y":{"dtype":"f8","bdata":"eJJWajpD9D81ZiMTdD3zP9Oz1raA1PI\u002f2y1Rg0qN8j\u002fYLyapR3fyPw=="},"type":"scatter"},{"line":{"color":"#c0392b","width":2},"mode":"lines+markers","name":"Summary pooled","x":{"dtype":"i1","bdata":"AQIDBAU="},"y":{"dtype":"f8","bdata":"LKyQ\u002ftQ58j+s4HlgXanxP13yzFaagfE\u002fU\u002fFaBOBc8T8XONxKQD7xPw=="},"type":"scatter"},{"line":{"color":"#d35400","width":2},"mode":"lines+markers","name":"Summary Q1 short","x":{"dtype":"i1","bdata":"AQIDBAU="},"y":{"dtype":"f8","bdata":"WLAdTZ5A9D8v9msZwm3zPyL0zhhyx\u002fI\u002fE6BGmHqL8j81T6RrOlfyPw=="},"type":"scatter"},{"line":{"color":"#8e44ad","width":2},"mode":"lines+markers","name":"Summary Q4 long","x":{"dtype":"i1","bdata":"AQIDBAU="},"y":{"dtype":"f8","bdata":"vkmtq5yM8D8Yl6Ie5FrwPw2FbVbJVfA\u002fM9LcvUZO8D93sSQlF03wPw=="},"type":"scatter"},{"line":{"color":"#1f4e79","width":2},"mode":"lines+markers","name":"gpt-4o emulation","x":{"dtype":"i1","bdata":"AQIDBAU="},"y":{"dtype":"f8","bdata":"bsriBCHi8T\u002fnyJr7WZPxP31aXvhKZvE\u002fzaoofiZe8T8PibrYMVrxPw=="},"type":"scatter"}],                        {"template":{"data":{"barpolar":[{"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"type":"carpet"}],"choropleth":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"choropleth"}],"contourcarpet":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"contourcarpet"}],"contour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"contour"}],"heatmap":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"heatmap"}],"histogram2dcontour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2dcontour"}],"histogram2d":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2d"}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"mesh3d":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"mesh3d"}],"parcoords":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"parcoords"}],"pie":[{"automargin":true,"type":"pie"}],"scatter3d":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatter3d"}],"scattercarpet":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattercarpet"}],"scattergeo":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergeo"}],"scattergl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergl"}],"scattermapbox":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermapbox"}],"scattermap":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermap"}],"scatterpolargl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolargl"}],"scatterpolar":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolar"}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"scatterternary":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterternary"}],"surface":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"surface"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}]},"layout":{"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"autotypenumbers":"strict","coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]],"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]},"colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"geo":{"bgcolor":"white","lakecolor":"white","landcolor":"white","showlakes":true,"showland":true,"subunitcolor":"#C8D4E3"},"hoverlabel":{"align":"left"},"hovermode":"closest","mapbox":{"style":"light"},"paper_bgcolor":"white","plot_bgcolor":"white","polar":{"angularaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""},"bgcolor":"white","radialaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""}},"scene":{"xaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"yaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"zaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"ternary":{"aaxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"baxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"bgcolor":"white","caxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""}},"title":{"x":0.05},"xaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2},"yaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2}}},"legend":{"orientation":"h","y":-0.2},"margin":{"l":50,"r":20,"t":50,"b":70},"title":{"text":"Neighbor lift by lag, mean across stories"},"xaxis":{"title":{"text":"Lag (segments)"}},"yaxis":{"title":{"text":"P(neighbor caught | center caught) \u002f base rate"}},"height":420},                        {"responsive": true}                    )                };            </script>        </div>
+  <div class="scroll"><table>
+    <thead><tr>
+      <th>Source</th><th class="num">Texts</th><th class="num">Catch</th>
+      <th class="num">Mean run</th><th class="num">In a run ≥2</th><th class="num">Hole rate</th>
+      <th class="num">Lag-1 lift</th><th class="num">Shuffle</th><th class="num">Lift−null</th>
+      <th class="num">Interior lift</th><th class="num">Far semantic lift</th>
+      <th class="num">Fan-out</th><th class="num">Contiguous multi-map</th>
+    </tr></thead>
+    <tbody>
+      <tr><td>Human recall</td><td class='num'>94.1</td><td class='num'>0.558</td><td class='num'>5.170</td><td class='num'>0.885</td><td class='num'>0.072</td><td class='num'>1.266</td><td class='num'>1.108</td><td class='num'>0.158</td><td class='num'>1.272</td><td class='num'>1.136</td><td class='num'>2.266</td><td class='num'>0.539</td></tr>
+<tr><td>Summary pooled</td><td class='num'>123.8</td><td class='num'>0.624</td><td class='num'>4.517</td><td class='num'>0.889</td><td class='num'>0.086</td><td class='num'>1.139</td><td class='num'>1.046</td><td class='num'>0.093</td><td class='num'>1.149</td><td class='num'>1.067</td><td class='num'>1.922</td><td class='num'>0.700</td></tr>
+<tr><td>Summary Q1 short</td><td class='num'>33.5</td><td class='num'>0.524</td><td class='num'>4.220</td><td class='num'>0.877</td><td class='num'>0.062</td><td class='num'>1.266</td><td class='num'>1.082</td><td class='num'>0.184</td><td class='num'>1.303</td><td class='num'>1.114</td><td class='num'>—</td><td class='num'>—</td></tr>
+<tr><td>Summary Q4 long</td><td class='num'>29.1</td><td class='num'>0.722</td><td class='num'>5.712</td><td class='num'>0.909</td><td class='num'>0.095</td><td class='num'>1.034</td><td class='num'>1.008</td><td class='num'>0.027</td><td class='num'>1.039</td><td class='num'>1.019</td><td class='num'>—</td><td class='num'>—</td></tr>
+<tr><td>gpt-4o emulation</td><td class='num'>121.3</td><td class='num'>0.647</td><td class='num'>5.759</td><td class='num'>0.905</td><td class='num'>0.075</td><td class='num'>1.118</td><td class='num'>1.053</td><td class='num'>0.065</td><td class='num'>1.139</td><td class='num'>1.064</td><td class='num'>2.326</td><td class='num'>0.629</td></tr>
+
+    </tbody>
+  </table></div>
+  <p class="muted">
+    Human interior lag-1 lift 1.272;
+    summary 1.149;
+    emulation 1.139.
+    Human far-semantic lift 1.136;
+    summary far-semantic lift 1.067.
+    Short-summary lag-1 lift 1.266;
+    long-summary lag-1 lift 1.034.
+  </p>
+
+  <h2>Middle-segment ranks</h2>
+  <div>                            <div id="122d5f5e-0dd9-4180-8a8b-401e4d909f53" class="plotly-graph-div" style="height:420px; width:100%;"></div>            <script type="text/javascript">                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("122d5f5e-0dd9-4180-8a8b-401e4d909f53")) {                    Plotly.newPlot(                        "122d5f5e-0dd9-4180-8a8b-401e4d909f53",                        [{"marker":{"color":"#c0392b"},"name":"Middle","x":["bear","boyscout","costa","doSomething","hester_v1-park","hester_v2-church","panic","schissel_v1-pool","schissel_v2-lake","stein","triplett_v1-rookie","triplett_v2-catlady"],"y":{"dtype":"f8","bdata":"TjFq+NsUwz+ZmZmZmZnJP0b9eXwuhc0\u002fRhdddNFFxz8X01lMZzHNP8Wp33NLnMo\u002fCe0ltJfQzj+3bdu2bdvGP97d3d3d3d0\u002fCX8m\u002fJnwxz9XczVXczXHP54S5ClBnsI\u002f"},"type":"bar"},{"marker":{"color":"#2c3e50"},"name":"Core","x":["bear","boyscout","costa","doSomething","hester_v1-park","hester_v2-church","panic","schissel_v1-pool","schissel_v2-lake","stein","triplett_v1-rookie","triplett_v2-catlady"],"y":{"dtype":"f8","bdata":"R9qxAmGkzT8TOIETOIHTP97d3d3d3d0\u002f93iP93iP1z9wWPuGtW\u002fIPxZf8RVf8cU\u002fSpCnBHlK0D8zMzMzMzPDP5IkSZIkScI\u002fAAAAAAAA0D8RDuEQDuHQPxdddNFFF80\u002f"},"type":"bar"}],                        {"template":{"data":{"barpolar":[{"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"type":"carpet"}],"choropleth":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"choropleth"}],"contourcarpet":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"contourcarpet"}],"contour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"contour"}],"heatmap":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"heatmap"}],"histogram2dcontour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2dcontour"}],"histogram2d":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2d"}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"mesh3d":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"mesh3d"}],"parcoords":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"parcoords"}],"pie":[{"automargin":true,"type":"pie"}],"scatter3d":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatter3d"}],"scattercarpet":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattercarpet"}],"scattergeo":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergeo"}],"scattergl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergl"}],"scattermapbox":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermapbox"}],"scattermap":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermap"}],"scatterpolargl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolargl"}],"scatterpolar":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolar"}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"scatterternary":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterternary"}],"surface":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"surface"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}]},"layout":{"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"autotypenumbers":"strict","coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]],"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]},"colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"geo":{"bgcolor":"white","lakecolor":"white","landcolor":"white","showlakes":true,"showland":true,"subunitcolor":"#C8D4E3"},"hoverlabel":{"align":"left"},"hovermode":"closest","mapbox":{"style":"light"},"paper_bgcolor":"white","plot_bgcolor":"white","polar":{"angularaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""},"bgcolor":"white","radialaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""}},"scene":{"xaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"yaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"zaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"ternary":{"aaxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"baxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"bgcolor":"white","caxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""}},"title":{"x":0.05},"xaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2},"yaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2}}},"legend":{"orientation":"h","y":-0.25},"margin":{"l":50,"r":20,"t":50,"b":90},"title":{"text":"Human vs pooled-summary rank gap"},"yaxis":{"title":{"text":"Mean |rank difference| \u002f (n-1)"}},"barmode":"group","height":420},                        {"responsive": true}                    )                };            </script>        </div>
+  <p>
+    Mean human–summary Spearman is 0.743 overall,
+    0.574 on middle segments, and
+    0.446 on the short-summary core.
+    Isolated middle segments, those with below-median human neighbor co-catch,
+    have rank gap 0.250.
+    Clustered middle segments have rank gap 0.256.
+    Isolated gap is larger on 6 of 12 stories.
+  </p>
+
+  <h2>Does span smoothing help?</h2>
+  <div class="scroll"><table>
+    <thead><tr>
+      <th>Summary score</th><th class="num">ρ all</th><th class="num">ρ middle</th>
+      <th class="num">ρ core</th><th class="num">Middle Δ vs raw</th>
+    </tr></thead>
+    <tbody>
+      <tr><td>Unsmoothed pooled summary</td><td class='num'>0.743</td><td class='num'>0.574</td><td class='num'>0.446</td><td class='num'>0.000</td></tr>
+<tr><td>Mean window, radius 1</td><td class='num'>0.463</td><td class='num'>0.250</td><td class='num'>0.224</td><td class='num'>-0.324</td></tr>
+<tr><td>Mean window, radius 2</td><td class='num'>0.299</td><td class='num'>0.209</td><td class='num'>0.008</td><td class='num'>-0.365</td></tr>
+<tr><td>Max window, radius 1</td><td class='num'>0.345</td><td class='num'>0.028</td><td class='num'>0.303</td><td class='num'>-0.546</td></tr>
+<tr><td>Max window, radius 2</td><td class='num'>0.148</td><td class='num'>-0.040</td><td class='num'>0.182</td><td class='num'>-0.604</td></tr>
+
+    </tbody>
+  </table></div>
+  <p>
+    Mean-window radius 1 helps the middle on 1 stories.
+    Max-window radius 1 helps on 0 stories.
+    A gain would mean the summary map is missing local span structure that humans keep.
+    A loss means the disagreement is not repaired by spreading summary catches to neighbors.
+  </p>
+
+  <h2>Per story</h2>
+  <div class="scroll"><table>
+    <thead><tr>
+      <th>Story</th><th>Human lift</th><th>Summary lift</th><th>Emul lift</th>
+      <th>Human−null</th><th>Middle gap</th><th>Core gap</th><th>Smooth Δ</th>
+      <th>Span</th><th>Middle&gt;core</th><th>Smooth helps</th>
+    </tr></thead>
+    <tbody>
+      <tr><td>bear</td><td class='num'>1.294</td><td class='num'>1.189</td><td class='num'>1.138</td><td class='num'>0.162</td><td class='num'>0.149</td><td class='num'>0.232</td><td class='num'>-0.243</td><td>yes</td><td>no</td><td>no</td></tr>
+<tr><td>boyscout</td><td class='num'>1.158</td><td class='num'>1.014</td><td class='num'>1.012</td><td class='num'>0.098</td><td class='num'>0.200</td><td class='num'>0.305</td><td class='num'>-0.188</td><td>yes</td><td>no</td><td>no</td></tr>
+<tr><td>costa</td><td class='num'>1.707</td><td class='num'>1.386</td><td class='num'>1.685</td><td class='num'>0.306</td><td class='num'>0.231</td><td class='num'>0.467</td><td class='num'>-0.133</td><td>yes</td><td>no</td><td>no</td></tr>
+<tr><td>doSomething</td><td class='num'>1.314</td><td class='num'>1.129</td><td class='num'>1.132</td><td class='num'>0.183</td><td class='num'>0.182</td><td class='num'>0.368</td><td class='num'>-0.399</td><td>yes</td><td>no</td><td>no</td></tr>
+<tr><td>hester_v1-park</td><td class='num'>1.193</td><td class='num'>1.118</td><td class='num'>1.039</td><td class='num'>0.115</td><td class='num'>0.228</td><td class='num'>0.191</td><td class='num'>-0.184</td><td>yes</td><td>yes</td><td>no</td></tr>
+<tr><td>hester_v2-church</td><td class='num'>1.179</td><td class='num'>1.118</td><td class='num'>1.089</td><td class='num'>0.127</td><td class='num'>0.208</td><td class='num'>0.171</td><td class='num'>-0.277</td><td>yes</td><td>yes</td><td>no</td></tr>
+<tr><td>panic</td><td class='num'>1.245</td><td class='num'>1.125</td><td class='num'>1.064</td><td class='num'>0.199</td><td class='num'>0.241</td><td class='num'>0.255</td><td class='num'>-0.195</td><td>yes</td><td>no</td><td>no</td></tr>
+<tr><td>schissel_v1-pool</td><td class='num'>1.065</td><td class='num'>1.056</td><td class='num'>1.009</td><td class='num'>0.061</td><td class='num'>0.179</td><td class='num'>0.150</td><td class='num'>-0.548</td><td>yes</td><td>yes</td><td>no</td></tr>
+<tr><td>schissel_v2-lake</td><td class='num'>1.096</td><td class='num'>1.075</td><td class='num'>1.000</td><td class='num'>0.061</td><td class='num'>0.467</td><td class='num'>0.143</td><td class='num'>0.286</td><td>yes</td><td>yes</td><td>yes</td></tr>
+<tr><td>stein</td><td class='num'>1.493</td><td class='num'>1.314</td><td class='num'>1.223</td><td class='num'>0.321</td><td class='num'>0.187</td><td class='num'>0.250</td><td class='num'>-0.386</td><td>yes</td><td>no</td><td>no</td></tr>
+<tr><td>triplett_v1-rookie</td><td class='num'>1.175</td><td class='num'>1.072</td><td class='num'>1.002</td><td class='num'>0.109</td><td class='num'>0.181</td><td class='num'>0.264</td><td class='num'>-0.533</td><td>yes</td><td>no</td><td>no</td></tr>
+<tr><td>triplett_v2-catlady</td><td class='num'>1.277</td><td class='num'>1.072</td><td class='num'>1.020</td><td class='num'>0.156</td><td class='num'>0.145</td><td class='num'>0.227</td><td class='num'>-1.093</td><td>yes</td><td>no</td><td>no</td></tr>
+
+    </tbody>
+  </table></div>
+
+  <h2>Files</h2>
+  <p class="muted">
+    <a href="overall.json">overall.json</a> ·
+    <a href="by_source.csv">by_source.csv</a> ·
+    <a href="by_story.csv">by_story.csv</a> ·
+    <a href="lift_by_lag.csv">lift_by_lag.csv</a> ·
+    <a href="rank_by_story.csv">rank_by_story.csv</a> ·
+    <a href="smoothing_by_story.csv">smoothing_by_story.csv</a> ·
+    <a href="segment_bands.csv">segment_bands.csv</a> ·
+    <a href="gates.csv">gates.csv</a>
+  </p>
+  <p class="muted">Generator: <code>experiments/human_attention_span_vs_llm.py</code>. Existing maps only; no new model calls.</p>
+</div>
+</body>
+</html>

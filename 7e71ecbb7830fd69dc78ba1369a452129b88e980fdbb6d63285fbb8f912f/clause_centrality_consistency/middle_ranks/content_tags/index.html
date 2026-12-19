@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Middle-segment content tags</title>
+  <style>
+    :root { color-scheme: light; --ink:#1a2332; --muted:#5a6577; --line:#d8dee8; --accent:#1f4e79; --soft:#eef2f7; --ok:#1e7a46; }
+    body { margin:0; font-family: Georgia,"Times New Roman",serif; color:var(--ink); background:#fff; line-height:1.55; }
+    .wrap { max-width:1180px; margin:0 auto; padding:1.5rem 1.1rem 3rem; }
+    h1,h2,h3 { font-family: system-ui,-apple-system,sans-serif; font-weight:600; color:#111; }
+    h1 { font-size:1.7rem; }
+    h2 { font-size:1.2rem; margin-top:2rem; padding-top:.5rem; border-top:1px solid var(--line); }
+    .muted { color:var(--muted); }
+    .nav { font-family:system-ui,sans-serif; font-size:.85rem; }
+    a { color:#0645ad; }
+    .callout { background:#e8f6ee; border:1px solid #b7dfc6; border-left:4px solid var(--ok);
+                border-radius:6px; padding:.9rem 1rem; margin:1rem 0; color:#111; }
+    .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:.75rem; }
+    .stat { background:#fafafa; border:1px solid var(--line); border-radius:8px; padding:.75rem .9rem; color:#111; }
+    .stat .v { font-family:system-ui,sans-serif; font-size:1.15rem; font-weight:600; color:var(--accent); }
+    .stat .l { font-family:system-ui,sans-serif; font-size:.72rem; text-transform:uppercase; color:var(--muted); }
+    table { border-collapse:collapse; width:100%; font-size:.88rem; font-family:system-ui,sans-serif; background:#fff; }
+    th,td { border-bottom:1px solid var(--line); padding:.4rem .55rem; text-align:left; color:#111; }
+    th { font-size:.72rem; text-transform:uppercase; color:var(--muted); background:var(--soft); }
+    td.num, th.num { text-align:right; font-variant-numeric:tabular-nums; }
+    .scroll { overflow-x:auto; }
+    </style>
+</head>
+<body>
+<div class="wrap">
+  <p class="nav">
+    <a href="../index.html">Middle ranks</a> ·
+    <a href="../../../reports/index.html">Reports index</a>
+  </p>
+  <h1>Which content tags mark the middle-rank errors?</h1>
+  <p class="muted">
+    Single-coder tags on all 425 middle segments.
+    Human recall is the benchmark. Large errors are at least 0.20 apart.
+  </p>
+  <div class="callout">Social stake is the clearest human-high tag. Symptom inventory is the clearest summary-high tag, and it is concentrated in Panic. Plot glue, distinctive detail, quotes, and emotion labels do not separate the two large-error lists.</div>
+  <div class="stats">
+    <div class="stat"><div class="v">425</div><div class="l">Middle segments</div></div>
+    <div class="stat"><div class="v">68</div><div class="l">Summary high</div></div>
+    <div class="stat"><div class="v">42</div><div class="l">Human high</div></div>
+    <div class="stat"><div class="v">315</div><div class="l">Close</div></div>
+  </div>
+
+  <h2>Codebook</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>Tag</th><th>Rule</th></tr></thead>
+    <tbody><tr><td>Plot glue</td><td>Connector, time skip, location move, or empty continuation with little new event content.</td></tr>
+<tr><td>Distinctive detail</td><td>Concrete particular a gist could drop: object, place, number, or sensory specific.</td></tr>
+<tr><td>Oral repair</td><td>Self-correction, date calculation, hedge, false start, or spoken aside such as you know.</td></tr>
+<tr><td>Quote</td><td>Quoted or clearly reported speech.</td></tr>
+<tr><td>Emotion label</td><td>Named feeling or explicit emotional-state word.</td></tr>
+<tr><td>Evaluation</td><td>Judgment of meaning, character, preference, or importance.</td></tr>
+<tr><td>Aftermath</td><td>Consequence or remaining state after a main event.</td></tr>
+<tr><td>Social stake</td><td>Reputation, duty, injustice, obligation, or protection.</td></tr>
+<tr><td>Symptom inventory</td><td>Physiological symptom or immediate bodily coping.</td></tr>
+</tbody>
+  </table></div>
+
+  <h2>Tag rates on the two error lists</h2>
+  <p>
+    HH − SH is the human-high rate minus the summary-high rate.
+    Fisher p compares those two lists. Permutation p shuffles the two lists
+    5000 times. Signed error is summary p-caught minus human p-caught.
+  </p>
+  <div class="scroll"><table>
+    <thead><tr>
+      <th>Tag</th><th class="num">n</th>
+      <th class="num">Summary-high</th><th class="num">Human-high</th>
+      <th class="num">Close</th><th class="num">HH − SH</th>
+      <th class="num">Fisher p</th><th class="num">Perm p</th>
+      <th class="num">ρ with signed error</th>
+    </tr></thead>
+    <tbody><tr><td>Social stake</td><td class='num'>47</td><td class='num'>0.059</td><td class='num'>0.262</td><td class='num'>0.102</td><td class='num'>0.203</td><td class='num'>0.004</td><td class='num'>0.004</td><td class='num'>-0.109</td></tr>
+<tr><td>Oral repair</td><td class='num'>57</td><td class='num'>0.118</td><td class='num'>0.238</td><td class='num'>0.124</td><td class='num'>0.120</td><td class='num'>0.116</td><td class='num'>0.121</td><td class='num'>-0.111</td></tr>
+<tr><td>Aftermath</td><td class='num'>31</td><td class='num'>0.074</td><td class='num'>0.190</td><td class='num'>0.057</td><td class='num'>0.117</td><td class='num'>0.076</td><td class='num'>0.077</td><td class='num'>-0.078</td></tr>
+<tr><td>Quote</td><td class='num'>102</td><td class='num'>0.206</td><td class='num'>0.286</td><td class='num'>0.241</td><td class='num'>0.080</td><td class='num'>0.363</td><td class='num'>0.360</td><td class='num'>-0.079</td></tr>
+<tr><td>Distinctive detail</td><td class='num'>106</td><td class='num'>0.221</td><td class='num'>0.286</td><td class='num'>0.251</td><td class='num'>0.065</td><td class='num'>0.497</td><td class='num'>0.494</td><td class='num'>0.037</td></tr>
+<tr><td>Plot glue</td><td class='num'>53</td><td class='num'>0.088</td><td class='num'>0.095</td><td class='num'>0.137</td><td class='num'>0.007</td><td class='num'>1.000</td><td class='num'>1.000</td><td class='num'>-0.060</td></tr>
+<tr><td>Evaluation</td><td class='num'>60</td><td class='num'>0.176</td><td class='num'>0.143</td><td class='num'>0.133</td><td class='num'>-0.034</td><td class='num'>0.793</td><td class='num'>0.794</td><td class='num'>0.035</td></tr>
+<tr><td>Emotion label</td><td class='num'>25</td><td class='num'>0.088</td><td class='num'>0.024</td><td class='num'>0.057</td><td class='num'>-0.064</td><td class='num'>0.248</td><td class='num'>0.239</td><td class='num'>0.004</td></tr>
+<tr><td>Symptom inventory</td><td class='num'>30</td><td class='num'>0.162</td><td class='num'>0.024</td><td class='num'>0.057</td><td class='num'>-0.138</td><td class='num'>0.028</td><td class='num'>0.032</td><td class='num'>0.144</td></tr>
+</tbody>
+  </table></div>
+
+  <h2>Composite tags</h2>
+  <p>
+    Human texture is oral repair, aftermath, or social stake.
+    Machine texture is a symptom inventory or an emotion label.
+  </p>
+  <div class="scroll"><table>
+    <thead><tr>
+      <th>Composite</th>
+      <th class="num">Summary-high</th><th class="num">Human-high</th>
+      <th class="num">HH − SH</th><th class="num">Fisher p</th>
+    </tr></thead>
+    <tbody><tr><td>Oral, aftermath, or social stake</td><td class='num'>0.206</td><td class='num'>0.571</td><td class='num'>0.366</td><td class='num'>0.000</td></tr>
+<tr><td>Symptom or emotion label</td><td class='num'>0.250</td><td class='num'>0.048</td><td class='num'>-0.202</td><td class='num'>0.008</td></tr>
+</tbody>
+  </table></div>
+
+  <h2>Leftover human rank after the summary ranking</h2>
+  <p>
+    Within each story, human ranks are residualized on summary ranks.
+    The table is the mean Spearman between that residual and the tag.
+  </p>
+  <div class="scroll"><table>
+    <thead><tr><th>Tag</th><th class="num">Mean residual ρ</th><th class="num">Stories</th></tr></thead>
+    <tbody><tr><td>Distinctive detail</td><td class='num'>0.202</td><td class='num'>12</td></tr>
+<tr><td>Oral repair</td><td class='num'>0.069</td><td class='num'>7</td></tr>
+<tr><td>Quote</td><td class='num'>0.039</td><td class='num'>10</td></tr>
+<tr><td>Symptom inventory</td><td class='num'>-0.014</td><td class='num'>4</td></tr>
+<tr><td>Aftermath</td><td class='num'>-0.053</td><td class='num'>8</td></tr>
+<tr><td>Social stake</td><td class='num'>-0.067</td><td class='num'>7</td></tr>
+<tr><td>Evaluation</td><td class='num'>-0.080</td><td class='num'>11</td></tr>
+<tr><td>Emotion label</td><td class='num'>-0.179</td><td class='num'>6</td></tr>
+<tr><td>Plot glue</td><td class='num'>-0.253</td><td class='num'>10</td></tr>
+</tbody>
+  </table></div>
+
+  <h2>Examples</h2>
+  <h3>Social stake</h3><p>Human-high examples</p><div class='scroll'><table><thead><tr><th>Story</th><th>Segment</th><th>Human</th><th>Summary</th><th>Text</th></tr></thead><tbody><tr><td>stein</td><td class='num'>47</td><td class='num'>0.835</td><td class='num'>0.449</td><td>He says, “But they don&#x27;t want any black people in there.”</td></tr>
+<tr><td>bear</td><td class='num'>70</td><td class='num'>0.620</td><td class='num'>0.272</td><td>if we don&#x27;t go out and hunt some bear ...</td></tr>
+<tr><td>bear</td><td class='num'>79</td><td class='num'>0.410</td><td class='num'>0.109</td><td>so we could take him home with us.</td></tr>
+<tr><td>bear</td><td class='num'>14</td><td class='num'>0.500</td><td class='num'>0.218</td><td>So being big macho men that we all were,</td></tr>
+</tbody></table></div><p>Summary-high examples</p><div class='scroll'><table><thead><tr><th>Story</th><th>Segment</th><th>Human</th><th>Summary</th><th>Text</th></tr></thead><tbody><tr><td>schissel_v1-pool</td><td class='num'>15</td><td class='num'>0.352</td><td class='num'>0.731</td><td>and she apologized profusely.</td></tr>
+<tr><td>stein</td><td class='num'>51</td><td class='num'>0.227</td><td class='num'>0.544</td><td>You&#x27;re supposed to protect us.”</td></tr>
+<tr><td>hester_v2-church</td><td class='num'>23</td><td class='num'>0.110</td><td class='num'>0.412</td><td>I thought about my grandpa and how much he meant to our family.</td></tr>
+<tr><td>stein</td><td class='num'>50</td><td class='num'>0.340</td><td class='num'>0.551</td><td>So uh, she said, “Well you&#x27;re the law.</td></tr>
+</tbody></table></div><h3>Oral repair</h3><p>Human-high examples</p><div class='scroll'><table><thead><tr><th>Story</th><th>Segment</th><th>Human</th><th>Summary</th><th>Text</th></tr></thead><tbody><tr><td>costa</td><td class='num'>46</td><td class='num'>0.495</td><td class='num'>0.142</td><td>She was operated – ten days before, so that would be the twentieth.</td></tr>
+<tr><td>schissel_v1-pool</td><td class='num'>16</td><td class='num'>0.685</td><td class='num'>0.365</td><td>And... my beautiful dress was ruined,</td></tr>
+<tr><td>costa</td><td class='num'>45</td><td class='num'>0.538</td><td class='num'>0.243</td><td>No, April! So that was the thirtieth.</td></tr>
+<tr><td>costa</td><td class='num'>125</td><td class='num'>0.409</td><td class='num'>0.119</td><td>Then they brought me to the office, see.</td></tr>
+</tbody></table></div><p>Summary-high examples</p><div class='scroll'><table><thead><tr><th>Story</th><th>Segment</th><th>Human</th><th>Summary</th><th>Text</th></tr></thead><tbody><tr><td>triplett_v2-catlady</td><td class='num'>27</td><td class='num'>0.143</td><td class='num'>0.482</td><td>But – however – that resolved it for that day.</td></tr>
+<tr><td>costa</td><td class='num'>72</td><td class='num'>0.505</td><td class='num'>0.832</td><td>And the beads of sweat – honest to God, not to exaggerate, they were that big.</td></tr>
+<tr><td>triplett_v2-catlady</td><td class='num'>24</td><td class='num'>0.612</td><td class='num'>0.904</td><td>– it was a treehouse club –</td></tr>
+<tr><td>bear</td><td class='num'>52</td><td class='num'>0.580</td><td class='num'>0.857</td><td>That was pretty spooky looking territory, let me tell you.</td></tr>
+</tbody></table></div><h3>Aftermath</h3><p>Human-high examples</p><div class='scroll'><table><thead><tr><th>Story</th><th>Segment</th><th>Human</th><th>Summary</th><th>Text</th></tr></thead><tbody><tr><td>bear</td><td class='num'>78</td><td class='num'>0.660</td><td class='num'>0.190</td><td>and the rest of them would skin him butcher him and pack him back down,</td></tr>
+<tr><td>schissel_v1-pool</td><td class='num'>16</td><td class='num'>0.685</td><td class='num'>0.365</td><td>And... my beautiful dress was ruined,</td></tr>
+<tr><td>bear</td><td class='num'>79</td><td class='num'>0.410</td><td class='num'>0.109</td><td>so we could take him home with us.</td></tr>
+<tr><td>costa</td><td class='num'>161</td><td class='num'>0.387</td><td class='num'>0.102</td><td>I didn’t know what I had done to myself.</td></tr>
+</tbody></table></div><p>Summary-high examples</p><div class='scroll'><table><thead><tr><th>Story</th><th>Segment</th><th>Human</th><th>Summary</th><th>Text</th></tr></thead><tbody><tr><td>hester_v1-park</td><td class='num'>49</td><td class='num'>0.347</td><td class='num'>0.755</td><td>That was the turning point in his recovery.</td></tr>
+<tr><td>schissel_v1-pool</td><td class='num'>15</td><td class='num'>0.352</td><td class='num'>0.731</td><td>and she apologized profusely.</td></tr>
+<tr><td>triplett_v2-catlady</td><td class='num'>27</td><td class='num'>0.143</td><td class='num'>0.482</td><td>But – however – that resolved it for that day.</td></tr>
+<tr><td>hester_v2-church</td><td class='num'>42</td><td class='num'>0.160</td><td class='num'>0.480</td><td>We became more grateful for the time we had together.</td></tr>
+</tbody></table></div><h3>Quote</h3><p>Human-high examples</p><div class='scroll'><table><thead><tr><th>Story</th><th>Segment</th><th>Human</th><th>Summary</th><th>Text</th></tr></thead><tbody><tr><td>stein</td><td class='num'>47</td><td class='num'>0.835</td><td class='num'>0.449</td><td>He says, “But they don&#x27;t want any black people in there.”</td></tr>
+<tr><td>bear</td><td class='num'>70</td><td class='num'>0.620</td><td class='num'>0.272</td><td>if we don&#x27;t go out and hunt some bear ...</td></tr>
+<tr><td>costa</td><td class='num'>102</td><td class='num'>0.505</td><td class='num'>0.177</td><td>She’s discharged.”</td></tr>
+<tr><td>costa</td><td class='num'>159</td><td class='num'>0.452</td><td class='num'>0.137</td><td>He asked, “What’s the matter? What happened to you?”</td></tr>
+</tbody></table></div><p>Summary-high examples</p><div class='scroll'><table><thead><tr><th>Story</th><th>Segment</th><th>Human</th><th>Summary</th><th>Text</th></tr></thead><tbody><tr><td>doSomething</td><td class='num'>34</td><td class='num'>0.495</td><td class='num'>0.925</td><td>and she said “That guy is right on your tail!”</td></tr>
+<tr><td>boyscout</td><td class='num'>8</td><td class='num'>0.639</td><td class='num'>1.000</td><td>and I started yelling &quot;Help!&quot;,</td></tr>
+<tr><td>stein</td><td class='num'>51</td><td class='num'>0.227</td><td class='num'>0.544</td><td>You&#x27;re supposed to protect us.”</td></tr>
+<tr><td>schissel_v2-lake</td><td class='num'>9</td><td class='num'>0.551</td><td class='num'>0.865</td><td>and I told her I wasn&#x27;t interested.</td></tr>
+</tbody></table></div><h3>Distinctive detail</h3><p>Human-high examples</p><div class='scroll'><table><thead><tr><th>Story</th><th>Segment</th><th>Human</th><th>Summary</th><th>Text</th></tr></thead><tbody><tr><td>bear</td><td class='num'>78</td><td class='num'>0.660</td><td class='num'>0.190</td><td>and the rest of them would skin him butcher him and pack him back down,</td></tr>
+<tr><td>costa</td><td class='num'>46</td><td class='num'>0.495</td><td class='num'>0.142</td><td>She was operated – ten days before, so that would be the twentieth.</td></tr>
+<tr><td>schissel_v1-pool</td><td class='num'>16</td><td class='num'>0.685</td><td class='num'>0.365</td><td>And... my beautiful dress was ruined,</td></tr>
+<tr><td>costa</td><td class='num'>45</td><td class='num'>0.538</td><td class='num'>0.243</td><td>No, April! So that was the thirtieth.</td></tr>
+</tbody></table></div><p>Summary-high examples</p><div class='scroll'><table><thead><tr><th>Story</th><th>Segment</th><th>Human</th><th>Summary</th><th>Text</th></tr></thead><tbody><tr><td>costa</td><td class='num'>30</td><td class='num'>0.473</td><td class='num'>0.885</td><td>I had all the clothes laid out on the table.</td></tr>
+<tr><td>boyscout</td><td class='num'>4</td><td class='num'>0.505</td><td class='num'>0.904</td><td>but we was at the pier, marked off,</td></tr>
+<tr><td>costa</td><td class='num'>58</td><td class='num'>0.452</td><td class='num'>0.814</td><td>So I sat down, and I was praying for another lady in the hospital that had an operation for her gall bladder.</td></tr>
+<tr><td>costa</td><td class='num'>72</td><td class='num'>0.505</td><td class='num'>0.832</td><td>And the beads of sweat – honest to God, not to exaggerate, they were that big.</td></tr>
+</tbody></table></div><h3>Plot glue</h3><p>Human-high examples</p><div class='scroll'><table><thead><tr><th>Story</th><th>Segment</th><th>Human</th><th>Summary</th><th>Text</th></tr></thead><tbody><tr><td>stein</td><td class='num'>40</td><td class='num'>0.536</td><td class='num'>0.170</td><td>And then when he understood what the situation was he turned to my mother</td></tr>
+<tr><td>costa</td><td class='num'>125</td><td class='num'>0.409</td><td class='num'>0.119</td><td>Then they brought me to the office, see.</td></tr>
+<tr><td>costa</td><td class='num'>172</td><td class='num'>0.366</td><td class='num'>0.150</td><td>I said, “All right.”</td></tr>
+<tr><td>doSomething</td><td class='num'>63</td><td class='num'>0.537</td><td class='num'>0.333</td><td>walked over there,</td></tr>
+</tbody></table></div><p>Summary-high examples</p><div class='scroll'><table><thead><tr><th>Story</th><th>Segment</th><th>Human</th><th>Summary</th><th>Text</th></tr></thead><tbody><tr><td>hester_v2-church</td><td class='num'>17</td><td class='num'>0.370</td><td class='num'>0.784</td><td>As I approached the church, I hesitated for a moment.</td></tr>
+<tr><td>hester_v1-park</td><td class='num'>15</td><td class='num'>0.418</td><td class='num'>0.794</td><td>and found a quiet spot there.</td></tr>
+<tr><td>triplett_v2-catlady</td><td class='num'>29</td><td class='num'>0.500</td><td class='num'>0.868</td><td>And I did.</td></tr>
+<tr><td>panic</td><td class='num'>16</td><td class='num'>0.240</td><td class='num'>0.588</td><td>I stopped what I was doing</td></tr>
+</tbody></table></div><h3>Evaluation</h3><p>Human-high examples</p><div class='scroll'><table><thead><tr><th>Story</th><th>Segment</th><th>Human</th><th>Summary</th><th>Text</th></tr></thead><tbody><tr><td>bear</td><td class='num'>35</td><td class='num'>0.620</td><td class='num'>0.259</td><td>I don&#x27;t care anything really much about hunting period,</td></tr>
+<tr><td>schissel_v1-pool</td><td class='num'>16</td><td class='num'>0.685</td><td class='num'>0.365</td><td>And... my beautiful dress was ruined,</td></tr>
+<tr><td>bear</td><td class='num'>14</td><td class='num'>0.500</td><td class='num'>0.218</td><td>So being big macho men that we all were,</td></tr>
+<tr><td>hester_v2-church</td><td class='num'>20</td><td class='num'>0.510</td><td class='num'>0.265</td><td>On the other hand, she also said that prayers without faith were useless.</td></tr>
+</tbody></table></div><p>Summary-high examples</p><div class='scroll'><table><thead><tr><th>Story</th><th>Segment</th><th>Human</th><th>Summary</th><th>Text</th></tr></thead><tbody><tr><td>hester_v1-park</td><td class='num'>49</td><td class='num'>0.347</td><td class='num'>0.755</td><td>That was the turning point in his recovery.</td></tr>
+<tr><td>triplett_v2-catlady</td><td class='num'>27</td><td class='num'>0.143</td><td class='num'>0.482</td><td>But – however – that resolved it for that day.</td></tr>
+<tr><td>hester_v2-church</td><td class='num'>42</td><td class='num'>0.160</td><td class='num'>0.480</td><td>We became more grateful for the time we had together.</td></tr>
+<tr><td>stein</td><td class='num'>51</td><td class='num'>0.227</td><td class='num'>0.544</td><td>You&#x27;re supposed to protect us.”</td></tr>
+</tbody></table></div><h3>Emotion label</h3><p>Human-high examples</p><div class='scroll'><table><thead><tr><th>Story</th><th>Segment</th><th>Human</th><th>Summary</th><th>Text</th></tr></thead><tbody><tr><td>bear</td><td class='num'>63</td><td class='num'>0.610</td><td class='num'>0.381</td><td>no one was in the mood to go out and hunt bear</td></tr>
+</tbody></table></div><p>Summary-high examples</p><div class='scroll'><table><thead><tr><th>Story</th><th>Segment</th><th>Human</th><th>Summary</th><th>Text</th></tr></thead><tbody><tr><td>panic</td><td class='num'>25</td><td class='num'>0.140</td><td class='num'>0.735</td><td>I was really scared</td></tr>
+<tr><td>schissel_v1-pool</td><td class='num'>15</td><td class='num'>0.352</td><td class='num'>0.731</td><td>and she apologized profusely.</td></tr>
+<tr><td>hester_v2-church</td><td class='num'>42</td><td class='num'>0.160</td><td class='num'>0.480</td><td>We became more grateful for the time we had together.</td></tr>
+<tr><td>hester_v2-church</td><td class='num'>23</td><td class='num'>0.110</td><td class='num'>0.412</td><td>I thought about my grandpa and how much he meant to our family.</td></tr>
+</tbody></table></div><h3>Symptom inventory</h3><p>Human-high examples</p><div class='scroll'><table><thead><tr><th>Story</th><th>Segment</th><th>Human</th><th>Summary</th><th>Text</th></tr></thead><tbody><tr><td>costa</td><td class='num'>164</td><td class='num'>0.645</td><td class='num'>0.416</td><td>Yes, he had a heart attack.</td></tr>
+</tbody></table></div><p>Summary-high examples</p><div class='scroll'><table><thead><tr><th>Story</th><th>Segment</th><th>Human</th><th>Summary</th><th>Text</th></tr></thead><tbody><tr><td>panic</td><td class='num'>23</td><td class='num'>0.320</td><td class='num'>0.824</td><td>I tried to take some deep breaths</td></tr>
+<tr><td>panic</td><td class='num'>17</td><td class='num'>0.490</td><td class='num'>0.873</td><td>leaned against a nearby wall for a bit</td></tr>
+<tr><td>costa</td><td class='num'>72</td><td class='num'>0.505</td><td class='num'>0.832</td><td>And the beads of sweat – honest to God, not to exaggerate, they were that big.</td></tr>
+<tr><td>panic</td><td class='num'>34</td><td class='num'>0.510</td><td class='num'>0.833</td><td>I couldn&#x27;t find my voice.</td></tr>
+</tbody></table></div>
+
+  <h2>Limits</h2>
+  <ul>
+    <li>Single coder. Labels were assigned with the error lists visible.</li>
+    <li>Tags overlap. A segment can carry more than one tag.</li>
+    <li>Human summaries are still missing, so the agent-by-task 2×2 is incomplete.</li>
+  </ul>
+  <p class="muted">Generator: <code>experiments/middle_rank_content_tags.py</code>.</p>
+</div>
+</body>
+</html>

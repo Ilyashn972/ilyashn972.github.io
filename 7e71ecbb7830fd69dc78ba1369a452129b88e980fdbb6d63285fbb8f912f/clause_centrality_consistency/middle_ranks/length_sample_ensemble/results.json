@@ -1,0 +1,717 @@
+{
+  "overall": {
+    "models": [
+      "gpt-4o",
+      "deepseek",
+      "llama-4-maverick-17b"
+    ],
+    "n_stories": 12,
+    "n_draws": 200,
+    "rho_pooled": 0.5969381257018963,
+    "rho_matched": 0.5757981486485152,
+    "rho_random_same_n": 0.5833012150518812,
+    "mean_percentile": 0.5308333333333334,
+    "n_matched_beats_random": 6,
+    "rho_projected_pool_n": 0.5904771742258964,
+    "rho_projected_infinite": 0.5958972332756468,
+    "mean_rel_full": 0.9342864301401871,
+    "gpt4o_summary_pooled": 0.5743797966291623,
+    "gpt4o_summary_matched": 0.5225506313796261,
+    "rho_matched_gpt-4o": 0.48578802927442516,
+    "rho_matched_deepseek": 0.4935102841869469,
+    "rho_matched_llama-4-maverick-17b": 0.49698779895515655,
+    "reading": "The human-length ensemble does not beat a random ensemble of the same size, and a full-sized set at that length would stay near the pooled ensemble."
+  },
+  "curve": [
+    {
+      "k": 8,
+      "label": "8",
+      "n_stories": 12,
+      "matched": 0.563099797709662,
+      "random": 0.5608945395090449
+    },
+    {
+      "k": 16,
+      "label": "16",
+      "n_stories": 12,
+      "matched": 0.5809764926423241,
+      "random": 0.5791126082879766
+    },
+    {
+      "k": 24,
+      "label": "24",
+      "n_stories": 12,
+      "matched": 0.597660912969149,
+      "random": 0.5836346511969311
+    },
+    {
+      "k": null,
+      "label": "all human-length",
+      "n_stories": 12,
+      "matched": 0.5757981486485152,
+      "random": 0.5833012150518812
+    }
+  ],
+  "stories": [
+    {
+      "story_id": "schissel_v1-pool",
+      "n_middle": 8,
+      "n_by_model": {
+        "gpt-4o": 105,
+        "deepseek": 109,
+        "llama-4-maverick-17b": 105
+      },
+      "n_matched_by_model": {
+        "gpt-4o": 27,
+        "deepseek": 28,
+        "llama-4-maverick-17b": 27
+      },
+      "rho_pooled": 0.6190476190476191,
+      "rho_matched": 0.5952380952380953,
+      "rho_random_same_n": 0.563327584738416,
+      "matched_percentile": 0.55,
+      "matched_beats_random": true,
+      "rel_half": 0.6862740926827839,
+      "rel_full": 0.8139531949885486,
+      "growth": 3.8902116402116405,
+      "rho_projected_pool_n": 0.641199439300896,
+      "rho_projected_infinite": 0.6597676271106943,
+      "rho_model_matched": {
+        "gpt-4o": 0.5773502691896257,
+        "deepseek": 0.38054717750868317,
+        "llama-4-maverick-17b": 0.5714285714285715
+      },
+      "curve": [
+        {
+          "k": 8,
+          "label": "8",
+          "matched": 0.5966625760640444,
+          "random": 0.516271494993556
+        },
+        {
+          "k": 16,
+          "label": "16",
+          "matched": 0.6196421954768145,
+          "random": 0.5336956299397293
+        },
+        {
+          "k": 24,
+          "label": "24",
+          "matched": 0.6200182663696231,
+          "random": 0.5260633843624447
+        },
+        {
+          "k": null,
+          "label": "all human-length",
+          "matched": 0.5952380952380953,
+          "random": 0.563327584738416
+        }
+      ]
+    },
+    {
+      "story_id": "schissel_v2-lake",
+      "n_middle": 6,
+      "n_by_model": {
+        "gpt-4o": 101,
+        "deepseek": 100,
+        "llama-4-maverick-17b": 108
+      },
+      "n_matched_by_model": {
+        "gpt-4o": 26,
+        "deepseek": 25,
+        "llama-4-maverick-17b": 27
+      },
+      "rho_pooled": 0.4285714285714286,
+      "rho_matched": 0.3714285714285715,
+      "rho_random_same_n": 0.42447763571947966,
+      "matched_percentile": 0.415,
+      "matched_beats_random": false,
+      "rel_half": 0.8504663279161078,
+      "rel_full": 0.9191913574281091,
+      "growth": 3.9615384615384617,
+      "rho_projected_pool_n": 0.38318296587189826,
+      "rho_projected_infinite": 0.3874113515151649,
+      "rho_model_matched": {
+        "gpt-4o": 0.2704493615131253,
+        "deepseek": 0.0,
+        "llama-4-maverick-17b": 0.46381682852195877
+      },
+      "curve": [
+        {
+          "k": 8,
+          "label": "8",
+          "matched": 0.4338184160235947,
+          "random": 0.40508602427951146
+        },
+        {
+          "k": 16,
+          "label": "16",
+          "matched": 0.4609955349598131,
+          "random": 0.4420284586242954
+        },
+        {
+          "k": 24,
+          "label": "24",
+          "matched": 0.5616100351393942,
+          "random": 0.46130026847009786
+        },
+        {
+          "k": null,
+          "label": "all human-length",
+          "matched": 0.3714285714285715,
+          "random": 0.42447763571947966
+        }
+      ]
+    },
+    {
+      "story_id": "boyscout",
+      "n_middle": 15,
+      "n_by_model": {
+        "gpt-4o": 106,
+        "deepseek": 100,
+        "llama-4-maverick-17b": 109
+      },
+      "n_matched_by_model": {
+        "gpt-4o": 27,
+        "deepseek": 25,
+        "llama-4-maverick-17b": 28
+      },
+      "rho_pooled": 0.8322900080933175,
+      "rho_matched": 0.6367736053300166,
+      "rho_random_same_n": 0.7995321962516351,
+      "matched_percentile": 0.01,
+      "matched_beats_random": false,
+      "rel_half": 0.9112312049310691,
+      "rel_full": 0.9535541305311973,
+      "growth": 3.9395943562610225,
+      "rho_projected_pool_n": 0.6481030785222234,
+      "rho_projected_infinite": 0.6520972631132065,
+      "rho_model_matched": {
+        "gpt-4o": 0.7810190239616128,
+        "deepseek": 0.726834949541119,
+        "llama-4-maverick-17b": 0.41719125448564587
+      },
+      "curve": [
+        {
+          "k": 8,
+          "label": "8",
+          "matched": 0.6206746409355013,
+          "random": 0.7525903524011823
+        },
+        {
+          "k": 16,
+          "label": "16",
+          "matched": 0.6437765292317459,
+          "random": 0.7768218211816134
+        },
+        {
+          "k": 24,
+          "label": "24",
+          "matched": 0.646549467079393,
+          "random": 0.7913401642270174
+        },
+        {
+          "k": null,
+          "label": "all human-length",
+          "matched": 0.6367736053300166,
+          "random": 0.7995321962516351
+        }
+      ]
+    },
+    {
+      "story_id": "triplett_v1-rookie",
+      "n_middle": 14,
+      "n_by_model": {
+        "gpt-4o": 167,
+        "deepseek": 100,
+        "llama-4-maverick-17b": 101
+      },
+      "n_matched_by_model": {
+        "gpt-4o": 42,
+        "deepseek": 25,
+        "llama-4-maverick-17b": 26
+      },
+      "rho_pooled": 0.37843807278527963,
+      "rho_matched": 0.2658642686320357,
+      "rho_random_same_n": 0.3300527333849814,
+      "matched_percentile": 0.205,
+      "matched_beats_random": false,
+      "rel_half": 0.8926891108575227,
+      "rel_full": 0.9433024216566356,
+      "growth": 3.9536019536019538,
+      "rho_projected_pool_n": 0.2716802807939143,
+      "rho_projected_infinite": 0.2737376273750341,
+      "rho_model_matched": {
+        "gpt-4o": 0.5162555799103253,
+        "deepseek": 0.25267210790155437,
+        "llama-4-maverick-17b": -0.007822054241065536
+      },
+      "curve": [
+        {
+          "k": 8,
+          "label": "8",
+          "matched": 0.22075262603470175,
+          "random": 0.3437039223416306
+        },
+        {
+          "k": 16,
+          "label": "16",
+          "matched": 0.23229100296967892,
+          "random": 0.34646061494242447
+        },
+        {
+          "k": 24,
+          "label": "24",
+          "matched": 0.2766144567189898,
+          "random": 0.334673599071048
+        },
+        {
+          "k": null,
+          "label": "all human-length",
+          "matched": 0.2658642686320357,
+          "random": 0.3300527333849814
+        }
+      ]
+    },
+    {
+      "story_id": "triplett_v2-catlady",
+      "n_middle": 11,
+      "n_by_model": {
+        "gpt-4o": 108,
+        "deepseek": 109,
+        "llama-4-maverick-17b": 103
+      },
+      "n_matched_by_model": {
+        "gpt-4o": 27,
+        "deepseek": 28,
+        "llama-4-maverick-17b": 26
+      },
+      "rho_pooled": 0.5545454545454546,
+      "rho_matched": 0.6181818181818182,
+      "rho_random_same_n": 0.5454321293368227,
+      "matched_percentile": 0.8,
+      "matched_beats_random": true,
+      "rel_half": 0.7974293664450376,
+      "rel_full": 0.8872998086397089,
+      "growth": 3.951465201465201,
+      "rho_projected_pool_n": 0.6459679144188453,
+      "rho_projected_infinite": 0.6562677057741675,
+      "rho_model_matched": {
+        "gpt-4o": 0.20568833780186058,
+        "deepseek": 0.3432575165446961,
+        "llama-4-maverick-17b": 0.6697056099399616
+      },
+      "curve": [
+        {
+          "k": 8,
+          "label": "8",
+          "matched": 0.5856586909052751,
+          "random": 0.5227973026956062
+        },
+        {
+          "k": 16,
+          "label": "16",
+          "matched": 0.609823661108445,
+          "random": 0.5505809848768464
+        },
+        {
+          "k": 24,
+          "label": "24",
+          "matched": 0.6262758717720789,
+          "random": 0.5517276919371196
+        },
+        {
+          "k": null,
+          "label": "all human-length",
+          "matched": 0.6181818181818182,
+          "random": 0.5454321293368227
+        }
+      ]
+    },
+    {
+      "story_id": "hester_v1-park",
+      "n_middle": 19,
+      "n_by_model": {
+        "gpt-4o": 166,
+        "deepseek": 108,
+        "llama-4-maverick-17b": 100
+      },
+      "n_matched_by_model": {
+        "gpt-4o": 42,
+        "deepseek": 27,
+        "llama-4-maverick-17b": 25
+      },
+      "rho_pooled": 0.6066727535717338,
+      "rho_matched": 0.6442688368349501,
+      "rho_random_same_n": 0.6110629582527909,
+      "matched_percentile": 0.81,
+      "matched_beats_random": true,
+      "rel_half": 0.9592483018556118,
+      "rel_full": 0.9792003401989468,
+      "growth": 3.984126984126984,
+      "rho_projected_pool_n": 0.6493467877670388,
+      "rho_projected_infinite": 0.6510754912049127,
+      "rho_model_matched": {
+        "gpt-4o": 0.4445708148839729,
+        "deepseek": 0.6218624246751153,
+        "llama-4-maverick-17b": 0.7221832893644178
+      },
+      "curve": [
+        {
+          "k": 8,
+          "label": "8",
+          "matched": 0.6475855205692471,
+          "random": 0.6106387900475663
+        },
+        {
+          "k": 16,
+          "label": "16",
+          "matched": 0.6511666419660959,
+          "random": 0.6183707674549997
+        },
+        {
+          "k": 24,
+          "label": "24",
+          "matched": 0.6561481272527473,
+          "random": 0.6208515353799128
+        },
+        {
+          "k": null,
+          "label": "all human-length",
+          "matched": 0.6442688368349501,
+          "random": 0.6110629582527909
+        }
+      ]
+    },
+    {
+      "story_id": "hester_v2-church",
+      "n_middle": 20,
+      "n_by_model": {
+        "gpt-4o": 108,
+        "deepseek": 100,
+        "llama-4-maverick-17b": 100
+      },
+      "n_matched_by_model": {
+        "gpt-4o": 27,
+        "deepseek": 25,
+        "llama-4-maverick-17b": 25
+      },
+      "rho_pooled": 0.7027842471056743,
+      "rho_matched": 0.7095562580520887,
+      "rho_random_same_n": 0.7110740851573406,
+      "matched_percentile": 0.44,
+      "matched_beats_random": false,
+      "rel_half": 0.9437147049267377,
+      "rel_full": 0.971042409191742,
+      "growth": 4.0,
+      "rho_projected_pool_n": 0.7173892197570734,
+      "rho_projected_infinite": 0.7200584245432532,
+      "rho_model_matched": {
+        "gpt-4o": 0.513187787011248,
+        "deepseek": 0.7121310524664614,
+        "llama-4-maverick-17b": 0.6295345950476517
+      },
+      "curve": [
+        {
+          "k": 8,
+          "label": "8",
+          "matched": 0.6991143516408704,
+          "random": 0.6946232622279049
+        },
+        {
+          "k": 16,
+          "label": "16",
+          "matched": 0.7105307883271756,
+          "random": 0.7161522042700083
+        },
+        {
+          "k": 24,
+          "label": "24",
+          "matched": 0.7126869358752234,
+          "random": 0.7152942979022566
+        },
+        {
+          "k": null,
+          "label": "all human-length",
+          "matched": 0.7095562580520887,
+          "random": 0.7110740851573406
+        }
+      ]
+    },
+    {
+      "story_id": "panic",
+      "n_middle": 28,
+      "n_by_model": {
+        "gpt-4o": 106,
+        "deepseek": 109,
+        "llama-4-maverick-17b": 103
+      },
+      "n_matched_by_model": {
+        "gpt-4o": 27,
+        "deepseek": 28,
+        "llama-4-maverick-17b": 26
+      },
+      "rho_pooled": 0.4680269479784865,
+      "rho_matched": 0.4743906491013158,
+      "rho_random_same_n": 0.4867313103006872,
+      "matched_percentile": 0.425,
+      "matched_beats_random": false,
+      "rel_half": 0.8987386586304297,
+      "rel_full": 0.9466691527508001,
+      "growth": 3.9267738434405097,
+      "rho_projected_pool_n": 0.484109773739095,
+      "rho_projected_infinite": 0.4875700350035278,
+      "rho_model_matched": {
+        "gpt-4o": 0.3703680142715756,
+        "deepseek": 0.43502843603958974,
+        "llama-4-maverick-17b": 0.33933635051731825
+      },
+      "curve": [
+        {
+          "k": 8,
+          "label": "8",
+          "matched": 0.48433300882457886,
+          "random": 0.472985861431775
+        },
+        {
+          "k": 16,
+          "label": "16",
+          "matched": 0.4869251945178115,
+          "random": 0.4758468799742019
+        },
+        {
+          "k": 24,
+          "label": "24",
+          "matched": 0.4828937846982369,
+          "random": 0.48534694076546964
+        },
+        {
+          "k": null,
+          "label": "all human-length",
+          "matched": 0.4743906491013158,
+          "random": 0.4867313103006872
+        }
+      ]
+    },
+    {
+      "story_id": "doSomething",
+      "n_middle": 34,
+      "n_by_model": {
+        "gpt-4o": 101,
+        "deepseek": 106,
+        "llama-4-maverick-17b": 104
+      },
+      "n_matched_by_model": {
+        "gpt-4o": 26,
+        "deepseek": 27,
+        "llama-4-maverick-17b": 26
+      },
+      "rho_pooled": 0.5579085488370367,
+      "rho_matched": 0.5504167650899785,
+      "rho_random_same_n": 0.5300064803743528,
+      "matched_percentile": 0.745,
+      "matched_beats_random": true,
+      "rel_half": 0.9245650497884632,
+      "rel_full": 0.9608041566483668,
+      "growth": 3.93684710351377,
+      "rho_projected_pool_n": 0.5586446555344632,
+      "rho_projected_infinite": 0.5615316205277117,
+      "rho_model_matched": {
+        "gpt-4o": 0.454037770296389,
+        "deepseek": 0.5603839380690793,
+        "llama-4-maverick-17b": 0.44848277559680927
+      },
+      "curve": [
+        {
+          "k": 8,
+          "label": "8",
+          "matched": 0.5268760454328837,
+          "random": 0.5141231082263308
+        },
+        {
+          "k": 16,
+          "label": "16",
+          "matched": 0.544173239978548,
+          "random": 0.524128158442107
+        },
+        {
+          "k": 24,
+          "label": "24",
+          "matched": 0.5489625781886447,
+          "random": 0.5290753402595775
+        },
+        {
+          "k": null,
+          "label": "all human-length",
+          "matched": 0.5504167650899785,
+          "random": 0.5300064803743528
+        }
+      ]
+    },
+    {
+      "story_id": "bear",
+      "n_middle": 81,
+      "n_by_model": {
+        "gpt-4o": 108,
+        "deepseek": 100,
+        "llama-4-maverick-17b": 106
+      },
+      "n_matched_by_model": {
+        "gpt-4o": 27,
+        "deepseek": 25,
+        "llama-4-maverick-17b": 27
+      },
+      "rho_pooled": 0.633728133959491,
+      "rho_matched": 0.6898777513292073,
+      "rho_random_same_n": 0.6313322571416876,
+      "matched_percentile": 0.985,
+      "matched_beats_random": true,
+      "rel_half": 0.9245607370860156,
+      "rel_full": 0.9608018279390822,
+      "growth": 3.9753086419753085,
+      "rho_projected_pool_n": 0.7002257412070425,
+      "rho_projected_infinite": 0.7038096687797076,
+      "rho_model_matched": {
+        "gpt-4o": 0.6382921118595036,
+        "deepseek": 0.7117663949498797,
+        "llama-4-maverick-17b": 0.42377303421175055
+      },
+      "curve": [
+        {
+          "k": 8,
+          "label": "8",
+          "matched": 0.6631153865409185,
+          "random": 0.6108705317746275
+        },
+        {
+          "k": 16,
+          "label": "16",
+          "matched": 0.6822952709867667,
+          "random": 0.6222148387703205
+        },
+        {
+          "k": 24,
+          "label": "24",
+          "matched": 0.6926919170748866,
+          "random": 0.6302507786790229
+        },
+        {
+          "k": null,
+          "label": "all human-length",
+          "matched": 0.6898777513292073,
+          "random": 0.6313322571416876
+        }
+      ]
+    },
+    {
+      "story_id": "stein",
+      "n_middle": 57,
+      "n_by_model": {
+        "gpt-4o": 109,
+        "deepseek": 105,
+        "llama-4-maverick-17b": 100
+      },
+      "n_matched_by_model": {
+        "gpt-4o": 28,
+        "deepseek": 27,
+        "llama-4-maverick-17b": 25
+      },
+      "rho_pooled": 0.6755746019517005,
+      "rho_matched": 0.7014822928078893,
+      "rho_random_same_n": 0.6699143486773909,
+      "matched_percentile": 0.89,
+      "matched_beats_random": true,
+      "rel_half": 0.9174719404727117,
+      "rel_full": 0.9569599649489825,
+      "growth": 3.927248677248677,
+      "rho_projected_pool_n": 0.7130124906273858,
+      "rho_projected_infinite": 0.7170836629221371,
+      "rho_model_matched": {
+        "gpt-4o": 0.5242676948769159,
+        "deepseek": 0.6108153493154515,
+        "llama-4-maverick-17b": 0.6398591194777795
+      },
+      "curve": [
+        {
+          "k": 8,
+          "label": "8",
+          "matched": 0.6738149951082653,
+          "random": 0.6430889980428478
+        },
+        {
+          "k": 16,
+          "label": "16",
+          "matched": 0.6940388621241792,
+          "random": 0.6676974157163429
+        },
+        {
+          "k": 24,
+          "label": "24",
+          "matched": 0.7020670207756854,
+          "random": 0.6734654232584905
+        },
+        {
+          "k": null,
+          "label": "all human-length",
+          "matched": 0.7014822928078893,
+          "random": 0.6699143486773909
+        }
+      ]
+    },
+    {
+      "story_id": "costa",
+      "n_middle": 132,
+      "n_by_model": {
+        "gpt-4o": 171,
+        "deepseek": 116,
+        "llama-4-maverick-17b": 101
+      },
+      "n_matched_by_model": {
+        "gpt-4o": 43,
+        "deepseek": 29,
+        "llama-4-maverick-17b": 26
+      },
+      "rho_pooled": 0.7056696919755341,
+      "rho_matched": 0.6520988717562166,
+      "rho_random_same_n": 0.6966708612869889,
+      "matched_percentile": 0.095,
+      "matched_beats_random": false,
+      "rel_half": 0.8495542888645685,
+      "rel_full": 0.9186583967601246,
+      "growth": 3.9537865235539655,
+      "rho_projected_pool_n": 0.6728637431708807,
+      "rho_projected_infinite": 0.6803563214382434,
+      "rho_model_matched": {
+        "gpt-4o": 0.5339695857169464,
+        "deepseek": 0.5668240632317333,
+        "llama-4-maverick-17b": 0.6463642131110804
+      },
+      "curve": [
+        {
+          "k": 8,
+          "label": "8",
+          "matched": 0.6047913144360628,
+          "random": 0.6439548256459995
+        },
+        {
+          "k": 16,
+          "label": "16",
+          "matched": 0.6360589900608152,
+          "random": 0.6753535252628319
+        },
+        {
+          "k": 24,
+          "label": "24",
+          "matched": 0.6454124946848845,
+          "random": 0.6842263900507161
+        },
+        {
+          "k": null,
+          "label": "all human-length",
+          "matched": 0.6520988717562166,
+          "random": 0.6966708612869889
+        }
+      ]
+    }
+  ]
+}

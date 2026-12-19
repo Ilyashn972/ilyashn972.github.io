@@ -1,0 +1,10 @@
+tag,label,mean_resid_rho,n_stories
+plot_glue,Plot glue,-0.25333427036154604,10
+distinctive_detail,Distinctive detail,0.20243734128146007,12
+oral_repair,Oral repair,0.06939715169684908,7
+quote,Quote,0.03949369810284699,10
+emotion_label,Emotion label,-0.17946559939747098,6
+evaluation,Evaluation,-0.0797982696859946,11
+aftermath,Aftermath,-0.05305399348524088,8
+social_stake,Social stake,-0.06709320943705753,7
+symptom_inventory,Symptom inventory,-0.013599541687870198,4

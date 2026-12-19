@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <title>Human-length summary sample size</title>
+  <style>
+    body { font-family: Georgia, serif; max-width: 1100px; margin: 2rem auto; padding: 0 1rem; line-height: 1.45; background: #fff; color: #111; }
+    h1,h2 { font-family: system-ui, sans-serif; }
+    a { color: #0645ad; }
+    table { border-collapse: collapse; width: 100%; font-size: .9rem; }
+    th,td { border-bottom: 1px solid #ddd; padding: .35rem .45rem; text-align: left; }
+    th { font-family: system-ui, sans-serif; font-size: .72rem; text-transform: uppercase; color: #555; }
+    .muted { color: #555; }
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: .75rem; }
+    .card { border: 1px solid #ddd; padding: .75rem 1rem; background: #fafafa; }
+    .card .label { font-size: .8rem; color: #666; text-transform: uppercase; }
+    .card .value { font-size: 1.15rem; font-family: system-ui, sans-serif; }
+  </style>
+</head>
+<body>
+  <h1>Would more human-length summaries rank the middle better?</h1>
+  <p class="muted">
+    No new summaries were generated. The human-length group is the 25% of existing
+    GPT-4o summaries closest in character length to the median human recall.
+    Middle segments follow the same definition as the middle-rank report.
+    <a href="../index.html">Middle-rank report</a>.
+    <a href="../../../reports/index.html">Reports index</a>.
+  </p>
+  <p>Human-length summaries do not beat a random group of the same size, and the ranking has mostly stopped rising. More summaries at that length would not be expected to pass the full pool.</p>
+  <div class="cards">
+    <div class="card"><div class="label">Full pool</div><div class="value">0.574</div></div>
+    <div class="card"><div class="label">Human-length group</div><div class="value">0.523</div></div>
+    <div class="card"><div class="label">Random, same count</div><div class="value">0.552</div></div>
+    <div class="card"><div class="label">Stories above random</div><div class="value">5 / 12</div></div>
+    <div class="card"><div class="label">Projected at full count</div><div class="value">0.538</div></div>
+    <div class="card"><div class="label">Projected with unlimited summaries</div><div class="value">0.543</div></div>
+  </div>
+  <h2>Growth curve</h2>
+  <p class="muted">Each cell is the mean across stories of the mean over 200 draws. The last row uses every human-length summary once.</p>
+  <table><thead><tr><th>Summaries used</th><th>Stories</th><th>Human-length</th><th>Random from full pool</th></tr></thead><tbody><tr><td>8</td><td>12</td><td>0.485</td><td>0.483</td></tr><tr><td>16</td><td>12</td><td>0.509</td><td>0.529</td></tr><tr><td>24</td><td>12</td><td>0.516</td><td>0.544</td></tr><tr><td>all human-length</td><td>12</td><td>0.523</td><td>0.552</td></tr></tbody></table>
+  <h2>By story</h2>
+  <p class="muted">Percentile is where the human-length score sits inside 200 random groups of the same size. The projection uses the split-half reliability of the human-length catches.</p>
+  <table><thead><tr><th>Story</th><th>Pool</th><th>Human-length</th><th>Pool ρ</th><th>Human-length ρ</th><th>Random ρ</th><th>Percentile</th><th>Projected ρ</th><th>Reliability</th></tr></thead><tbody><tr><td>schissel_v1-pool</td><td>104</td><td>26</td><td>0.548</td><td>0.361</td><td>0.518</td><td>0.055</td><td>0.378</td><td>0.883</td></tr><tr><td>schissel_v2-lake</td><td>104</td><td>26</td><td>-0.200</td><td>-0.493</td><td>-0.160</td><td>0.085</td><td>-0.526</td><td>0.835</td></tr><tr><td>boyscout</td><td>104</td><td>26</td><td>0.687</td><td>0.624</td><td>0.642</td><td>0.390</td><td>0.643</td><td>0.920</td></tr><tr><td>triplett_v1-rookie</td><td>114</td><td>29</td><td>0.709</td><td>0.759</td><td>0.696</td><td>0.775</td><td>0.799</td><td>0.871</td></tr><tr><td>triplett_v2-catlady</td><td>114</td><td>29</td><td>0.756</td><td>0.897</td><td>0.650</td><td>0.950</td><td>0.925</td><td>0.921</td></tr><tr><td>hester_v1-park</td><td>102</td><td>26</td><td>0.621</td><td>0.651</td><td>0.634</td><td>0.660</td><td>0.663</td><td>0.951</td></tr><tr><td>hester_v2-church</td><td>102</td><td>26</td><td>0.632</td><td>0.667</td><td>0.602</td><td>0.800</td><td>0.692</td><td>0.907</td></tr><tr><td>panic</td><td>102</td><td>26</td><td>0.550</td><td>0.528</td><td>0.514</td><td>0.540</td><td>0.538</td><td>0.950</td></tr><tr><td>doSomething</td><td>120</td><td>30</td><td>0.672</td><td>0.541</td><td>0.653</td><td>0.010</td><td>0.562</td><td>0.905</td></tr><tr><td>bear</td><td>147</td><td>37</td><td>0.767</td><td>0.693</td><td>0.752</td><td>0.010</td><td>0.706</td><td>0.952</td></tr><tr><td>stein</td><td>147</td><td>37</td><td>0.668</td><td>0.593</td><td>0.639</td><td>0.115</td><td>0.613</td><td>0.915</td></tr><tr><td>costa</td><td>226</td><td>57</td><td>0.483</td><td>0.448</td><td>0.479</td><td>0.120</td><td>0.461</td><td>0.924</td></tr></tbody></table>
+</body>
+</html>

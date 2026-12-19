@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <title>Human-length ensemble sample size</title>
+  <style>
+    body { font-family: Georgia, serif; max-width: 1100px; margin: 2rem auto; padding: 0 1rem; line-height: 1.45; background: #fff; color: #111; }
+    h1,h2 { font-family: system-ui, sans-serif; }
+    a { color: #0645ad; }
+    table { border-collapse: collapse; width: 100%; font-size: .9rem; }
+    th,td { border-bottom: 1px solid #ddd; padding: .35rem .45rem; text-align: left; }
+    th { font-family: system-ui, sans-serif; font-size: .72rem; text-transform: uppercase; color: #555; }
+    .muted { color: #555; }
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: .75rem; }
+    .card { border: 1px solid #ddd; padding: .75rem 1rem; background: #fafafa; }
+    .card .label { font-size: .8rem; color: #666; text-transform: uppercase; }
+    .card .value { font-size: 1.15rem; font-family: system-ui, sans-serif; }
+  </style>
+</head>
+<body>
+  <h1>Would more human-length ensemble recalls rank the middle better?</h1>
+  <p class="muted">
+    The ensemble is the equal average of gpt-4o, deepseek, and llama-4-maverick-17b
+    emulation recalls. gpt-oss-120b is not included. No new recalls were generated.
+    The human-length group is the 25% of each model's recalls closest in character
+    length to the median human recall. Middle segments are the same band as the
+    GPT-4o summary report.
+    <a href="../length_sample/index.html">GPT-4o summaries</a>.
+    <a href="../index.html">Middle-rank report</a>.
+  </p>
+  <p>The human-length ensemble does not beat a random ensemble of the same size, and a full-sized set at that length would stay near the pooled ensemble.</p>
+  <div class="cards">
+    <div class="card"><div class="label">Full ensemble</div><div class="value">0.597</div></div>
+    <div class="card"><div class="label">Human-length ensemble</div><div class="value">0.576</div></div>
+    <div class="card"><div class="label">Random, same count</div><div class="value">0.583</div></div>
+    <div class="card"><div class="label">Stories above random</div><div class="value">6 / 12</div></div>
+    <div class="card"><div class="label">Projected at full count</div><div class="value">0.590</div></div>
+    <div class="card"><div class="label">GPT-4o summary pool</div><div class="value">0.574</div></div>
+  </div>
+  <h2>Growth curve</h2>
+  <p class="muted">Each point draws that many recalls from every model, then averages the three p-caught rankings. Means are over stories and 200 draws.</p>
+  <table><thead><tr><th>Recalls per model</th><th>Stories</th><th>Human-length</th><th>Random from that model</th></tr></thead><tbody><tr><td>8</td><td>12</td><td>0.563</td><td>0.561</td></tr><tr><td>16</td><td>12</td><td>0.581</td><td>0.579</td></tr><tr><td>24</td><td>12</td><td>0.598</td><td>0.584</td></tr><tr><td>all human-length</td><td>12</td><td>0.576</td><td>0.583</td></tr></tbody></table>
+  <h2>By story</h2>
+  <table><thead><tr><th>Story</th><th>Mean recalls</th><th>Full ρ</th><th>Human-length ρ</th><th>Random ρ</th><th>Percentile</th><th>Projected ρ</th><th>Reliability</th></tr></thead><tbody><tr><td>schissel_v1-pool</td><td>106</td><td>0.619</td><td>0.595</td><td>0.563</td><td>0.550</td><td>0.641</td><td>0.814</td></tr><tr><td>schissel_v2-lake</td><td>103</td><td>0.429</td><td>0.371</td><td>0.424</td><td>0.415</td><td>0.383</td><td>0.919</td></tr><tr><td>boyscout</td><td>105</td><td>0.832</td><td>0.637</td><td>0.800</td><td>0.010</td><td>0.648</td><td>0.954</td></tr><tr><td>triplett_v1-rookie</td><td>122</td><td>0.378</td><td>0.266</td><td>0.330</td><td>0.205</td><td>0.272</td><td>0.943</td></tr><tr><td>triplett_v2-catlady</td><td>106</td><td>0.555</td><td>0.618</td><td>0.545</td><td>0.800</td><td>0.646</td><td>0.887</td></tr><tr><td>hester_v1-park</td><td>124</td><td>0.607</td><td>0.644</td><td>0.611</td><td>0.810</td><td>0.649</td><td>0.979</td></tr><tr><td>hester_v2-church</td><td>102</td><td>0.703</td><td>0.710</td><td>0.711</td><td>0.440</td><td>0.717</td><td>0.971</td></tr><tr><td>panic</td><td>106</td><td>0.468</td><td>0.474</td><td>0.487</td><td>0.425</td><td>0.484</td><td>0.947</td></tr><tr><td>doSomething</td><td>103</td><td>0.558</td><td>0.550</td><td>0.530</td><td>0.745</td><td>0.559</td><td>0.961</td></tr><tr><td>bear</td><td>104</td><td>0.634</td><td>0.690</td><td>0.631</td><td>0.985</td><td>0.700</td><td>0.961</td></tr><tr><td>stein</td><td>104</td><td>0.676</td><td>0.701</td><td>0.670</td><td>0.890</td><td>0.713</td><td>0.957</td></tr><tr><td>costa</td><td>129</td><td>0.706</td><td>0.652</td><td>0.697</td><td>0.095</td><td>0.673</td><td>0.919</td></tr></tbody></table>
+</body>
+</html>

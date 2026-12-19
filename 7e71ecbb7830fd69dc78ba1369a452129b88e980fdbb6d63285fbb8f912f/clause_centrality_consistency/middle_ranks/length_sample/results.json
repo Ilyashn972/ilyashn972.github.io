@@ -1,0 +1,588 @@
+{
+  "overall": {
+    "n_stories": 12,
+    "n_draws": 200,
+    "rho_pooled": 0.5743797966291623,
+    "rho_matched": 0.5225506313796261,
+    "rho_closebin": 0.5935991514425044,
+    "rho_random_same_n": 0.5516697921403689,
+    "mean_percentile": 0.3758333333333334,
+    "n_matched_beats_random": 5,
+    "rho_projected_pool_n": 0.5378212202280005,
+    "rho_projected_infinite": 0.5433182620952274,
+    "mean_rel_full": 0.9110857372026077,
+    "reading": "Human-length summaries do not beat a random group of the same size, and the ranking has mostly stopped rising. More summaries at that length would not be expected to pass the full pool."
+  },
+  "curve": [
+    {
+      "k": 8,
+      "label": "8",
+      "n_stories": 12,
+      "matched": 0.48539144891084823,
+      "random": 0.4834117857053723
+    },
+    {
+      "k": 16,
+      "label": "16",
+      "n_stories": 12,
+      "matched": 0.5093482827742012,
+      "random": 0.5292666372464656
+    },
+    {
+      "k": 24,
+      "label": "24",
+      "n_stories": 12,
+      "matched": 0.5159336842601799,
+      "random": 0.5437517560353701
+    },
+    {
+      "k": null,
+      "label": "all human-length",
+      "n_stories": 12,
+      "matched": 0.5225506313796261,
+      "random": 0.5516697921403689
+    }
+  ],
+  "stories": [
+    {
+      "story_id": "schissel_v1-pool",
+      "n_middle": 8,
+      "n_summary": 104,
+      "n_matched": 26,
+      "closest_bin": 1,
+      "n_closest_bin": 32,
+      "rho_pooled": 0.5476190476190477,
+      "rho_matched": 0.36147201953390995,
+      "rho_closebin": 0.6586944440522925,
+      "rho_random_same_n": 0.5180825806466385,
+      "rho_random_p95": 0.6428571428571429,
+      "matched_percentile": 0.055,
+      "matched_beats_random": false,
+      "rel_half": 0.7909973291173069,
+      "rel_full": 0.883303750661817,
+      "rho_projected_pool_n": 0.3784108052094593,
+      "rho_projected_infinite": 0.3846091820344763,
+      "curve": [
+        {
+          "k": 8,
+          "full_group": false,
+          "matched": 0.2742857533521333,
+          "random": 0.4350774552861061
+        },
+        {
+          "k": 16,
+          "full_group": false,
+          "matched": 0.30315580597859587,
+          "random": 0.4997270791480043
+        },
+        {
+          "k": 24,
+          "full_group": false,
+          "matched": 0.3347575005806806,
+          "random": 0.5097276683648506
+        },
+        {
+          "k": 26,
+          "full_group": true,
+          "matched": 0.36147201953390995,
+          "random": 0.5180825806466385
+        }
+      ]
+    },
+    {
+      "story_id": "schissel_v2-lake",
+      "n_middle": 6,
+      "n_summary": 104,
+      "n_matched": 26,
+      "closest_bin": 2,
+      "n_closest_bin": 24,
+      "rho_pooled": -0.2,
+      "rho_matched": -0.49280538030458115,
+      "rho_closebin": -0.057977103565244846,
+      "rho_random_same_n": -0.15993016468287868,
+      "rho_random_p95": 0.21251185925162072,
+      "matched_percentile": 0.085,
+      "matched_beats_random": false,
+      "rel_half": 0.7167303719538938,
+      "rel_full": 0.8349946895133548,
+      "rho_projected_pool_n": -0.5264564030822456,
+      "rho_projected_infinite": -0.5393039286261946,
+      "curve": [
+        {
+          "k": 8,
+          "full_group": false,
+          "matched": -0.2968484769514276,
+          "random": -0.12040889006377462
+        },
+        {
+          "k": 16,
+          "full_group": false,
+          "matched": -0.3961171549929813,
+          "random": -0.12054861197646848
+        },
+        {
+          "k": 24,
+          "full_group": false,
+          "matched": -0.48298755377397773,
+          "random": -0.16919957834469365
+        },
+        {
+          "k": 26,
+          "full_group": true,
+          "matched": -0.49280538030458115,
+          "random": -0.15993016468287868
+        }
+      ]
+    },
+    {
+      "story_id": "boyscout",
+      "n_middle": 15,
+      "n_summary": 104,
+      "n_matched": 26,
+      "closest_bin": 1,
+      "n_closest_bin": 32,
+      "rho_pooled": 0.6865740955014695,
+      "rho_matched": 0.6235725670688904,
+      "rho_closebin": 0.6552389669095607,
+      "rho_random_same_n": 0.6419821425913008,
+      "rho_random_p95": 0.7626570364229573,
+      "matched_percentile": 0.39,
+      "matched_beats_random": false,
+      "rel_half": 0.851841175906622,
+      "rel_full": 0.9199937737528475,
+      "rho_projected_pool_n": 0.6431675918090008,
+      "rho_projected_infinite": 0.6501215421266614,
+      "curve": [
+        {
+          "k": 8,
+          "full_group": false,
+          "matched": 0.5591559826238068,
+          "random": 0.5789246682390282
+        },
+        {
+          "k": 16,
+          "full_group": false,
+          "matched": 0.5955740855892916,
+          "random": 0.6133446027743065
+        },
+        {
+          "k": 24,
+          "full_group": false,
+          "matched": 0.6210720422974795,
+          "random": 0.6460868553638184
+        },
+        {
+          "k": 26,
+          "full_group": true,
+          "matched": 0.6235725670688904,
+          "random": 0.6419821425913008
+        }
+      ]
+    },
+    {
+      "story_id": "triplett_v1-rookie",
+      "n_middle": 14,
+      "n_summary": 114,
+      "n_matched": 29,
+      "closest_bin": 2,
+      "n_closest_bin": 30,
+      "rho_pooled": 0.7086109980845415,
+      "rho_matched": 0.7592015912605005,
+      "rho_closebin": 0.7142966643448168,
+      "rho_random_same_n": 0.695814925057767,
+      "rho_random_p95": 0.8662608503249668,
+      "matched_percentile": 0.775,
+      "matched_beats_random": true,
+      "rel_half": 0.7707779224910378,
+      "rel_full": 0.8705528939583206,
+      "rho_projected_pool_n": 0.7987249599450095,
+      "rho_projected_infinite": 0.8136910290109247,
+      "curve": [
+        {
+          "k": 8,
+          "full_group": false,
+          "matched": 0.6955162227468059,
+          "random": 0.6222946059138238
+        },
+        {
+          "k": 16,
+          "full_group": false,
+          "matched": 0.7344233034402343,
+          "random": 0.6710787451074626
+        },
+        {
+          "k": 24,
+          "full_group": false,
+          "matched": 0.7473444681151067,
+          "random": 0.7002739821199236
+        },
+        {
+          "k": 29,
+          "full_group": true,
+          "matched": 0.7592015912605005,
+          "random": 0.695814925057767
+        }
+      ]
+    },
+    {
+      "story_id": "triplett_v2-catlady",
+      "n_middle": 11,
+      "n_summary": 114,
+      "n_matched": 29,
+      "closest_bin": 2,
+      "n_closest_bin": 30,
+      "rho_pooled": 0.7562661989798207,
+      "rho_matched": 0.8974966337290643,
+      "rho_closebin": 0.9565442794378866,
+      "rho_random_same_n": 0.6503768906230468,
+      "rho_random_p95": 0.8952976223950163,
+      "matched_percentile": 0.95,
+      "matched_beats_random": true,
+      "rel_half": 0.8540928788190417,
+      "rel_full": 0.9213053872069811,
+      "rho_projected_pool_n": 0.9250457628012565,
+      "rho_projected_infinite": 0.9350417936487643,
+      "curve": [
+        {
+          "k": 8,
+          "full_group": false,
+          "matched": 0.8064245502839263,
+          "random": 0.5299929188830573
+        },
+        {
+          "k": 16,
+          "full_group": false,
+          "matched": 0.8691298178931081,
+          "random": 0.6189650920888753
+        },
+        {
+          "k": 24,
+          "full_group": false,
+          "matched": 0.8860088075806639,
+          "random": 0.6605287977032297
+        },
+        {
+          "k": 29,
+          "full_group": true,
+          "matched": 0.8974966337290643,
+          "random": 0.6503768906230468
+        }
+      ]
+    },
+    {
+      "story_id": "hester_v1-park",
+      "n_middle": 19,
+      "n_summary": 102,
+      "n_matched": 26,
+      "closest_bin": 2,
+      "n_closest_bin": 24,
+      "rho_pooled": 0.6209925939227127,
+      "rho_matched": 0.6510858543041655,
+      "rho_closebin": 0.6634370764725372,
+      "rho_random_same_n": 0.6342281873689054,
+      "rho_random_p95": 0.70930763041574,
+      "matched_percentile": 0.66,
+      "matched_beats_random": true,
+      "rel_half": 0.9074685275932197,
+      "rel_full": 0.9514899087097739,
+      "rho_projected_pool_n": 0.6631814295769018,
+      "rho_projected_infinite": 0.6674767866719179,
+      "curve": [
+        {
+          "k": 8,
+          "full_group": false,
+          "matched": 0.6353289368647032,
+          "random": 0.5883730547849964
+        },
+        {
+          "k": 16,
+          "full_group": false,
+          "matched": 0.6500365902942784,
+          "random": 0.6112436371546304
+        },
+        {
+          "k": 24,
+          "full_group": false,
+          "matched": 0.6515681291035595,
+          "random": 0.6312076483490197
+        },
+        {
+          "k": 26,
+          "full_group": true,
+          "matched": 0.6510858543041655,
+          "random": 0.6342281873689054
+        }
+      ]
+    },
+    {
+      "story_id": "hester_v2-church",
+      "n_middle": 20,
+      "n_summary": 102,
+      "n_matched": 26,
+      "closest_bin": 2,
+      "n_closest_bin": 24,
+      "rho_pooled": 0.6315393748003192,
+      "rho_matched": 0.6674239988161258,
+      "rho_closebin": 0.49148842724255604,
+      "rho_random_same_n": 0.6021249033162629,
+      "rho_random_p95": 0.7163928039263675,
+      "matched_percentile": 0.8,
+      "matched_beats_random": true,
+      "rel_half": 0.8291812551353779,
+      "rel_full": 0.9066146428162584,
+      "rho_projected_pool_n": 0.691930685511025,
+      "rho_projected_infinite": 0.7009555102965022,
+      "curve": [
+        {
+          "k": 8,
+          "full_group": false,
+          "matched": 0.6155128867165566,
+          "random": 0.5111202453042911
+        },
+        {
+          "k": 16,
+          "full_group": false,
+          "matched": 0.6596562955070483,
+          "random": 0.5676337870565153
+        },
+        {
+          "k": 24,
+          "full_group": false,
+          "matched": 0.666466298299978,
+          "random": 0.5874609308399849
+        },
+        {
+          "k": 26,
+          "full_group": true,
+          "matched": 0.6674239988161258,
+          "random": 0.6021249033162629
+        }
+      ]
+    },
+    {
+      "story_id": "panic",
+      "n_middle": 28,
+      "n_summary": 102,
+      "n_matched": 26,
+      "closest_bin": 2,
+      "n_closest_bin": 24,
+      "rho_pooled": 0.5502261254902309,
+      "rho_matched": 0.5279023581761925,
+      "rho_closebin": 0.549709852615635,
+      "rho_random_same_n": 0.5136253306381928,
+      "rho_random_p95": 0.6088223653836249,
+      "matched_percentile": 0.54,
+      "matched_beats_random": true,
+      "rel_half": 0.9042273371320804,
+      "rel_full": 0.9497052368693746,
+      "rho_projected_pool_n": 0.5380807888348264,
+      "rho_projected_infinite": 0.5417004366109593,
+      "curve": [
+        {
+          "k": 8,
+          "full_group": false,
+          "matched": 0.4950540442883812,
+          "random": 0.4459547315344872
+        },
+        {
+          "k": 16,
+          "full_group": false,
+          "matched": 0.5138377297052483,
+          "random": 0.4912232402643052
+        },
+        {
+          "k": 24,
+          "full_group": false,
+          "matched": 0.5226532103631015,
+          "random": 0.5015943564824624
+        },
+        {
+          "k": 26,
+          "full_group": true,
+          "matched": 0.5279023581761925,
+          "random": 0.5136253306381928
+        }
+      ]
+    },
+    {
+      "story_id": "doSomething",
+      "n_middle": 34,
+      "n_summary": 120,
+      "n_matched": 30,
+      "closest_bin": 2,
+      "n_closest_bin": 30,
+      "rho_pooled": 0.6724283159792341,
+      "rho_matched": 0.5411468787989149,
+      "rho_closebin": 0.5464247195039453,
+      "rho_random_same_n": 0.6527429852852279,
+      "rho_random_p95": 0.7236173407357746,
+      "matched_percentile": 0.01,
+      "matched_beats_random": false,
+      "rel_half": 0.8257669124460332,
+      "rel_full": 0.9045699172406725,
+      "rho_projected_pool_n": 0.5616182016414234,
+      "rho_projected_infinite": 0.5689761831731268,
+      "curve": [
+        {
+          "k": 8,
+          "full_group": false,
+          "matched": 0.47495137769146256,
+          "random": 0.589366052096785
+        },
+        {
+          "k": 16,
+          "full_group": false,
+          "matched": 0.5119309545872158,
+          "random": 0.6346122092079297
+        },
+        {
+          "k": 24,
+          "full_group": false,
+          "matched": 0.5312582503672884,
+          "random": 0.6467138027152302
+        },
+        {
+          "k": 30,
+          "full_group": true,
+          "matched": 0.5411468787989149,
+          "random": 0.6527429852852279
+        }
+      ]
+    },
+    {
+      "story_id": "bear",
+      "n_middle": 81,
+      "n_summary": 147,
+      "n_matched": 37,
+      "closest_bin": 3,
+      "n_closest_bin": 36,
+      "rho_pooled": 0.7673671636573892,
+      "rho_matched": 0.6928008172414559,
+      "rho_closebin": 0.6911687354639472,
+      "rho_random_same_n": 0.7522472126252052,
+      "rho_random_p95": 0.7899599076432244,
+      "matched_percentile": 0.01,
+      "matched_beats_random": false,
+      "rel_half": 0.9080471422622469,
+      "rel_full": 0.9518078690504834,
+      "rho_projected_pool_n": 0.7056411059758372,
+      "rho_projected_infinite": 0.710123272539829,
+      "curve": [
+        {
+          "k": 8,
+          "full_group": false,
+          "matched": 0.6461799393145279,
+          "random": 0.6680223040888086
+        },
+        {
+          "k": 16,
+          "full_group": false,
+          "matched": 0.6772730626777168,
+          "random": 0.7203763004984647
+        },
+        {
+          "k": 24,
+          "full_group": false,
+          "matched": 0.686780572954191,
+          "random": 0.7332027974459385
+        },
+        {
+          "k": 37,
+          "full_group": true,
+          "matched": 0.6928008172414559,
+          "random": 0.7522472126252052
+        }
+      ]
+    },
+    {
+      "story_id": "stein",
+      "n_middle": 57,
+      "n_summary": 147,
+      "n_matched": 37,
+      "closest_bin": 3,
+      "n_closest_bin": 36,
+      "rho_pooled": 0.6676128758024584,
+      "rho_matched": 0.5933929099992654,
+      "rho_closebin": 0.6084705503831876,
+      "rho_random_same_n": 0.6394440296058308,
+      "rho_random_p95": 0.6983315156587324,
+      "matched_percentile": 0.115,
+      "matched_beats_random": false,
+      "rel_half": 0.8426875156063236,
+      "rel_full": 0.9146287783135526,
+      "rho_projected_pool_n": 0.6133061781210394,
+      "rho_projected_infinite": 0.6204687626062293,
+      "curve": [
+        {
+          "k": 8,
+          "full_group": false,
+          "matched": 0.5464036398467547,
+          "random": 0.5454174995047449
+        },
+        {
+          "k": 16,
+          "full_group": false,
+          "matched": 0.5832659250386968,
+          "random": 0.5997870767414862
+        },
+        {
+          "k": 24,
+          "full_group": false,
+          "matched": 0.596922732661942,
+          "random": 0.6106869025548243
+        },
+        {
+          "k": 37,
+          "full_group": true,
+          "matched": 0.5933929099992654,
+          "random": 0.6394440296058308
+        }
+      ]
+    },
+    {
+      "story_id": "costa",
+      "n_middle": 132,
+      "n_summary": 226,
+      "n_matched": 57,
+      "closest_bin": 1,
+      "n_closest_bin": 57,
+      "rho_pooled": 0.4833207697127243,
+      "rho_matched": 0.4479173279316075,
+      "rho_closebin": 0.6456932044489327,
+      "rho_random_same_n": 0.4792984826089278,
+      "rho_random_p95": 0.5213611333677358,
+      "matched_percentile": 0.12,
+      "matched_beats_random": false,
+      "rel_half": 0.8588431646715069,
+      "rel_full": 0.9240619983378543,
+      "rho_projected_pool_n": 0.4612035363924721,
+      "rho_projected_infinite": 0.4659585750495332,
+      "curve": [
+        {
+          "k": 8,
+          "full_group": false,
+          "matched": 0.3727325301525478,
+          "random": 0.40680678289211314
+        },
+        {
+          "k": 16,
+          "full_group": false,
+          "matched": 0.41001297757196,
+          "random": 0.4437564888920768
+        },
+        {
+          "k": 24,
+          "full_group": false,
+          "matched": 0.4293597525721451,
+          "random": 0.4667369088298527
+        },
+        {
+          "k": 57,
+          "full_group": true,
+          "matched": 0.4479173279316075,
+          "random": 0.4792984826089278
+        }
+      ]
+    }
+  ]
+}

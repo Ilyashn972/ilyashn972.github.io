@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <title>Middle-segment rank discrepancy</title>
+  <style>
+    :root { color-scheme: light; }
+    body { font-family: Georgia, serif; max-width: 1100px; margin: 2rem auto; padding: 0 1rem; line-height: 1.45; background: #fff; color: #111; }
+    h1,h2 { font-family: system-ui, sans-serif; color: #111; }
+    a { color: #0645ad; }
+    table { border-collapse: collapse; width: 100%; font-size: .9rem; }
+    th,td { border-bottom: 1px solid #ddd; padding: .35rem .45rem; text-align: left; color: #111; }
+    th { font-family: system-ui, sans-serif; font-size: .72rem; text-transform: uppercase; color: #555; }
+    .muted { color: #555; }
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: .75rem; }
+    .card { border: 1px solid #ddd; padding: .75rem 1rem; background: #fafafa; color: #111; }
+    .card .label { font-size: .8rem; color: #666; text-transform: uppercase; }
+    .card .value { font-size: 1.15rem; font-family: system-ui, sans-serif; color: #111; }
+    .scroll { overflow-x: auto; }
+    </style>
+</head>
+<body>
+  <h1>Middle-segment rank discrepancy</h1>
+  <p class="muted">
+    Checks for the remaining human versus summary gap on middle segments.
+    Human recall is the benchmark.
+    Full write-up: <a href="detailed.html">detailed.html</a>.
+    Human-length sample size: <a href="length_sample/index.html">GPT-4o summaries</a>,
+    <a href="length_sample_ensemble/index.html">3-model ensemble</a>.
+    Content tags: <a href="content_tags/index.html">content tags</a>.
+    Attention span: <a href="../attention_span/index.html">attention span</a>.
+    Question 2: <a href="../summary_vs_measures/index.html">summary vs measures</a>.
+    Reports index: <a href="../../reports/index.html">reports/index.html</a>.
+  </p>
+  <div class="cards">
+    <div class="card"><div class="label">Reading</div><div class="value">middle gap remains; p-rec tracks short-story middle humans better, and summaries track long-story middle humans better</div></div>
+    <div class="card"><div class="label">Middle ceiling</div><div class="value">0.850</div></div>
+    <div class="card"><div class="label">Summary middle ρ</div><div class="value">0.574</div></div>
+    <div class="card"><div class="label">Length-matched middle ρ</div><div class="value">0.523</div></div>
+    <div class="card"><div class="label">p-rec middle ρ</div><div class="value">0.629</div></div>
+    <div class="card"><div class="label">Fan-out-1 middle ρ</div><div class="value">0.261</div></div>
+    <div class="card"><div class="label">Short-story middle ρ</div><div class="value">0.538</div></div>
+    <div class="card"><div class="label">Long-story middle ρ</div><div class="value">0.648</div></div>
+  </div>
+  <p>middle gap remains; p-rec tracks short-story middle humans better, and summaries track long-story middle humans better. Middle split-half ceiling is 0.850. Pooled summary versus human on middle segments is 0.574. Length-matched summary is 0.523. p-rec on the same middle band is 0.629. On short stories, middle p-rec is 0.710 and middle summary is 0.538. On long stories, middle p-rec is 0.467 and middle summary is 0.648. Fan-out-1 human p-caught versus summary is 0.261.</p>
+  <h2>Per story</h2>
+  <div class="scroll"><table>
+    <thead><tr>
+      <th>Story</th><th>Length</th><th>Middle n</th><th>Ceiling</th>
+      <th>Pooled</th><th>Length-matched</th><th>p-rec</th><th>Fan-out-1</th>
+      <th>Human chars</th><th>Matched chars</th>
+    </tr></thead>
+    <tbody>
+      <tr><td>bear</td><td>long</td><td class='num'>81</td><td class='num'>0.876</td><td class='num'>0.767</td><td class='num'>0.693</td><td class='num'>0.518</td><td class='num'>0.468</td><td class='num'>1241</td><td class='num'>1206</td></tr>
+<tr><td>boyscout</td><td>short</td><td class='num'>15</td><td class='num'>0.899</td><td class='num'>0.687</td><td class='num'>0.624</td><td class='num'>0.780</td><td class='num'>0.395</td><td class='num'>226</td><td class='num'>242</td></tr>
+<tr><td>costa</td><td>long</td><td class='num'>132</td><td class='num'>0.707</td><td class='num'>0.483</td><td class='num'>0.448</td><td class='num'>0.426</td><td class='num'>0.391</td><td class='num'>968</td><td class='num'>946</td></tr>
+<tr><td>doSomething</td><td>long</td><td class='num'>34</td><td class='num'>0.832</td><td class='num'>0.672</td><td class='num'>0.541</td><td class='num'>0.519</td><td class='num'>0.248</td><td class='num'>666</td><td class='num'>674</td></tr>
+<tr><td>hester_v1-park</td><td>short</td><td class='num'>19</td><td class='num'>0.894</td><td class='num'>0.621</td><td class='num'>0.651</td><td class='num'>0.826</td><td class='num'>0.598</td><td class='num'>696</td><td class='num'>678</td></tr>
+<tr><td>hester_v2-church</td><td>short</td><td class='num'>20</td><td class='num'>0.925</td><td class='num'>0.632</td><td class='num'>0.667</td><td class='num'>0.874</td><td class='num'>0.535</td><td class='num'>772</td><td class='num'>782</td></tr>
+<tr><td>panic</td><td>short</td><td class='num'>28</td><td class='num'>0.855</td><td class='num'>0.550</td><td class='num'>0.528</td><td class='num'>0.824</td><td class='num'>0.493</td><td class='num'>624</td><td class='num'>666</td></tr>
+<tr><td>schissel_v1-pool</td><td>short</td><td class='num'>8</td><td class='num'>0.840</td><td class='num'>0.548</td><td class='num'>0.361</td><td class='num'>0.826</td><td class='num'>0.310</td><td class='num'>288</td><td class='num'>296</td></tr>
+<tr><td>schissel_v2-lake</td><td>short</td><td class='num'>6</td><td class='num'>0.767</td><td class='num'>-0.200</td><td class='num'>-0.493</td><td class='num'>0.116</td><td class='num'>-0.543</td><td class='num'>306</td><td class='num'>308</td></tr>
+<tr><td>stein</td><td>long</td><td class='num'>57</td><td class='num'>0.814</td><td class='num'>0.668</td><td class='num'>0.593</td><td class='num'>0.406</td><td class='num'>0.106</td><td class='num'>1065</td><td class='num'>1036</td></tr>
+<tr><td>triplett_v1-rookie</td><td>short</td><td class='num'>14</td><td class='num'>0.890</td><td class='num'>0.709</td><td class='num'>0.759</td><td class='num'>0.716</td><td class='num'>0.033</td><td class='num'>496</td><td class='num'>485</td></tr>
+<tr><td>triplett_v2-catlady</td><td>short</td><td class='num'>11</td><td class='num'>0.895</td><td class='num'>0.756</td><td class='num'>0.897</td><td class='num'>0.717</td><td class='num'>0.101</td><td class='num'>412</td><td class='num'>421</td></tr>
+
+    </tbody>
+  </table></div>
+  <p class="muted">Generator: <code>experiments/middle_rank_discrepancy.py</code>.</p>
+</body>
+</html>

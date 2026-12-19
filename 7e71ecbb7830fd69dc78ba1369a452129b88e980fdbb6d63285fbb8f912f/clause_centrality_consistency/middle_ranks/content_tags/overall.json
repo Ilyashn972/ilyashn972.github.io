@@ -1,0 +1,833 @@
+{
+  "n_middle": 425,
+  "n_summary_high": 68,
+  "n_human_high": 42,
+  "n_close": 315,
+  "n_perm": 5000,
+  "reading": "Social stake is the clearest human-high tag. Symptom inventory is the clearest summary-high tag, and it is concentrated in Panic. Plot glue, distinctive detail, quotes, and emotion labels do not separate the two large-error lists.",
+  "tags": [
+    {
+      "tag": "social_stake",
+      "label": "Social stake",
+      "n_tagged": 47,
+      "rate_all": 0.11058823529411765,
+      "rate_close": 0.10158730158730159,
+      "rate_summary_high": 0.058823529411764705,
+      "rate_human_high": 0.2619047619047619,
+      "hh_minus_sh": 0.2030812324929972,
+      "fisher_p": 0.0038661652741381527,
+      "perm_p": 0.004399120175964807,
+      "mean_error_tagged": -0.042312716980144834,
+      "mean_error_untagged": 0.024826423390329647,
+      "mannwhitney_p": 0.024398145320478702,
+      "rho_human": -0.06962434611914398,
+      "rho_summary": -0.13104948816749779,
+      "rho_signed_error": -0.10933913446447542,
+      "n_stories_both_lists": 8,
+      "mean_within_story_hh_minus_sh": 0.02655502392344497
+    },
+    {
+      "tag": "oral_repair",
+      "label": "Oral repair",
+      "n_tagged": 57,
+      "rate_all": 0.13411764705882354,
+      "rate_close": 0.12380952380952381,
+      "rate_summary_high": 0.11764705882352941,
+      "rate_human_high": 0.23809523809523808,
+      "hh_minus_sh": 0.12044817927170867,
+      "fisher_p": 0.11588109841416522,
+      "perm_p": 0.12077584483103379,
+      "mean_error_tagged": -0.03269004442260414,
+      "mean_error_untagged": 0.0251603882488213,
+      "mannwhitney_p": 0.021995078899035708,
+      "rho_human": -0.07496625417865878,
+      "rho_summary": -0.12598062206695193,
+      "rho_signed_error": -0.11126236272996841,
+      "n_stories_both_lists": 8,
+      "mean_within_story_hh_minus_sh": 0.06204913507545086
+    },
+    {
+      "tag": "aftermath",
+      "label": "Aftermath",
+      "n_tagged": 31,
+      "rate_all": 0.07294117647058823,
+      "rate_close": 0.05714285714285714,
+      "rate_summary_high": 0.07352941176470588,
+      "rate_human_high": 0.19047619047619047,
+      "hh_minus_sh": 0.11694677871148458,
+      "fisher_p": 0.07599318182848272,
+      "perm_p": 0.07678464307138572,
+      "mean_error_tagged": -0.03233331336179123,
+      "mean_error_untagged": 0.021314779334247035,
+      "mannwhitney_p": 0.10911738537323976,
+      "rho_human": -0.13239098657119389,
+      "rho_summary": -0.15285285971367385,
+      "rho_signed_error": -0.07784526939253192,
+      "n_stories_both_lists": 8,
+      "mean_within_story_hh_minus_sh": 0.19871411483253587
+    },
+    {
+      "tag": "quote",
+      "label": "Quote",
+      "n_tagged": 102,
+      "rate_all": 0.24,
+      "rate_close": 0.24126984126984127,
+      "rate_summary_high": 0.20588235294117646,
+      "rate_human_high": 0.2857142857142857,
+      "hh_minus_sh": 0.07983193277310924,
+      "fisher_p": 0.36301911910325957,
+      "perm_p": 0.3603279344131174,
+      "mean_error_tagged": -0.009436937714636101,
+      "mean_error_untagged": 0.025876959722509862,
+      "mannwhitney_p": 0.1039445909185622,
+      "rho_human": -0.034264635350077816,
+      "rho_summary": -0.08983492211171294,
+      "rho_signed_error": -0.07898914965146678,
+      "n_stories_both_lists": 8,
+      "mean_within_story_hh_minus_sh": 0.007355692553060976
+    },
+    {
+      "tag": "distinctive_detail",
+      "label": "Distinctive detail",
+      "n_tagged": 106,
+      "rate_all": 0.24941176470588236,
+      "rate_close": 0.2507936507936508,
+      "rate_summary_high": 0.22058823529411764,
+      "rate_human_high": 0.2857142857142857,
+      "hh_minus_sh": 0.06512605042016806,
+      "fisher_p": 0.49730162233788044,
+      "perm_p": 0.49350129974005197,
+      "mean_error_tagged": 0.023982456466267798,
+      "mean_error_untagged": 0.015214890150637666,
+      "mannwhitney_p": 0.44354035419759497,
+      "rho_human": 0.14628122519123385,
+      "rho_summary": 0.12819113754151368,
+      "rho_signed_error": 0.03723350819443334,
+      "n_stories_both_lists": 8,
+      "mean_within_story_hh_minus_sh": 0.06093577475156422
+    },
+    {
+      "tag": "plot_glue",
+      "label": "Plot glue",
+      "n_tagged": 53,
+      "rate_all": 0.12470588235294118,
+      "rate_close": 0.1365079365079365,
+      "rate_summary_high": 0.08823529411764706,
+      "rate_human_high": 0.09523809523809523,
+      "hh_minus_sh": 0.007002801120448168,
+      "fisher_p": 1.0,
+      "perm_p": 1.0,
+      "mean_error_tagged": -0.0055413348697893414,
+      "mean_error_untagged": 0.020670379278431825,
+      "mannwhitney_p": 0.2138270388268071,
+      "rho_human": -0.21870906285402614,
+      "rho_summary": -0.18244962001686582,
+      "rho_signed_error": -0.060399817431998314,
+      "n_stories_both_lists": 8,
+      "mean_within_story_hh_minus_sh": 0.013959176788124153
+    },
+    {
+      "tag": "evaluation",
+      "label": "Evaluation",
+      "n_tagged": 60,
+      "rate_all": 0.1411764705882353,
+      "rate_close": 0.13333333333333333,
+      "rate_summary_high": 0.17647058823529413,
+      "rate_human_high": 0.14285714285714285,
+      "hh_minus_sh": -0.03361344537815128,
+      "fisher_p": 0.792622321403988,
+      "perm_p": 0.7944411117776444,
+      "mean_error_tagged": 0.029403149601464833,
+      "mean_error_untagged": 0.015428770869561409,
+      "mannwhitney_p": 0.46967404532156076,
+      "rho_human": -0.07127465804173626,
+      "rho_summary": -0.0494058496663428,
+      "rho_signed_error": 0.0351399846455682,
+      "n_stories_both_lists": 8,
+      "mean_within_story_hh_minus_sh": 0.0012237762237762295
+    },
+    {
+      "tag": "emotion_label",
+      "label": "Emotion label",
+      "n_tagged": 25,
+      "rate_all": 0.058823529411764705,
+      "rate_close": 0.05714285714285714,
+      "rate_summary_high": 0.08823529411764706,
+      "rate_human_high": 0.023809523809523808,
+      "hh_minus_sh": -0.06442577030812326,
+      "fisher_p": 0.24788034909803636,
+      "perm_p": 0.2393521295740852,
+      "mean_error_tagged": 0.0396837970523978,
+      "mean_error_untagged": 0.01600898854291964,
+      "mannwhitney_p": 0.9391283064501279,
+      "rho_human": -0.08693282307413569,
+      "rho_summary": -0.05131020164191466,
+      "rho_signed_error": 0.0037493913902107785,
+      "n_stories_both_lists": 8,
+      "mean_within_story_hh_minus_sh": -0.24825174825174823
+    },
+    {
+      "tag": "symptom_inventory",
+      "label": "Symptom inventory",
+      "n_tagged": 30,
+      "rate_all": 0.07058823529411765,
+      "rate_close": 0.05714285714285714,
+      "rate_summary_high": 0.16176470588235295,
+      "rate_human_high": 0.023809523809523808,
+      "hh_minus_sh": -0.13795518207282914,
+      "fisher_p": 0.027768523695779937,
+      "perm_p": 0.03159368126374725,
+      "mean_error_tagged": 0.117933965876968,
+      "mean_error_untagged": 0.009766256625743708,
+      "mannwhitney_p": 0.003058576562566694,
+      "rho_human": -0.0757033161257635,
+      "rho_summary": 0.07689874557596052,
+      "rho_signed_error": 0.14387461010608715,
+      "n_stories_both_lists": 8,
+      "mean_within_story_hh_minus_sh": -0.09919028340080971
+    }
+  ],
+  "composites": [
+    {
+      "tag": "human_texture",
+      "label": "Oral, aftermath, or social stake",
+      "rate_summary_high": 0.20588235294117646,
+      "rate_human_high": 0.5714285714285714,
+      "hh_minus_sh": 0.36554621848739494,
+      "fisher_p": 0.00016130787422485014
+    },
+    {
+      "tag": "machine_texture",
+      "label": "Symptom or emotion label",
+      "rate_summary_high": 0.25,
+      "rate_human_high": 0.047619047619047616,
+      "hh_minus_sh": -0.20238095238095238,
+      "fisher_p": 0.008151743427300129
+    }
+  ],
+  "story_notes": [
+    {
+      "tag": "social_stake",
+      "leave_one_out_min": [
+        "bear",
+        0.13294232649071358
+      ],
+      "leave_one_out_max": [
+        "costa",
+        0.275098814229249
+      ]
+    },
+    {
+      "tag": "symptom_inventory",
+      "leave_one_out_min": [
+        "costa",
+        -0.16363636363636364
+      ],
+      "leave_one_out_max": [
+        "panic",
+        -0.011973392461197337
+      ]
+    },
+    {
+      "tag": "oral_repair",
+      "leave_one_out_min": [
+        "costa",
+        0.021343873517786563
+      ],
+      "leave_one_out_max": [
+        "stein",
+        0.16791979949874686
+      ]
+    }
+  ],
+  "residuals": [
+    {
+      "tag": "plot_glue",
+      "label": "Plot glue",
+      "mean_resid_rho": -0.25333427036154604,
+      "n_stories": 10
+    },
+    {
+      "tag": "distinctive_detail",
+      "label": "Distinctive detail",
+      "mean_resid_rho": 0.20243734128146007,
+      "n_stories": 12
+    },
+    {
+      "tag": "oral_repair",
+      "label": "Oral repair",
+      "mean_resid_rho": 0.06939715169684908,
+      "n_stories": 7
+    },
+    {
+      "tag": "quote",
+      "label": "Quote",
+      "mean_resid_rho": 0.03949369810284699,
+      "n_stories": 10
+    },
+    {
+      "tag": "emotion_label",
+      "label": "Emotion label",
+      "mean_resid_rho": -0.17946559939747098,
+      "n_stories": 6
+    },
+    {
+      "tag": "evaluation",
+      "label": "Evaluation",
+      "mean_resid_rho": -0.0797982696859946,
+      "n_stories": 11
+    },
+    {
+      "tag": "aftermath",
+      "label": "Aftermath",
+      "mean_resid_rho": -0.05305399348524088,
+      "n_stories": 8
+    },
+    {
+      "tag": "social_stake",
+      "label": "Social stake",
+      "mean_resid_rho": -0.06709320943705753,
+      "n_stories": 7
+    },
+    {
+      "tag": "symptom_inventory",
+      "label": "Symptom inventory",
+      "mean_resid_rho": -0.013599541687870198,
+      "n_stories": 4
+    }
+  ],
+  "codebook": {
+    "plot_glue": "Connector, time skip, location move, or empty continuation with little new event content.",
+    "distinctive_detail": "Concrete particular a gist could drop: object, place, number, or sensory specific.",
+    "oral_repair": "Self-correction, date calculation, hedge, false start, or spoken aside such as you know.",
+    "quote": "Quoted or clearly reported speech.",
+    "emotion_label": "Named feeling or explicit emotional-state word.",
+    "evaluation": "Judgment of meaning, character, preference, or importance.",
+    "aftermath": "Consequence or remaining state after a main event.",
+    "social_stake": "Reputation, duty, injustice, obligation, or protection.",
+    "symptom_inventory": "Physiological symptom or immediate bodily coping."
+  },
+  "examples": {
+    "plot_glue": {
+      "human_high": [
+        {
+          "story_id": "stein",
+          "segment_id": 40,
+          "human_p": 0.5360824742268041,
+          "summary_pooled_p": 0.1700680272108843,
+          "segment_text": "And then when he understood what the situation was he turned to my mother"
+        },
+        {
+          "story_id": "costa",
+          "segment_id": 125,
+          "human_p": 0.4086021505376344,
+          "summary_pooled_p": 0.1194690265486725,
+          "segment_text": "Then they brought me to the office, see."
+        },
+        {
+          "story_id": "costa",
+          "segment_id": 172,
+          "human_p": 0.3655913978494624,
+          "summary_pooled_p": 0.1504424778761062,
+          "segment_text": "I said, \u201cAll right.\u201d"
+        },
+        {
+          "story_id": "doSomething",
+          "segment_id": 63,
+          "human_p": 0.5368421052631579,
+          "summary_pooled_p": 0.3333333333333333,
+          "segment_text": "walked over there,"
+        }
+      ],
+      "summary_high": [
+        {
+          "story_id": "hester_v2-church",
+          "segment_id": 17,
+          "human_p": 0.37,
+          "summary_pooled_p": 0.7843137254901961,
+          "segment_text": "As I approached the church, I hesitated for a moment."
+        },
+        {
+          "story_id": "hester_v1-park",
+          "segment_id": 15,
+          "human_p": 0.4183673469387755,
+          "summary_pooled_p": 0.7941176470588235,
+          "segment_text": "and found a quiet spot there."
+        },
+        {
+          "story_id": "triplett_v2-catlady",
+          "segment_id": 29,
+          "human_p": 0.5,
+          "summary_pooled_p": 0.868421052631579,
+          "segment_text": "And I did."
+        },
+        {
+          "story_id": "panic",
+          "segment_id": 16,
+          "human_p": 0.24,
+          "summary_pooled_p": 0.5882352941176471,
+          "segment_text": "I stopped what I was doing"
+        }
+      ]
+    },
+    "distinctive_detail": {
+      "human_high": [
+        {
+          "story_id": "bear",
+          "segment_id": 78,
+          "human_p": 0.66,
+          "summary_pooled_p": 0.1904761904761904,
+          "segment_text": "and the rest of them would skin him butcher him and pack him back down,"
+        },
+        {
+          "story_id": "costa",
+          "segment_id": 46,
+          "human_p": 0.4946236559139785,
+          "summary_pooled_p": 0.1415929203539823,
+          "segment_text": "She was operated \u2013 ten days before, so that would be the twentieth."
+        },
+        {
+          "story_id": "schissel_v1-pool",
+          "segment_id": 16,
+          "human_p": 0.6851851851851852,
+          "summary_pooled_p": 0.3653846153846153,
+          "segment_text": "And... my beautiful dress was ruined,"
+        },
+        {
+          "story_id": "costa",
+          "segment_id": 45,
+          "human_p": 0.5376344086021505,
+          "summary_pooled_p": 0.243362831858407,
+          "segment_text": "No, April! So that was the thirtieth."
+        }
+      ],
+      "summary_high": [
+        {
+          "story_id": "costa",
+          "segment_id": 30,
+          "human_p": 0.4731182795698925,
+          "summary_pooled_p": 0.8849557522123894,
+          "segment_text": "I had all the clothes laid out on the table."
+        },
+        {
+          "story_id": "boyscout",
+          "segment_id": 4,
+          "human_p": 0.5051546391752577,
+          "summary_pooled_p": 0.903846153846154,
+          "segment_text": "but we was at the pier, marked off,"
+        },
+        {
+          "story_id": "costa",
+          "segment_id": 58,
+          "human_p": 0.4516129032258064,
+          "summary_pooled_p": 0.8141592920353983,
+          "segment_text": "So I sat down, and I was praying for another lady in the hospital that had an operation for her gall bladder."
+        },
+        {
+          "story_id": "costa",
+          "segment_id": 72,
+          "human_p": 0.5053763440860215,
+          "summary_pooled_p": 0.831858407079646,
+          "segment_text": "And the beads of sweat \u2013 honest to God, not to exaggerate, they were that big."
+        }
+      ]
+    },
+    "oral_repair": {
+      "human_high": [
+        {
+          "story_id": "costa",
+          "segment_id": 46,
+          "human_p": 0.4946236559139785,
+          "summary_pooled_p": 0.1415929203539823,
+          "segment_text": "She was operated \u2013 ten days before, so that would be the twentieth."
+        },
+        {
+          "story_id": "schissel_v1-pool",
+          "segment_id": 16,
+          "human_p": 0.6851851851851852,
+          "summary_pooled_p": 0.3653846153846153,
+          "segment_text": "And... my beautiful dress was ruined,"
+        },
+        {
+          "story_id": "costa",
+          "segment_id": 45,
+          "human_p": 0.5376344086021505,
+          "summary_pooled_p": 0.243362831858407,
+          "segment_text": "No, April! So that was the thirtieth."
+        },
+        {
+          "story_id": "costa",
+          "segment_id": 125,
+          "human_p": 0.4086021505376344,
+          "summary_pooled_p": 0.1194690265486725,
+          "segment_text": "Then they brought me to the office, see."
+        }
+      ],
+      "summary_high": [
+        {
+          "story_id": "triplett_v2-catlady",
+          "segment_id": 27,
+          "human_p": 0.1428571428571428,
+          "summary_pooled_p": 0.4824561403508772,
+          "segment_text": "But \u2013 however \u2013 that resolved it for that day."
+        },
+        {
+          "story_id": "costa",
+          "segment_id": 72,
+          "human_p": 0.5053763440860215,
+          "summary_pooled_p": 0.831858407079646,
+          "segment_text": "And the beads of sweat \u2013 honest to God, not to exaggerate, they were that big."
+        },
+        {
+          "story_id": "triplett_v2-catlady",
+          "segment_id": 24,
+          "human_p": 0.6122448979591837,
+          "summary_pooled_p": 0.9035087719298246,
+          "segment_text": "\u2013 it was a treehouse club \u2013"
+        },
+        {
+          "story_id": "bear",
+          "segment_id": 52,
+          "human_p": 0.58,
+          "summary_pooled_p": 0.8571428571428571,
+          "segment_text": "That was pretty spooky looking territory, let me tell you."
+        }
+      ]
+    },
+    "quote": {
+      "human_high": [
+        {
+          "story_id": "stein",
+          "segment_id": 47,
+          "human_p": 0.8350515463917526,
+          "summary_pooled_p": 0.4489795918367347,
+          "segment_text": "He says, \u201cBut they don't want any black people in there.\u201d"
+        },
+        {
+          "story_id": "bear",
+          "segment_id": 70,
+          "human_p": 0.62,
+          "summary_pooled_p": 0.272108843537415,
+          "segment_text": "if we don't go out and hunt some bear ..."
+        },
+        {
+          "story_id": "costa",
+          "segment_id": 102,
+          "human_p": 0.5053763440860215,
+          "summary_pooled_p": 0.1769911504424778,
+          "segment_text": "She\u2019s discharged.\u201d"
+        },
+        {
+          "story_id": "costa",
+          "segment_id": 159,
+          "human_p": 0.4516129032258064,
+          "summary_pooled_p": 0.1371681415929203,
+          "segment_text": "He asked, \u201cWhat\u2019s the matter? What happened to you?\u201d"
+        }
+      ],
+      "summary_high": [
+        {
+          "story_id": "doSomething",
+          "segment_id": 34,
+          "human_p": 0.4947368421052631,
+          "summary_pooled_p": 0.925,
+          "segment_text": "and she said \u201cThat guy is right on your tail!\u201d"
+        },
+        {
+          "story_id": "boyscout",
+          "segment_id": 8,
+          "human_p": 0.6391752577319587,
+          "summary_pooled_p": 1.0,
+          "segment_text": "and I started yelling \"Help!\","
+        },
+        {
+          "story_id": "stein",
+          "segment_id": 51,
+          "human_p": 0.2268041237113402,
+          "summary_pooled_p": 0.54421768707483,
+          "segment_text": "You're supposed to protect us.\u201d"
+        },
+        {
+          "story_id": "schissel_v2-lake",
+          "segment_id": 9,
+          "human_p": 0.5510204081632653,
+          "summary_pooled_p": 0.8653846153846154,
+          "segment_text": "and I told her I wasn't interested."
+        }
+      ]
+    },
+    "emotion_label": {
+      "human_high": [
+        {
+          "story_id": "bear",
+          "segment_id": 63,
+          "human_p": 0.61,
+          "summary_pooled_p": 0.3809523809523809,
+          "segment_text": "no one was in the mood to go out and hunt bear"
+        }
+      ],
+      "summary_high": [
+        {
+          "story_id": "panic",
+          "segment_id": 25,
+          "human_p": 0.14,
+          "summary_pooled_p": 0.7352941176470589,
+          "segment_text": "I was really scared"
+        },
+        {
+          "story_id": "schissel_v1-pool",
+          "segment_id": 15,
+          "human_p": 0.3518518518518518,
+          "summary_pooled_p": 0.7307692307692307,
+          "segment_text": "and she apologized profusely."
+        },
+        {
+          "story_id": "hester_v2-church",
+          "segment_id": 42,
+          "human_p": 0.16,
+          "summary_pooled_p": 0.4803921568627451,
+          "segment_text": "We became more grateful for the time we had together."
+        },
+        {
+          "story_id": "hester_v2-church",
+          "segment_id": 23,
+          "human_p": 0.11,
+          "summary_pooled_p": 0.4117647058823529,
+          "segment_text": "I thought about my grandpa and how much he meant to our family."
+        }
+      ]
+    },
+    "evaluation": {
+      "human_high": [
+        {
+          "story_id": "bear",
+          "segment_id": 35,
+          "human_p": 0.62,
+          "summary_pooled_p": 0.2585034013605442,
+          "segment_text": "I don't care anything really much about hunting period,"
+        },
+        {
+          "story_id": "schissel_v1-pool",
+          "segment_id": 16,
+          "human_p": 0.6851851851851852,
+          "summary_pooled_p": 0.3653846153846153,
+          "segment_text": "And... my beautiful dress was ruined,"
+        },
+        {
+          "story_id": "bear",
+          "segment_id": 14,
+          "human_p": 0.5,
+          "summary_pooled_p": 0.2176870748299319,
+          "segment_text": "So being big macho men that we all were,"
+        },
+        {
+          "story_id": "hester_v2-church",
+          "segment_id": 20,
+          "human_p": 0.51,
+          "summary_pooled_p": 0.2647058823529412,
+          "segment_text": "On the other hand, she also said that prayers without faith were useless."
+        }
+      ],
+      "summary_high": [
+        {
+          "story_id": "hester_v1-park",
+          "segment_id": 49,
+          "human_p": 0.3469387755102041,
+          "summary_pooled_p": 0.7549019607843137,
+          "segment_text": "That was the turning point in his recovery."
+        },
+        {
+          "story_id": "triplett_v2-catlady",
+          "segment_id": 27,
+          "human_p": 0.1428571428571428,
+          "summary_pooled_p": 0.4824561403508772,
+          "segment_text": "But \u2013 however \u2013 that resolved it for that day."
+        },
+        {
+          "story_id": "hester_v2-church",
+          "segment_id": 42,
+          "human_p": 0.16,
+          "summary_pooled_p": 0.4803921568627451,
+          "segment_text": "We became more grateful for the time we had together."
+        },
+        {
+          "story_id": "stein",
+          "segment_id": 51,
+          "human_p": 0.2268041237113402,
+          "summary_pooled_p": 0.54421768707483,
+          "segment_text": "You're supposed to protect us.\u201d"
+        }
+      ]
+    },
+    "aftermath": {
+      "human_high": [
+        {
+          "story_id": "bear",
+          "segment_id": 78,
+          "human_p": 0.66,
+          "summary_pooled_p": 0.1904761904761904,
+          "segment_text": "and the rest of them would skin him butcher him and pack him back down,"
+        },
+        {
+          "story_id": "schissel_v1-pool",
+          "segment_id": 16,
+          "human_p": 0.6851851851851852,
+          "summary_pooled_p": 0.3653846153846153,
+          "segment_text": "And... my beautiful dress was ruined,"
+        },
+        {
+          "story_id": "bear",
+          "segment_id": 79,
+          "human_p": 0.41,
+          "summary_pooled_p": 0.1088435374149659,
+          "segment_text": "so we could take him home with us."
+        },
+        {
+          "story_id": "costa",
+          "segment_id": 161,
+          "human_p": 0.3870967741935484,
+          "summary_pooled_p": 0.1017699115044247,
+          "segment_text": "I didn\u2019t know what I had done to myself."
+        }
+      ],
+      "summary_high": [
+        {
+          "story_id": "hester_v1-park",
+          "segment_id": 49,
+          "human_p": 0.3469387755102041,
+          "summary_pooled_p": 0.7549019607843137,
+          "segment_text": "That was the turning point in his recovery."
+        },
+        {
+          "story_id": "schissel_v1-pool",
+          "segment_id": 15,
+          "human_p": 0.3518518518518518,
+          "summary_pooled_p": 0.7307692307692307,
+          "segment_text": "and she apologized profusely."
+        },
+        {
+          "story_id": "triplett_v2-catlady",
+          "segment_id": 27,
+          "human_p": 0.1428571428571428,
+          "summary_pooled_p": 0.4824561403508772,
+          "segment_text": "But \u2013 however \u2013 that resolved it for that day."
+        },
+        {
+          "story_id": "hester_v2-church",
+          "segment_id": 42,
+          "human_p": 0.16,
+          "summary_pooled_p": 0.4803921568627451,
+          "segment_text": "We became more grateful for the time we had together."
+        }
+      ]
+    },
+    "social_stake": {
+      "human_high": [
+        {
+          "story_id": "stein",
+          "segment_id": 47,
+          "human_p": 0.8350515463917526,
+          "summary_pooled_p": 0.4489795918367347,
+          "segment_text": "He says, \u201cBut they don't want any black people in there.\u201d"
+        },
+        {
+          "story_id": "bear",
+          "segment_id": 70,
+          "human_p": 0.62,
+          "summary_pooled_p": 0.272108843537415,
+          "segment_text": "if we don't go out and hunt some bear ..."
+        },
+        {
+          "story_id": "bear",
+          "segment_id": 79,
+          "human_p": 0.41,
+          "summary_pooled_p": 0.1088435374149659,
+          "segment_text": "so we could take him home with us."
+        },
+        {
+          "story_id": "bear",
+          "segment_id": 14,
+          "human_p": 0.5,
+          "summary_pooled_p": 0.2176870748299319,
+          "segment_text": "So being big macho men that we all were,"
+        }
+      ],
+      "summary_high": [
+        {
+          "story_id": "schissel_v1-pool",
+          "segment_id": 15,
+          "human_p": 0.3518518518518518,
+          "summary_pooled_p": 0.7307692307692307,
+          "segment_text": "and she apologized profusely."
+        },
+        {
+          "story_id": "stein",
+          "segment_id": 51,
+          "human_p": 0.2268041237113402,
+          "summary_pooled_p": 0.54421768707483,
+          "segment_text": "You're supposed to protect us.\u201d"
+        },
+        {
+          "story_id": "hester_v2-church",
+          "segment_id": 23,
+          "human_p": 0.11,
+          "summary_pooled_p": 0.4117647058823529,
+          "segment_text": "I thought about my grandpa and how much he meant to our family."
+        },
+        {
+          "story_id": "stein",
+          "segment_id": 50,
+          "human_p": 0.3402061855670103,
+          "summary_pooled_p": 0.5510204081632653,
+          "segment_text": "So uh, she said, \u201cWell you're the law."
+        }
+      ]
+    },
+    "symptom_inventory": {
+      "human_high": [
+        {
+          "story_id": "costa",
+          "segment_id": 164,
+          "human_p": 0.6451612903225806,
+          "summary_pooled_p": 0.415929203539823,
+          "segment_text": "Yes, he had a heart attack."
+        }
+      ],
+      "summary_high": [
+        {
+          "story_id": "panic",
+          "segment_id": 23,
+          "human_p": 0.32,
+          "summary_pooled_p": 0.8235294117647058,
+          "segment_text": "I tried to take some deep breaths"
+        },
+        {
+          "story_id": "panic",
+          "segment_id": 17,
+          "human_p": 0.49,
+          "summary_pooled_p": 0.8725490196078431,
+          "segment_text": "leaned against a nearby wall for a bit"
+        },
+        {
+          "story_id": "costa",
+          "segment_id": 72,
+          "human_p": 0.5053763440860215,
+          "summary_pooled_p": 0.831858407079646,
+          "segment_text": "And the beads of sweat \u2013 honest to God, not to exaggerate, they were that big."
+        },
+        {
+          "story_id": "panic",
+          "segment_id": 34,
+          "human_p": 0.51,
+          "summary_pooled_p": 0.8333333333333334,
+          "segment_text": "I couldn't find my voice."
+        }
+      ]
+    }
+  },
+  "limitations": [
+    "Single coder; labels were assigned with the error lists visible.",
+    "Tags overlap; a segment can carry more than one tag.",
+    "Human summaries are still missing, so the 2x2 of agent and task is incomplete."
+  ]
+}
