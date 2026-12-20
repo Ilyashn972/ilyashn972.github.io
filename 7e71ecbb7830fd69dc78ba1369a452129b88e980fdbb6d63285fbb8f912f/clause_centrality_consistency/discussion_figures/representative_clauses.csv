@@ -1,0 +1,17 @@
+story,segment_id,role,short_label,segment_text,human_pcaught,p_q1,p_q2,p_q3,p_q4
+schissel_v1-pool,1,stable high,pushed me into the pool,My best friend pushed me into the pool.,96.29629629629628,100.0,100.0,100.0,100.0
+schissel_v1-pool,9,rising,I warned her to be careful,and I warned her to be careful.,16.666666666666668,15.625,58.333333333333336,87.5,100.0
+schissel_v1-pool,4,falling,And the reason it happened,"And the reason it happened,",29.62962962962963,28.125,8.333333333333334,0.0,4.166666666666667
+schissel_v1-pool,17,stable low,get out and dry off,"and naturally, the first thing to do was to get out and dry off,",38.888888888888886,3.125,4.166666666666667,8.333333333333334,16.666666666666668
+panic,14,stable high,strange tightness,I started to feel a strange tightness,93.0,100.0,100.0,100.0,100.0
+panic,7,rising,it was getting late,it was getting late,16.0,3.703703703703704,12.5,40.74074074074074,100.0
+panic,55,falling,make sure to properly rest,make sure to properly rest,72.0,77.77777777777777,79.16666666666667,44.44444444444444,12.5
+panic,50,stable low,I escaped from the situation,I escaped from the situation,8.0,0.0,0.0,3.703703703703704,4.166666666666667
+bear,29,stable high,bear hunting up in Canada,one of them got the idea they'd like to go bear hunting up in Canada.,94.0,100.0,100.0,100.0,100.0
+bear,59,rising,played cards,"played cards,",74.0,30.76923076923077,83.33333333333333,86.11111111111111,100.0
+bear,91,falling,never seen a PICTURE that big,I'd never even seen a PICTURE of one THAT big.,47.0,66.66666666666667,47.22222222222222,8.333333333333334,2.7777777777777777
+bear,4,stable low,Actually I met them before that,"Actually I met them before that,",50.0,10.256410256410255,11.11111111111111,8.333333333333334,16.666666666666668
+costa,1,stable high,My daughter died,My daughter died.,82.79569892473118,100.0,96.49122807017544,100.0,94.54545454545456
+costa,6,rising,late Saturday afternoon,"It was late Saturday afternoon when they operated, very late.",30.107526881720432,15.789473684210526,57.89473684210526,84.21052631578948,92.72727272727272
+costa,164,falling,"Yes, he had a heart attack","Yes, he had a heart attack.",64.51612903225806,73.6842105263158,52.63157894736842,19.29824561403509,20.0
+costa,55,stable low,I’ll be right over,"I said, “All right, I’ll be right over.”",23.655913978494624,14.035087719298245,3.508771929824561,0.0,3.636363636363636

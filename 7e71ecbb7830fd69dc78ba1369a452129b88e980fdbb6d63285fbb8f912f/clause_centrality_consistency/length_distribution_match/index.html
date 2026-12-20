@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Length-distribution match</title>
+  <style>
+    :root { color-scheme: light; --ink:#1a2332; --muted:#5a6577; --line:#d8dee8; --bg:#f7f8fa;
+            --card:#fff; --accent:#1f4e79; --soft:#eef2f7; --ok:#1e7a46; }
+    body { margin:0; font-family: Georgia, "Times New Roman", serif; color:var(--ink);
+           background:var(--bg); line-height:1.55; }
+    .wrap { max-width:1100px; margin:0 auto; padding:1.5rem 1.1rem 3rem; }
+    h1,h2 { font-family: system-ui, -apple-system, sans-serif; font-weight:600; }
+    h1 { font-size:1.65rem; }
+    h2 { font-size:1.2rem; margin-top:2rem; padding-top:.5rem; border-top:1px solid var(--line); }
+    .muted { color:var(--muted); }
+    .nav { font-family:system-ui,sans-serif; font-size:.85rem; }
+    a { color:#0645ad; }
+    .callout { background:#e8f6ee; border:1px solid #b7dfc6; border-left:4px solid var(--ok);
+                border-radius:6px; padding:.9rem 1rem; margin:1rem 0; }
+    .note { background:#fff8e8; border:1px solid #ead7a4; border-left:4px solid #c48a12;
+            border-radius:6px; padding:.9rem 1rem; margin:1rem 0; }
+    .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:.75rem; }
+    .stat { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:.75rem .9rem; }
+    .stat .v { font-family:system-ui,sans-serif; font-size:1.2rem; font-weight:600; color:var(--accent); }
+    .stat .l { font-family:system-ui,sans-serif; font-size:.75rem; color:var(--muted); margin-top:.2rem; }
+    table { border-collapse:collapse; width:100%; font-size:.86rem; font-family:system-ui,sans-serif; background:var(--card); }
+    th,td { border-bottom:1px solid var(--line); padding:.4rem .5rem; text-align:left; }
+    th { font-size:.72rem; text-transform:uppercase; color:var(--muted); background:var(--soft); }
+    td.num, th.num { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
+    .scroll { overflow-x:auto; }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size:.86em; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="nav">
+    <a href="detailed.html">Detailed write-up</a> ·
+    <a href="../middle_ranks/index.html">Middle ranks</a> ·
+    <a href="../summary_length/index.html">Summary length</a> ·
+    <a href="../../reports/index.html">Reports index</a>
+  </p>
+  <h1>Match summary importance to the human length distribution</h1>
+  <p class="muted">
+    Human recall is the benchmark. Importance is segment p-caught.
+    Rankings are compared with Spearman ρ and averaged over 12 stories.
+    Full write-up: <a href="detailed.html">detailed.html</a>.
+  </p>
+  <div class="callout"><strong>Reading.</strong> Matching the full human length distribution leaves summary–human agreement close to the pooled ranking, so the agreement is only weakly sensitive to the summary-length distribution. The distribution-matched ranking is close to the pooled ranking.</div>
+  <div class="stats">
+    <div class="stat"><div class="v">0.743</div><div class="l">Pooled vs human, all</div></div>
+    <div class="stat"><div class="v">0.715</div><div class="l">Median-match vs human, all</div></div>
+    <div class="stat"><div class="v">0.746</div><div class="l">Quartile-match vs human, all</div></div>
+    <div class="stat"><div class="v">0.747</div><div class="l">Kernel-match vs human, all</div></div>
+    <div class="stat"><div class="v">0.574</div><div class="l">Pooled vs human, middle</div></div>
+    <div class="stat"><div class="v">0.564</div><div class="l">Quartile-match vs human, middle</div></div>
+    <div class="stat"><div class="v">6/12</div><div class="l">Quartile beats pooled, all</div></div>
+    <div class="stat"><div class="v">9/12</div><div class="l">Quartile beats median-match, all</div></div>
+  </div>
+  <h2>Mean Spearman vs human</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>Ranking</th><th class="num">All segments</th><th class="num">Middle segments</th></tr></thead>
+    <tbody>
+      <tr><td>Pooled summaries</td><td class='num'>0.743</td><td class='num'>0.574</td></tr>
+<tr><td>Previous median-match (25% nearest)</td><td class='num'>0.715</td><td class='num'>0.523</td></tr>
+<tr><td>Distribution match, human quartiles (primary)</td><td class='num'>0.746</td><td class='num'>0.564</td></tr>
+<tr><td>Distribution match, human 5-quantile bins</td><td class='num'>0.744</td><td class='num'>0.569</td></tr>
+<tr><td>Distribution match, equal-width bins</td><td class='num'>0.749</td><td class='num'>0.567</td></tr>
+<tr><td>Kernel reweight to human lengths</td><td class='num'>0.747</td><td class='num'>0.564</td></tr>
+
+    </tbody>
+  </table></div>
+  <h2>Per story</h2>
+  <div class="scroll"><table>
+    <thead><tr>
+      <th>Story</th><th class="num">Human n</th><th class="num">Summary n</th>
+      <th class="num">Human chars</th><th class="num">Summary chars</th>
+      <th class="num">Pooled</th><th class="num">Median</th><th class="num">Quartile</th>
+      <th class="num">5-bin</th><th class="num">Equal-width</th><th class="num">Kernel</th>
+      <th class="num">Pooled mid</th><th class="num">Median mid</th><th class="num">Quartile mid</th>
+      <th class="num">Human in summary range</th>
+    </tr></thead>
+    <tbody>
+      <tr><td>schissel_v1-pool</td><td class='num'>54</td><td class='num'>104</td><td class='num'>288</td><td class='num'>373</td><td class='num'>0.838</td><td class='num'>0.787</td><td class='num'>0.855</td><td class='num'>0.859</td><td class='num'>0.859</td><td class='num'>0.839</td><td class='num'>0.548</td><td class='num'>0.361</td><td class='num'>0.643</td><td class='num'>0.870</td></tr>
+<tr><td>schissel_v2-lake</td><td class='num'>98</td><td class='num'>104</td><td class='num'>306</td><td class='num'>384</td><td class='num'>0.822</td><td class='num'>0.790</td><td class='num'>0.772</td><td class='num'>0.762</td><td class='num'>0.776</td><td class='num'>0.772</td><td class='num'>-0.200</td><td class='num'>-0.493</td><td class='num'>-0.200</td><td class='num'>0.949</td></tr>
+<tr><td>boyscout</td><td class='num'>97</td><td class='num'>104</td><td class='num'>226</td><td class='num'>352</td><td class='num'>0.583</td><td class='num'>0.571</td><td class='num'>0.578</td><td class='num'>0.535</td><td class='num'>0.565</td><td class='num'>0.582</td><td class='num'>0.687</td><td class='num'>0.624</td><td class='num'>0.702</td><td class='num'>0.835</td></tr>
+<tr><td>triplett_v1-rookie</td><td class='num'>99</td><td class='num'>114</td><td class='num'>496</td><td class='num'>480</td><td class='num'>0.824</td><td class='num'>0.833</td><td class='num'>0.831</td><td class='num'>0.834</td><td class='num'>0.835</td><td class='num'>0.833</td><td class='num'>0.709</td><td class='num'>0.759</td><td class='num'>0.697</td><td class='num'>0.869</td></tr>
+<tr><td>triplett_v2-catlady</td><td class='num'>98</td><td class='num'>114</td><td class='num'>412</td><td class='num'>554</td><td class='num'>0.579</td><td class='num'>0.546</td><td class='num'>0.524</td><td class='num'>0.521</td><td class='num'>0.541</td><td class='num'>0.535</td><td class='num'>0.756</td><td class='num'>0.897</td><td class='num'>0.445</td><td class='num'>0.827</td></tr>
+<tr><td>hester_v1-park</td><td class='num'>98</td><td class='num'>102</td><td class='num'>696</td><td class='num'>839</td><td class='num'>0.848</td><td class='num'>0.806</td><td class='num'>0.850</td><td class='num'>0.847</td><td class='num'>0.847</td><td class='num'>0.852</td><td class='num'>0.621</td><td class='num'>0.651</td><td class='num'>0.647</td><td class='num'>0.949</td></tr>
+<tr><td>hester_v2-church</td><td class='num'>100</td><td class='num'>102</td><td class='num'>772</td><td class='num'>848</td><td class='num'>0.757</td><td class='num'>0.726</td><td class='num'>0.756</td><td class='num'>0.759</td><td class='num'>0.757</td><td class='num'>0.762</td><td class='num'>0.632</td><td class='num'>0.667</td><td class='num'>0.625</td><td class='num'>0.930</td></tr>
+<tr><td>panic</td><td class='num'>100</td><td class='num'>102</td><td class='num'>624</td><td class='num'>708</td><td class='num'>0.653</td><td class='num'>0.636</td><td class='num'>0.687</td><td class='num'>0.690</td><td class='num'>0.693</td><td class='num'>0.685</td><td class='num'>0.550</td><td class='num'>0.528</td><td class='num'>0.561</td><td class='num'>0.980</td></tr>
+<tr><td>doSomething</td><td class='num'>95</td><td class='num'>120</td><td class='num'>666</td><td class='num'>962</td><td class='num'>0.832</td><td class='num'>0.800</td><td class='num'>0.864</td><td class='num'>0.863</td><td class='num'>0.866</td><td class='num'>0.861</td><td class='num'>0.672</td><td class='num'>0.541</td><td class='num'>0.695</td><td class='num'>0.916</td></tr>
+<tr><td>bear</td><td class='num'>100</td><td class='num'>147</td><td class='num'>1241</td><td class='num'>1121</td><td class='num'>0.806</td><td class='num'>0.743</td><td class='num'>0.795</td><td class='num'>0.791</td><td class='num'>0.797</td><td class='num'>0.794</td><td class='num'>0.767</td><td class='num'>0.693</td><td class='num'>0.759</td><td class='num'>0.960</td></tr>
+<tr><td>stein</td><td class='num'>97</td><td class='num'>147</td><td class='num'>1065</td><td class='num'>1023</td><td class='num'>0.844</td><td class='num'>0.805</td><td class='num'>0.835</td><td class='num'>0.838</td><td class='num'>0.834</td><td class='num'>0.837</td><td class='num'>0.668</td><td class='num'>0.593</td><td class='num'>0.648</td><td class='num'>0.928</td></tr>
+<tr><td>costa</td><td class='num'>93</td><td class='num'>226</td><td class='num'>968</td><td class='num'>1758</td><td class='num'>0.533</td><td class='num'>0.537</td><td class='num'>0.605</td><td class='num'>0.622</td><td class='num'>0.613</td><td class='num'>0.612</td><td class='num'>0.483</td><td class='num'>0.448</td><td class='num'>0.549</td><td class='num'>0.935</td></tr>
+
+    </tbody>
+  </table></div>
+  <h2>Primary-bin coverage</h2>
+  <p class="muted">1 original human-quartile bins had fewer than 6 summaries. Stories: boyscout. Fallback groups on the primary scheme: 0.</p>
+  <div class="scroll"><table>
+    <thead><tr>
+      <th>Story</th><th class="num">Bin</th><th class="num">Low</th><th class="num">High</th>
+      <th class="num">Human n</th><th class="num">Summary n</th><th class="num">Human frac</th><th>Flag</th>
+    </tr></thead>
+    <tbody>
+      <tr><td>schissel_v1-pool</td><td class='num'>1</td><td class='num'>74</td><td class='num'>200</td><td class='num'>14</td><td class='num'>7</td><td class='num'>0.259</td><td></td></tr>
+<tr><td>schissel_v1-pool</td><td class='num'>2</td><td class='num'>200</td><td class='num'>288</td><td class='num'>13</td><td class='num'>19</td><td class='num'>0.241</td><td></td></tr>
+<tr><td>schissel_v1-pool</td><td class='num'>3</td><td class='num'>288</td><td class='num'>391</td><td class='num'>13</td><td class='num'>30</td><td class='num'>0.241</td><td></td></tr>
+<tr><td>schissel_v1-pool</td><td class='num'>4</td><td class='num'>391</td><td class='num'>586</td><td class='num'>14</td><td class='num'>48</td><td class='num'>0.259</td><td></td></tr>
+<tr><td>schissel_v2-lake</td><td class='num'>1</td><td class='num'>61</td><td class='num'>231</td><td class='num'>25</td><td class='num'>15</td><td class='num'>0.255</td><td></td></tr>
+<tr><td>schissel_v2-lake</td><td class='num'>2</td><td class='num'>231</td><td class='num'>306</td><td class='num'>24</td><td class='num'>18</td><td class='num'>0.245</td><td></td></tr>
+<tr><td>schissel_v2-lake</td><td class='num'>3</td><td class='num'>306</td><td class='num'>407</td><td class='num'>24</td><td class='num'>24</td><td class='num'>0.245</td><td></td></tr>
+<tr><td>schissel_v2-lake</td><td class='num'>4</td><td class='num'>407</td><td class='num'>573</td><td class='num'>25</td><td class='num'>47</td><td class='num'>0.255</td><td></td></tr>
+<tr><td>boyscout</td><td class='num'>1</td><td class='num'>51</td><td class='num'>158</td><td class='num'>24</td><td class='num'>3</td><td class='num'>0.247</td><td>sparse</td></tr>
+<tr><td>boyscout</td><td class='num'>2</td><td class='num'>158</td><td class='num'>226</td><td class='num'>24</td><td class='num'>9</td><td class='num'>0.247</td><td></td></tr>
+<tr><td>boyscout</td><td class='num'>3</td><td class='num'>226</td><td class='num'>312</td><td class='num'>24</td><td class='num'>30</td><td class='num'>0.247</td><td></td></tr>
+<tr><td>boyscout</td><td class='num'>4</td><td class='num'>312</td><td class='num'>572</td><td class='num'>25</td><td class='num'>62</td><td class='num'>0.258</td><td></td></tr>
+<tr><td>triplett_v1-rookie</td><td class='num'>1</td><td class='num'>50</td><td class='num'>344</td><td class='num'>25</td><td class='num'>29</td><td class='num'>0.253</td><td></td></tr>
+<tr><td>triplett_v1-rookie</td><td class='num'>2</td><td class='num'>344</td><td class='num'>496</td><td class='num'>24</td><td class='num'>34</td><td class='num'>0.242</td><td></td></tr>
+<tr><td>triplett_v1-rookie</td><td class='num'>3</td><td class='num'>496</td><td class='num'>699</td><td class='num'>25</td><td class='num'>43</td><td class='num'>0.253</td><td></td></tr>
+<tr><td>triplett_v1-rookie</td><td class='num'>4</td><td class='num'>699</td><td class='num'>1300</td><td class='num'>25</td><td class='num'>8</td><td class='num'>0.253</td><td></td></tr>
+<tr><td>triplett_v2-catlady</td><td class='num'>1</td><td class='num'>73</td><td class='num'>297</td><td class='num'>24</td><td class='num'>12</td><td class='num'>0.245</td><td></td></tr>
+<tr><td>triplett_v2-catlady</td><td class='num'>2</td><td class='num'>297</td><td class='num'>412</td><td class='num'>25</td><td class='num'>18</td><td class='num'>0.255</td><td></td></tr>
+<tr><td>triplett_v2-catlady</td><td class='num'>3</td><td class='num'>412</td><td class='num'>613</td><td class='num'>24</td><td class='num'>45</td><td class='num'>0.245</td><td></td></tr>
+<tr><td>triplett_v2-catlady</td><td class='num'>4</td><td class='num'>613</td><td class='num'>1547</td><td class='num'>25</td><td class='num'>39</td><td class='num'>0.255</td><td></td></tr>
+<tr><td>hester_v1-park</td><td class='num'>1</td><td class='num'>54</td><td class='num'>489</td><td class='num'>25</td><td class='num'>17</td><td class='num'>0.255</td><td></td></tr>
+<tr><td>hester_v1-park</td><td class='num'>2</td><td class='num'>489</td><td class='num'>696</td><td class='num'>24</td><td class='num'>22</td><td class='num'>0.245</td><td></td></tr>
+<tr><td>hester_v1-park</td><td class='num'>3</td><td class='num'>696</td><td class='num'>866</td><td class='num'>24</td><td class='num'>14</td><td class='num'>0.245</td><td></td></tr>
+<tr><td>hester_v1-park</td><td class='num'>4</td><td class='num'>866</td><td class='num'>1696</td><td class='num'>25</td><td class='num'>49</td><td class='num'>0.255</td><td></td></tr>
+<tr><td>hester_v2-church</td><td class='num'>1</td><td class='num'>127</td><td class='num'>558</td><td class='num'>25</td><td class='num'>23</td><td class='num'>0.250</td><td></td></tr>
+<tr><td>hester_v2-church</td><td class='num'>2</td><td class='num'>558</td><td class='num'>772</td><td class='num'>25</td><td class='num'>19</td><td class='num'>0.250</td><td></td></tr>
+<tr><td>hester_v2-church</td><td class='num'>3</td><td class='num'>772</td><td class='num'>1059</td><td class='num'>25</td><td class='num'>34</td><td class='num'>0.250</td><td></td></tr>
+<tr><td>hester_v2-church</td><td class='num'>4</td><td class='num'>1059</td><td class='num'>3152</td><td class='num'>25</td><td class='num'>26</td><td class='num'>0.250</td><td></td></tr>
+<tr><td>panic</td><td class='num'>1</td><td class='num'>165</td><td class='num'>450</td><td class='num'>25</td><td class='num'>25</td><td class='num'>0.250</td><td></td></tr>
+<tr><td>panic</td><td class='num'>2</td><td class='num'>450</td><td class='num'>624</td><td class='num'>25</td><td class='num'>15</td><td class='num'>0.250</td><td></td></tr>
+<tr><td>panic</td><td class='num'>3</td><td class='num'>624</td><td class='num'>753</td><td class='num'>25</td><td class='num'>17</td><td class='num'>0.250</td><td></td></tr>
+<tr><td>panic</td><td class='num'>4</td><td class='num'>753</td><td class='num'>1422</td><td class='num'>25</td><td class='num'>45</td><td class='num'>0.250</td><td></td></tr>
+<tr><td>doSomething</td><td class='num'>1</td><td class='num'>15</td><td class='num'>401</td><td class='num'>24</td><td class='num'>18</td><td class='num'>0.253</td><td></td></tr>
+<tr><td>doSomething</td><td class='num'>2</td><td class='num'>401</td><td class='num'>666</td><td class='num'>23</td><td class='num'>17</td><td class='num'>0.242</td><td></td></tr>
+<tr><td>doSomething</td><td class='num'>3</td><td class='num'>666</td><td class='num'>943</td><td class='num'>24</td><td class='num'>21</td><td class='num'>0.253</td><td></td></tr>
+<tr><td>doSomething</td><td class='num'>4</td><td class='num'>943</td><td class='num'>3584</td><td class='num'>24</td><td class='num'>64</td><td class='num'>0.253</td><td></td></tr>
+<tr><td>bear</td><td class='num'>1</td><td class='num'>50</td><td class='num'>902</td><td class='num'>25</td><td class='num'>51</td><td class='num'>0.250</td><td></td></tr>
+<tr><td>bear</td><td class='num'>2</td><td class='num'>902</td><td class='num'>1241</td><td class='num'>25</td><td class='num'>36</td><td class='num'>0.250</td><td></td></tr>
+<tr><td>bear</td><td class='num'>3</td><td class='num'>1241</td><td class='num'>1555</td><td class='num'>25</td><td class='num'>30</td><td class='num'>0.250</td><td></td></tr>
+<tr><td>bear</td><td class='num'>4</td><td class='num'>1555</td><td class='num'>2526</td><td class='num'>25</td><td class='num'>30</td><td class='num'>0.250</td><td></td></tr>
+<tr><td>stein</td><td class='num'>1</td><td class='num'>32</td><td class='num'>689</td><td class='num'>24</td><td class='num'>41</td><td class='num'>0.247</td><td></td></tr>
+<tr><td>stein</td><td class='num'>2</td><td class='num'>689</td><td class='num'>1065</td><td class='num'>24</td><td class='num'>39</td><td class='num'>0.247</td><td></td></tr>
+<tr><td>stein</td><td class='num'>3</td><td class='num'>1065</td><td class='num'>1514</td><td class='num'>24</td><td class='num'>37</td><td class='num'>0.247</td><td></td></tr>
+<tr><td>stein</td><td class='num'>4</td><td class='num'>1514</td><td class='num'>3273</td><td class='num'>25</td><td class='num'>30</td><td class='num'>0.258</td><td></td></tr>
+<tr><td>costa</td><td class='num'>1</td><td class='num'>89</td><td class='num'>598</td><td class='num'>23</td><td class='num'>27</td><td class='num'>0.247</td><td></td></tr>
+<tr><td>costa</td><td class='num'>2</td><td class='num'>598</td><td class='num'>968</td><td class='num'>23</td><td class='num'>29</td><td class='num'>0.247</td><td></td></tr>
+<tr><td>costa</td><td class='num'>3</td><td class='num'>968</td><td class='num'>1339</td><td class='num'>23</td><td class='num'>27</td><td class='num'>0.247</td><td></td></tr>
+<tr><td>costa</td><td class='num'>4</td><td class='num'>1339</td><td class='num'>4029</td><td class='num'>24</td><td class='num'>143</td><td class='num'>0.258</td><td></td></tr>
+
+    </tbody>
+  </table></div>
+  <p class="muted">
+    <a href="overall.json">overall.json</a> ·
+    <a href="by_story.csv">by_story.csv</a> ·
+    <a href="bin_coverage.csv">bin_coverage.csv</a>
+  </p>
+  <p class="muted">Generator: <code>experiments/length_distribution_match.py</code>.</p>
+</div>
+</body>
+</html>

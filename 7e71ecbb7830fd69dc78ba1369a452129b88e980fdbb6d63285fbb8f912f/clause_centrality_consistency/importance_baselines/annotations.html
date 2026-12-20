@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Annotation quality</title>
+  
+  <style>
+    :root {
+      --ink:#1a2332; --muted:#5a6577; --line:#d8dee8; --bg:#f7f8fa;
+      --card:#fff; --accent:#1f4e79; --soft:#eef2f7; --ok:#1e7a46;
+      --warn:#8a5a00; --drop:#9b2c2c; --rise:#1e7a46;
+    }
+    body { margin:0; font-family: Georgia, "Times New Roman", serif; color:var(--ink);
+           background:var(--bg); line-height:1.6; }
+    .wrap { max-width:1080px; margin:0 auto; padding:1.5rem 1.1rem 3rem; }
+    h1,h2,h3 { font-family: system-ui, -apple-system, sans-serif; font-weight:600; }
+    h1 { font-size:1.65rem; line-height:1.25; }
+    h2 { font-size:1.2rem; margin-top:2.1rem; padding-top:.55rem; border-top:1px solid var(--line); }
+    h3 { font-size:1.02rem; margin:1.3rem 0 .4rem; }
+    .muted { color:var(--muted); }
+    .nav { font-family:system-ui,sans-serif; font-size:.85rem; }
+    .nav a, a { color:#0645ad; }
+    .callout { background:#e8f6ee; border:1px solid #b7dfc6; border-left:4px solid var(--ok);
+                border-radius:6px; padding:.9rem 1rem; margin:1rem 0; }
+    .note { background:#fff8e8; border:1px solid #ead7a4; border-left:4px solid #c48a12;
+            border-radius:6px; padding:.9rem 1rem; margin:1rem 0; }
+    .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:.75rem; }
+    .stat { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:.75rem .9rem; }
+    .stat .v { font-family:system-ui,sans-serif; font-size:1.25rem; font-weight:600; color:var(--accent); }
+    .stat .l { font-family:system-ui,sans-serif; font-size:.75rem; color:var(--muted); margin-top:.2rem; }
+    table { border-collapse:collapse; width:100%; font-size:.86rem; font-family:system-ui,sans-serif; background:var(--card); }
+    th,td { border-bottom:1px solid var(--line); padding:.45rem .55rem; text-align:left; vertical-align:top; }
+    th { font-size:.72rem; text-transform:uppercase; color:var(--muted); background:var(--soft); }
+    td.num, th.num { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
+    .scroll { overflow-x:auto; }
+    .clause { font-style:italic; }
+    .pair { display:grid; grid-template-columns:1fr 1fr; gap:.9rem; }
+    .box { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:.9rem 1rem; }
+    .box h3 { margin-top:0; }
+    .chart { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:.7rem .8rem .4rem; margin:.6rem 0 1rem; }
+    .tree { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size:.78rem;
+            background:var(--card); border:1px solid var(--line); border-radius:8px;
+            padding:.8rem 1rem; overflow-x:auto; white-space:pre; line-height:1.45; }
+    .tag { display:inline-block; font-family:system-ui,sans-serif; font-size:.7rem;
+           padding:.05rem .4rem; border-radius:4px; margin-right:.25rem; }
+    .ok { background:#e8f6ee; color:var(--ok); }
+    .doubt { background:#fff8e8; color:var(--warn); }
+    .bad { background:#fdecec; color:var(--drop); }
+    details { background:var(--card); border:1px solid var(--line); border-radius:8px;
+              padding:.5rem .8rem; margin:.6rem 0; }
+    summary { cursor:pointer; font-family:system-ui,sans-serif; font-weight:600; }
+    @media (max-width: 760px) { .pair { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <p class="nav">
+    <a href="index.html">Findings</a> ·
+    <a href="detailed.html">Write-up</a> ·
+    <a href="examples.html">Clause disagreements</a> ·
+    <a href="annotations.html">Causal networks and trees</a> ·
+    <a href="../summary_vs_measures/index.html">Question 2</a>
+  </p>
+  <h1>Causal networks and rhetorical trees</h1>
+  <p class="muted">
+    Inspected stories: short schissel_v1-pool, medium panic, long bear, longest costa.
+    Trees are rebuilt from the cached split/nuclearity decisions with
+    <code>build_discourse_tree</code>. Causal graphs match the Question 2 scoring
+    graph, including consecutive chain edges.
+  </p>
+  <div class="callout">
+    <strong>Verdict.</strong>
+    Local causal links are often usable. Global structure is uneven.
+    Opening abstracts and setting are often treated as causes.
+    Causal chains on long stories skip large stretches of the plot.
+    RST nuclearity is often locally sensible, but Marcu scores inherit every
+    earlier promotion, so a few bad or multinuclear decisions can lift the wrong
+    clauses to the top.
+  </div>
+  <div class="stats">
+    <div class="stat"><div class="v">26 / 48</div><div class="l">causal edges judged plausible</div></div>
+    <div class="stat"><div class="v">8</div><div class="l">causal edges doubtful</div></div>
+    <div class="stat"><div class="v">14</div><div class="l">causal edges wrong</div></div>
+    <div class="stat"><div class="v">34 / 48</div><div class="l">nuclearity decisions plausible</div></div>
+    <div class="stat"><div class="v">12</div><div class="l">nuclearity doubtful</div></div>
+    <div class="stat"><div class="v">2</div><div class="l">nuclearity wrong</div></div>
+  </div>
+  <h2>Systematic issues</h2>
+  <ul>
+    <li>Opening announcements treated as causes: schissel “My best friend pushed me into the pool.” → later bee sighting; costa “My daughter died.” → “She had an operation for appendicitis.”</li>
+    <li>Setting or commentary treated as causes: panic “Well, I was at work one day” linked to many later clauses; schissel “'Course friends, y'know, they don't always think things through.” → the shove.</li>
+    <li>Temporal sequence treated as cause: panic “Next thing I know, I started seeing spots” → “Suddenly I heard a voice coming from across the warehouse.” This edge is also a consecutive chain fill-in.</li>
+    <li>Reversed cause and effect in the raw cache: later events listed as causes of openings; flashback explanations such as bear “I'd forgot to LOAD that turkey.” pointing backward to “and nothing happened.” Later-to-earlier edges are dropped before scoring.</li>
+    <li>Chains missing outcomes or using thin skeletons: costa chain length 11 of 194, ending at telling the husband and skipping the heart attacks; bear chain starts with “This is a story about three of my friends” and skips “I'd forgot to LOAD that turkey.”</li>
+    <li>RST: setting sometimes marked as nucleus; restatements promoted (bear “I left them talk me into it.” as nucleus of the reluctance span); costa multinuclear opening keeps date lines at Marcu 15; panic leaves “It was the manager” at the bottom.</li>
+    <li>The tree builder splits only between existing segments. Some of those segments are already mid-clause fragments from the spoken transcript, such as bear “but that old bear,” so the tree inherits those breaks as leaves.</li>
+  </ul>
+  
+  <h2>schissel_v1-pool</h2>
+  <p class="muted">
+    18 clauses, 17 causal edges after chain fill-in,
+    mean degree 1.89, isolated 0.167,
+    chain 6 / 18,
+    tree depth 7, multinuclear splits 0.118.
+    Dropped later-to-earlier edges: 5→1, 7→1.
+  </p>
+  <h3>High-degree causal segments</h3>
+  <div class="scroll"><table>
+    <thead><tr>
+      <th class="num">Id</th><th class="num">Degree</th><th>Clause</th>
+      <th>Causes</th><th>Effects</th>
+    </tr></thead>
+    <tbody><tr><td class='num'>12</td><td class='num'>6</td><td class='clause'>and I tumbled into the water.</td><td>[1] My best friend pushed me into the pool.; [11] So that&#x27;s when she gave me a little shove,</td><td>[13] When I resurfaced, gasping for air,; [16] And... my beautiful dress was ruined,; [17] and naturally, the first thing to do was to get out and dry off,; [18] and my cousin just says, &quot;Just about a few inches more,&quot; she says, &quot;and you&#x27;d have landed on the cake.&quot;</td></tr><tr><td class='num'>5</td><td class='num'>4</td><td class='clause'>she spotted a bee hovering near my face,</td><td>[1] My best friend pushed me into the pool.; [4] And the reason it happened,</td><td>[7] and she tried to save me from being stung.; [11] So that&#x27;s when she gave me a little shove,</td></tr><tr><td class='num'>11</td><td class='num'>4</td><td class='clause'>So that&#x27;s when she gave me a little shove,</td><td>[5] she spotted a bee hovering near my face,; [7] and she tried to save me from being stung.; [10] &#x27;Course friends, y&#x27;know, they don&#x27;t always think things through.</td><td>[12] and I tumbled into the water.</td></tr><tr><td class='num'>7</td><td class='num'>3</td><td class='clause'>and she tried to save me from being stung.</td><td>[4] And the reason it happened,; [5] she spotted a bee hovering near my face,</td><td>[11] So that&#x27;s when she gave me a little shove,</td></tr><tr><td class='num'>13</td><td class='num'>3</td><td class='clause'>When I resurfaced, gasping for air,</td><td>[12] and I tumbled into the water.</td><td>[14] she just started laughing,; [16] And... my beautiful dress was ruined,</td></tr><tr><td class='num'>1</td><td class='num'>2</td><td class='clause'>My best friend pushed me into the pool.</td><td>—</td><td>[5] she spotted a bee hovering near my face,; [12] and I tumbled into the water.</td></tr><tr><td class='num'>4</td><td class='num'>2</td><td class='clause'>And the reason it happened,</td><td>—</td><td>[5] she spotted a bee hovering near my face,; [7] and she tried to save me from being stung.</td></tr><tr><td class='num'>14</td><td class='num'>2</td><td class='clause'>she just started laughing,</td><td>[13] When I resurfaced, gasping for air,</td><td>[15] and she apologized profusely.</td></tr><tr><td class='num'>16</td><td class='num'>2</td><td class='clause'>And... my beautiful dress was ruined,</td><td>[12] and I tumbled into the water.; [13] When I resurfaced, gasping for air,</td><td>—</td></tr><tr><td class='num'>8</td><td class='num'>1</td><td class='clause'>And my aunt had just handed me a glass of champagne,</td><td>—</td><td>[9] and I warned her to be careful.</td></tr></tbody>
+  </table></div>
+  <h3>Causal chain</h3>
+  <ol><li><span class='clause'>[1] My best friend pushed me into the pool.</span></li><li><span class='clause'>[5] she spotted a bee hovering near my face,</span></li><li><span class='clause'>[11] So that&#x27;s when she gave me a little shove,</span></li><li><span class='clause'>[12] and I tumbled into the water.</span></li><li><span class='clause'>[13] When I resurfaced, gasping for air,</span></li><li><span class='clause'>[16] And... my beautiful dress was ruined,</span></li></ol>
+  <h3>Marcu promotion</h3>
+  <p><strong>Highest Marcu scores.</strong> [12] 7 “and I tumbled into the water.”; [13] 6 “When I resurfaced, gasping for air,”; [16] 6 “And... my beautiful dress was ruined,”; [18] 6 “and my cousin just says, &quot;Just about a few inches more,&quot; she says, &quot;and you&#x27;d have landed on the cake.&quot;”; [11] 5 “So that&#x27;s when she gave me a little shove,”; [1] 4 “My best friend pushed me into the pool.”</p><p><strong>Lowest Marcu scores.</strong> [7] 2 “and she tried to save me from being stung.”; [8] 2 “And my aunt had just handed me a glass of champagne,”; [3] 1 “where everyone was dressed to impress.”; [6] 1 “- this was at a fancy hotel garden -”; [9] 1 “and I warned her to be careful.”; [10] 1 “&#x27;Course friends, y&#x27;know, they don&#x27;t always think things through.”</p>
+  <h3>RST tree</h3>
+  <details>
+    <summary>Show indented tree</summary>
+    <div class="tree">[1-18] split_after=12 nucleus=left
+  [1-12] split_after=11 nucleus=right
+    [1-11] split_after=4 nucleus=right
+      [1-4] split_after=3 nucleus=left
+        [1-3] split_after=1 nucleus=left
+          [1] My best friend pushed me into the pool.
+          [2-3] split_after=2 nucleus=left
+            [2] This happened during my cousin&#x27;s wedding reception,
+            [3] where everyone was dressed to impress.
+        [4] And the reason it happened,
+      [5-11] split_after=7 nucleus=right
+        [5-7] split_after=5 nucleus=left
+          [5] she spotted a bee hovering near my face,
+          [6-7] split_after=6 nucleus=right
+            [6] - this was at a fancy hotel garden -
+            [7] and she tried to save me from being stung.
+        [8-11] split_after=9 nucleus=right
+          [8-9] split_after=8 nucleus=left
+            [8] And my aunt had just handed me a glass of champagne,
+            [9] and I warned her to be careful.
+          [10-11] split_after=10 nucleus=right
+            [10] &#x27;Course friends, y&#x27;know, they don&#x27;t always think things through.
+            [11] So that&#x27;s when she gave me a little shove,
+    [12] and I tumbled into the water.
+  [13-18] split_after=15 nucleus=both
+    [13-15] split_after=14 nucleus=left
+      [13-14] split_after=13 nucleus=left
+        [13] When I resurfaced, gasping for air,
+        [14] she just started laughing,
+      [15] and she apologized profusely.
+    [16-18] split_after=17 nucleus=both
+      [16-17] split_after=16 nucleus=left
+        [16] And... my beautiful dress was ruined,
+        [17] and naturally, the first thing to do was to get out and dry off,
+      [18] and my cousin just says, &quot;Just about a few inches more,&quot; she says, &quot;and you&#x27;d have landed on the cake.&quot;</div>
+  </details>
+  <h3>Spot-checks</h3>
+  <div class="scroll"><table>
+    <thead><tr>
+      <th>Kind</th><th>Id</th><th>Span A</th><th>Span B</th>
+      <th>Judgment</th><th>Note</th>
+    </tr></thead>
+    <tbody><tr><td>causal</td><td>5-&gt;7</td><td class='clause'>she spotted a bee hovering near my face,</td><td class='clause'>and she tried to save me from being stung.</td><td><span class="tag ok">plausible</span></td><td>Seeing the bee enables the rescue attempt.</td></tr><tr><td>causal</td><td>11-&gt;12</td><td class='clause'>So that&#x27;s when she gave me a little shove,</td><td class='clause'>and I tumbled into the water.</td><td><span class="tag ok">plausible</span></td><td>Direct physical cause of falling in.</td></tr><tr><td>causal</td><td>12-&gt;16</td><td class='clause'>and I tumbled into the water.</td><td class='clause'>And... my beautiful dress was ruined,</td><td><span class="tag ok">plausible</span></td><td>Falling in the pool ruins the dress.</td></tr><tr><td>causal</td><td>8-&gt;9</td><td class='clause'>And my aunt had just handed me a glass of champagne,</td><td class='clause'>and I warned her to be careful.</td><td><span class="tag ok">plausible</span></td><td>Holding the glass is why the warning is given.</td></tr><tr><td>causal</td><td>13-&gt;14</td><td class='clause'>When I resurfaced, gasping for air,</td><td class='clause'>she just started laughing,</td><td><span class="tag ok">plausible</span></td><td>The friend&#x27;s laugh is a reaction to the resurfacing.</td></tr><tr><td>causal</td><td>1-&gt;5</td><td class='clause'>My best friend pushed me into the pool.</td><td class='clause'>she spotted a bee hovering near my face,</td><td><span class="tag bad">wrong</span></td><td>Opening announcement treated as a cause of a later setup event. The prompt said an opening that announces a later event is not a cause.</td></tr><tr><td>causal</td><td>4-&gt;5</td><td class='clause'>And the reason it happened,</td><td class='clause'>she spotted a bee hovering near my face,</td><td><span class="tag bad">wrong</span></td><td>Meta discourse (&#x27;the reason it happened&#x27;) is not an event that causes the bee sighting.</td></tr><tr><td>causal</td><td>10-&gt;11</td><td class='clause'>&#x27;Course friends, y&#x27;know, they don&#x27;t always think things through.</td><td class='clause'>So that&#x27;s when she gave me a little shove,</td><td><span class="tag doubt">doubtful</span></td><td>Speaker commentary, not a causing event.</td></tr><tr><td>causal</td><td>12-&gt;18</td><td class='clause'>and I tumbled into the water.</td><td class='clause'>and my cousin just says, &quot;Just about a few inches more,&quot; she says, &quot;and you&#x27;d have landed on the cake.&quot;</td><td><span class="tag doubt">doubtful</span></td><td>The fall occasions the joke, but the cousin&#x27;s remark is not a necessary causal outcome of falling.</td></tr><tr><td>causal</td><td>14-&gt;15</td><td class='clause'>she just started laughing,</td><td class='clause'>and she apologized profusely.</td><td><span class="tag doubt">doubtful</span></td><td>Temporal sequence of two reactions; laughing does not cause the apology.</td></tr><tr><td>causal</td><td>1-&gt;12</td><td class='clause'>My best friend pushed me into the pool.</td><td class='clause'>and I tumbled into the water.</td><td><span class="tag doubt">doubtful</span></td><td>Segment 1 restates the later shove/tumble. The chain-edge adder also links consecutive chain nodes, which can create this shortcut.</td></tr><tr><td>causal</td><td>12-&gt;17</td><td class='clause'>and I tumbled into the water.</td><td class='clause'>and naturally, the first thing to do was to get out and dry off,</td><td><span class="tag ok">plausible</span></td><td>Getting wet causes the need to dry off.</td></tr><tr><td>nuclearity</td><td>1-18:18 nucleus=left</td><td class='clause'>LEFT [1-12] push into the pool through tumbling into the water</td><td class='clause'>RIGHT [13-18] resurfacing, reactions, ruined dress, cake joke</td><td><span class="tag ok">plausible</span></td><td>Main event vs aftermath.</td></tr><tr><td>nuclearity</td><td>1-12:12 nucleus=right</td><td class='clause'>LEFT [1-11] opening through the shove</td><td class='clause'>RIGHT [12] and I tumbled into the water.</td><td><span class="tag doubt">doubtful</span></td><td>Promotes one result clause over the whole setup, including the opening statement of the push.</td></tr><tr><td>nuclearity</td><td>6-7:2 nucleus=right</td><td class='clause'>LEFT [6] - this was at a fancy hotel garden -</td><td class='clause'>RIGHT [7] and she tried to save me from being stung.</td><td><span class="tag ok">plausible</span></td><td>Setting as satellite, rescue attempt as nucleus.</td></tr><tr><td>nuclearity</td><td>10-11:2 nucleus=right</td><td class='clause'>LEFT [10] &#x27;Course friends, y&#x27;know, they don&#x27;t always think things through.</td><td class='clause'>RIGHT [11] So that&#x27;s when she gave me a little shove,</td><td><span class="tag ok">plausible</span></td><td>Commentary as satellite, action as nucleus.</td></tr><tr><td>nuclearity</td><td>1-3:3 nucleus=left</td><td class='clause'>LEFT [1] My best friend pushed me into the pool.</td><td class='clause'>RIGHT [2-3] wedding reception, dressed to impress</td><td><span class="tag ok">plausible</span></td><td>Event over setting.</td></tr><tr><td>nuclearity</td><td>2-3:2 nucleus=left</td><td class='clause'>LEFT [2] This happened during my cousin&#x27;s wedding reception,</td><td class='clause'>RIGHT [3] where everyone was dressed to impress.</td><td><span class="tag ok">plausible</span></td><td>Occasion over clothing detail.</td></tr><tr><td>nuclearity</td><td>13-14:2 nucleus=left</td><td class='clause'>LEFT [13] When I resurfaced, gasping for air,</td><td class='clause'>RIGHT [14] she just started laughing,</td><td><span class="tag doubt">doubtful</span></td><td>Both are reactions; a multinuclear pair would also be defensible.</td></tr><tr><td>nuclearity</td><td>16-17:2 nucleus=left</td><td class='clause'>LEFT [16] And... my beautiful dress was ruined,</td><td class='clause'>RIGHT [17] and naturally, the first thing to do was to get out and dry off,</td><td><span class="tag ok">plausible</span></td><td>Outcome over the obvious next action.</td></tr><tr><td>nuclearity</td><td>16-18:3 nucleus=both</td><td class='clause'>LEFT [16-17] dress ruined, get out and dry off</td><td class='clause'>RIGHT [18] cousin&#x27;s cake remark</td><td><span class="tag doubt">doubtful</span></td><td>The cake line is a coda/punchline; treating it as equally nuclear keeps it at the top of Marcu scores.</td></tr><tr><td>nuclearity</td><td>5-7:3 nucleus=left</td><td class='clause'>LEFT [5] she spotted a bee hovering near my face,</td><td class='clause'>RIGHT [6-7] hotel garden, tried to save me from being stung</td><td><span class="tag doubt">doubtful</span></td><td>The rescue attempt is the action; spotting the bee is preparation.</td></tr><tr><td>nuclearity</td><td>1-4:4 nucleus=left</td><td class='clause'>LEFT [1-3] push, wedding, dressed to impress</td><td class='clause'>RIGHT [4] And the reason it happened,</td><td><span class="tag ok">plausible</span></td><td>Event span over a discourse hinge.</td></tr><tr><td>nuclearity</td><td>8-9:2 nucleus=left</td><td class='clause'>LEFT [8] And my aunt had just handed me a glass of champagne,</td><td class='clause'>RIGHT [9] and I warned her to be careful.</td><td><span class="tag ok">plausible</span></td><td>The champagne is the setup for the later accident; the warning is a side remark. Either nucleus is arguable, left is acceptable.</td></tr></tbody>
+  </table></div>
+
+  <h2>panic</h2>
+  <p class="muted">
+    56 clauses, 109 causal edges after chain fill-in,
+    mean degree 3.89, isolated 0.000,
+    chain 14 / 56,
+    tree depth 9, multinuclear splits 0.418.
+    Dropped later-to-earlier edges: 11→9, 25→23.
+  </p>
+  <h3>High-degree causal segments</h3>
+  <div class="scroll"><table>
+    <thead><tr>
+      <th class="num">Id</th><th class="num">Degree</th><th>Clause</th>
+      <th>Causes</th><th>Effects</th>
+    </tr></thead>
+    <tbody><tr><td class='num'>14</td><td class='num'>12</td><td class='clause'>I started to feel a strange tightness</td><td>[8] I had been feeling a bit strange; [9] a bit lightheaded; [11] not having eaten yet that day; [12] But then, as I was walking around the warehouse; [13] returning items to their proper places</td><td>[15] and pressure in my chest; [16] I stopped what I was doing; [17] leaned against a nearby wall for a bit; [18] the pressure only got stronger; [21] I could feel sweat dripping down my forehead; [25] I was really scared; [49] It turned out I had been having a panic attack</td></tr><tr><td class='num'>49</td><td class='num'>9</td><td class='clause'>It turned out I had been having a panic attack</td><td>[14] I started to feel a strange tightness; [15] and pressure in my chest; [18] the pressure only got stronger; [19] I could feel my heart pounding in my chest; [24] I just couldn&#x27;t catch my breath; [25] I was really scared; [47] the pressure in my chest slowly eased up</td><td>[52] It was never a fun experience; [54] it taught me to check in with myself</td></tr><tr><td class='num'>1</td><td class='num'>8</td><td class='clause'>Well, I was at work one day</td><td>—</td><td>[2] I was doing my usual job; [3] working on the warehouse floor; [4] stocking boxes; [5] organizing merchandise; [6] I had been working for a few hours; [7] it was getting late; [8] I had been feeling a bit strange; [12] But then, as I was walking around the warehouse</td></tr><tr><td class='num'>18</td><td class='num'>8</td><td class='clause'>the pressure only got stronger</td><td>[14] I started to feel a strange tightness; [15] and pressure in my chest; [17] leaned against a nearby wall for a bit</td><td>[19] I could feel my heart pounding in my chest; [20] Next thing I know, I started seeing spots; [21] I could feel sweat dripping down my forehead; [25] I was really scared; [49] It turned out I had been having a panic attack</td></tr><tr><td class='num'>6</td><td class='num'>7</td><td class='clause'>I had been working for a few hours</td><td>[1] Well, I was at work one day; [2] I was doing my usual job; [3] working on the warehouse floor; [4] stocking boxes; [5] organizing merchandise</td><td>[7] it was getting late; [8] I had been feeling a bit strange</td></tr><tr><td class='num'>15</td><td class='num'>7</td><td class='clause'>and pressure in my chest</td><td>[14] I started to feel a strange tightness</td><td>[16] I stopped what I was doing; [17] leaned against a nearby wall for a bit; [18] the pressure only got stronger; [21] I could feel sweat dripping down my forehead; [25] I was really scared; [49] It turned out I had been having a panic attack</td></tr><tr><td class='num'>38</td><td class='num'>7</td><td class='clause'>luckily the manager got to me in time</td><td>[35] The manager started walking towards me; [37] I started to drop to the ground</td><td>[39] caught me just before my legs gave out; [40] He took me to the staff room; [50] I escaped from the situation; [51] the help of the quick action of the manager; [53] it really could have been much worse</td></tr><tr><td class='num'>40</td><td class='num'>7</td><td class='clause'>He took me to the staff room</td><td>[38] luckily the manager got to me in time; [39] caught me just before my legs gave out</td><td>[41] sat me down in a chair; [45] told me to rest for a bit; [46] After a few minutes; [50] I escaped from the situation; [51] the help of the quick action of the manager</td></tr><tr><td class='num'>19</td><td class='num'>6</td><td class='clause'>I could feel my heart pounding in my chest</td><td>[18] the pressure only got stronger</td><td>[20] Next thing I know, I started seeing spots; [21] I could feel sweat dripping down my forehead; [23] I tried to take some deep breaths; [36] I could feel my world going dark; [49] It turned out I had been having a panic attack</td></tr><tr><td class='num'>25</td><td class='num'>6</td><td class='clause'>I was really scared</td><td>[14] I started to feel a strange tightness; [15] and pressure in my chest; [18] the pressure only got stronger; [24] I just couldn&#x27;t catch my breath</td><td>[26] didn&#x27;t know what to do.; [49] It turned out I had been having a panic attack</td></tr></tbody>
+  </table></div>
+  <h3>Causal chain</h3>
+  <ol><li><span class='clause'>[1] Well, I was at work one day</span></li><li><span class='clause'>[8] I had been feeling a bit strange</span></li><li><span class='clause'>[14] I started to feel a strange tightness</span></li><li><span class='clause'>[18] the pressure only got stronger</span></li><li><span class='clause'>[20] Next thing I know, I started seeing spots</span></li><li><span class='clause'>[27] Suddenly I heard a voice coming from across the warehouse.</span></li><li><span class='clause'>[29] who had seen me</span></li><li><span class='clause'>[35] The manager started walking towards me</span></li><li><span class='clause'>[37] I started to drop to the ground</span></li><li><span class='clause'>[38] luckily the manager got to me in time</span></li><li><span class='clause'>[40] He took me to the staff room</span></li><li><span class='clause'>[46] After a few minutes</span></li><li><span class='clause'>[47] the pressure in my chest slowly eased up</span></li><li><span class='clause'>[49] It turned out I had been having a panic attack</span></li></ol>
+  <h3>Marcu promotion</h3>
+  <p><strong>Highest Marcu scores.</strong> [18] 9 “the pressure only got stronger”; [19] 9 “I could feel my heart pounding in my chest”; [24] 9 “I just couldn&#x27;t catch my breath”; [40] 9 “He took me to the staff room”; [41] 9 “sat me down in a chair”; [42] 9 “He asked me questions about what was wrong”</p><p><strong>Lowest Marcu scores.</strong> [21] 2 “I could feel sweat dripping down my forehead”; [22] 2 “my arms”; [29] 2 “who had seen me”; [46] 2 “After a few minutes”; [51] 2 “the help of the quick action of the manager”; [28] 1 “It was the manager”</p>
+  <h3>RST tree</h3>
+  <details>
+    <summary>Show indented tree</summary>
+    <div class="tree">[1-56] split_after=26 nucleus=both
+  [1-26] split_after=11 nucleus=right
+    [1-11] split_after=7 nucleus=right
+      [1-7] split_after=5 nucleus=left
+        [1-5] split_after=2 nucleus=right
+          [1-2] split_after=1 nucleus=right
+            [1] Well, I was at work one day
+            [2] I was doing my usual job
+          [3-5] split_after=4 nucleus=both
+            [3-4] split_after=3 nucleus=both
+              [3] working on the warehouse floor
+              [4] stocking boxes
+            [5] organizing merchandise
+        [6-7] split_after=6 nucleus=both
+          [6] I had been working for a few hours
+          [7] it was getting late
+      [8-11] split_after=9 nucleus=right
+        [8-9] split_after=8 nucleus=both
+          [8] I had been feeling a bit strange
+          [9] a bit lightheaded
+        [10-11] split_after=10 nucleus=right
+          [10] but chalked it up to hunger
+          [11] not having eaten yet that day
+    [12-26] split_after=19 nucleus=both
+      [12-19] split_after=15 nucleus=right
+        [12-15] split_after=13 nucleus=right
+          [12-13] split_after=12 nucleus=left
+            [12] But then, as I was walking around the warehouse
+            [13] returning items to their proper places
+          [14-15] split_after=14 nucleus=both
+            [14] I started to feel a strange tightness
+            [15] and pressure in my chest
+        [16-19] split_after=17 nucleus=right
+          [16-17] split_after=16 nucleus=left
+            [16] I stopped what I was doing
+            [17] leaned against a nearby wall for a bit
+          [18-19] split_after=18 nucleus=both
+            [18] the pressure only got stronger
+            [19] I could feel my heart pounding in my chest
+      [20-26] split_after=24 nucleus=left
+        [20-24] split_after=23 nucleus=right
+          [20-23] split_after=20 nucleus=left
+            [20] Next thing I know, I started seeing spots
+            [21-23] split_after=22 nucleus=right
+              [21-22] split_after=21 nucleus=both
+                [21] I could feel sweat dripping down my forehead
+                [22] my arms
+              [23] I tried to take some deep breaths
+          [24] I just couldn&#x27;t catch my breath
+        [25-26] split_after=25 nucleus=left
+          [25] I was really scared
+          [26] didn&#x27;t know what to do.
+  [27-56] split_after=39 nucleus=right
+    [27-39] split_after=34 nucleus=right
+      [27-34] split_after=32 nucleus=left
+        [27-32] split_after=30 nucleus=left
+          [27-30] split_after=29 nucleus=right
+            [27-29] split_after=28 nucleus=left
+              [27-28] split_after=27 nucleus=left
+                [27] Suddenly I heard a voice coming from across the warehouse.
+                [28] It was the manager
+              [29] who had seen me
+            [30] called out to me
+          [31-32] split_after=31 nucleus=both
+            [31] it seems someone had noticed me
+            [32] was checking to see if I was alright
+        [33-34] split_after=33 nucleus=left
+          [33] I tried to yell back that something was wrong
+          [34] I couldn&#x27;t find my voice.
+      [35-39] split_after=37 nucleus=right
+        [35-37] split_after=36 nucleus=both
+          [35-36] split_after=35 nucleus=both
+            [35] The manager started walking towards me
+            [36] I could feel my world going dark
+          [37] I started to drop to the ground
+        [38-39] split_after=38 nucleus=both
+          [38] luckily the manager got to me in time
+          [39] caught me just before my legs gave out
+    [40-56] split_after=51 nucleus=both
+      [40-51] split_after=45 nucleus=both
+        [40-45] split_after=41 nucleus=both
+          [40-41] split_after=40 nucleus=both
+            [40] He took me to the staff room
+            [41] sat me down in a chair
+          [42-45] split_after=43 nucleus=both
+            [42-43] split_after=42 nucleus=both
+              [42] He asked me questions about what was wrong
+              [43] what happened
+            [44-45] split_after=44 nucleus=both
+              [44] He got me a glass of cold water
+              [45] told me to rest for a bit
+        [46-51] split_after=48 nucleus=both
+          [46-48] split_after=47 nucleus=both
+            [46-47] split_after=46 nucleus=right
+              [46] After a few minutes
+              [47] the pressure in my chest slowly eased up
+            [48] I started to feel better
+          [49-51] split_after=49 nucleus=left
+            [49] It turned out I had been having a panic attack
+            [50-51] split_after=50 nucleus=left
+              [50] I escaped from the situation
+              [51] the help of the quick action of the manager
+      [52-56] split_after=53 nucleus=right
+        [52-53] split_after=52 nucleus=right
+          [52] It was never a fun experience
+          [53] it really could have been much worse
+        [54-56] split_after=54 nucleus=left
+          [54] it taught me to check in with myself
+          [55-56] split_after=55 nucleus=both
+            [55] make sure to properly rest
+            [56] eat to avoid further episodes</div>
+  </details>
+  <h3>Spot-checks</h3>
+  <div class="scroll"><table>
+    <thead><tr>
+      <th>Kind</th><th>Id</th><th>Span A</th><th>Span B</th>
+      <th>Judgment</th><th>Note</th>
+    </tr></thead>
+    <tbody><tr><td>causal</td><td>18-&gt;19</td><td class='clause'>the pressure only got stronger</td><td class='clause'>I could feel my heart pounding in my chest</td><td><span class="tag ok">plausible</span></td><td>Escalating symptoms in the attack.</td></tr><tr><td>causal</td><td>37-&gt;38</td><td class='clause'>I started to drop to the ground</td><td class='clause'>luckily the manager got to me in time</td><td><span class="tag ok">plausible</span></td><td>Collapsing creates the need for the catch.</td></tr><tr><td>causal</td><td>38-&gt;40</td><td class='clause'>luckily the manager got to me in time</td><td class='clause'>He took me to the staff room</td><td><span class="tag ok">plausible</span></td><td>Rescue enables taking the narrator to the staff room.</td></tr><tr><td>causal</td><td>49-&gt;54</td><td class='clause'>It turned out I had been having a panic attack</td><td class='clause'>it taught me to check in with myself</td><td><span class="tag ok">plausible</span></td><td>The diagnosis is what the narrator learned from.</td></tr><tr><td>causal</td><td>14-&gt;49</td><td class='clause'>I started to feel a strange tightness</td><td class='clause'>It turned out I had been having a panic attack</td><td><span class="tag ok">plausible</span></td><td>The tightness is part of the attack that is later named.</td></tr><tr><td>causal</td><td>1-&gt;8</td><td class='clause'>Well, I was at work one day</td><td class='clause'>I had been feeling a bit strange</td><td><span class="tag bad">wrong</span></td><td>Being at work is setting, not a cause of feeling strange. Segment 1 is also linked to many later work actions.</td></tr><tr><td>causal</td><td>12-&gt;14</td><td class='clause'>But then, as I was walking around the warehouse</td><td class='clause'>I started to feel a strange tightness</td><td><span class="tag doubt">doubtful</span></td><td>Circumstance/time, not a cause of the tightness.</td></tr><tr><td>causal</td><td>17-&gt;18</td><td class='clause'>leaned against a nearby wall for a bit</td><td class='clause'>the pressure only got stronger</td><td><span class="tag bad">wrong</span></td><td>Leaning is a response to the pressure; it does not make the pressure stronger.</td></tr><tr><td>causal</td><td>20-&gt;27</td><td class='clause'>Next thing I know, I started seeing spots</td><td class='clause'>Suddenly I heard a voice coming from across the warehouse.</td><td><span class="tag bad">wrong</span></td><td>Temporal succession. Seeing spots does not cause the manager to call out. This edge is added because both nodes sit on the causal chain.</td></tr><tr><td>causal</td><td>35-&gt;37</td><td class='clause'>The manager started walking towards me</td><td class='clause'>I started to drop to the ground</td><td><span class="tag bad">wrong</span></td><td>The manager approaching does not cause the collapse.</td></tr><tr><td>causal</td><td>47-&gt;49</td><td class='clause'>the pressure in my chest slowly eased up</td><td class='clause'>It turned out I had been having a panic attack</td><td><span class="tag bad">wrong</span></td><td>Recovery does not cause the diagnosis; the diagnosis explains the earlier attack.</td></tr><tr><td>causal</td><td>11-&gt;14</td><td class='clause'>not having eaten yet that day</td><td class='clause'>I started to feel a strange tightness</td><td><span class="tag doubt">doubtful</span></td><td>The narrator first blamed hunger, but the story later identifies a panic attack.</td></tr><tr><td>nuclearity</td><td>1-56:56 nucleus=both</td><td class='clause'>LEFT [1-26] work setup and the attack</td><td class='clause'>RIGHT [27-56] manager, rescue, diagnosis, lesson</td><td><span class="tag ok">plausible</span></td><td>Two main halves of the story.</td></tr><tr><td>nuclearity</td><td>1-26:26 nucleus=right</td><td class='clause'>LEFT [1-11] work and early unease</td><td class='clause'>RIGHT [12-26] tightness through fear</td><td><span class="tag ok">plausible</span></td><td>Attack over setup.</td></tr><tr><td>nuclearity</td><td>6-7:2 nucleus=both</td><td class='clause'>LEFT [6] I had been working for a few hours</td><td class='clause'>RIGHT [7] it was getting late</td><td><span class="tag ok">plausible</span></td><td>Two setting details of similar weight.</td></tr><tr><td>nuclearity</td><td>27-28:2 nucleus=left</td><td class='clause'>LEFT [27] Suddenly I heard a voice coming from across the warehouse.</td><td class='clause'>RIGHT [28] It was the manager</td><td><span class="tag ok">plausible</span></td><td>The new event over the identification. Marcu still leaves [27] near the bottom because later promotions skip it.</td></tr><tr><td>nuclearity</td><td>46-47:2 nucleus=right</td><td class='clause'>LEFT [46] After a few minutes</td><td class='clause'>RIGHT [47] the pressure in my chest slowly eased up</td><td><span class="tag ok">plausible</span></td><td>Time phrase as satellite.</td></tr><tr><td>nuclearity</td><td>8-11:4 nucleus=right</td><td class='clause'>LEFT [8-9] feeling strange, lightheaded</td><td class='clause'>RIGHT [10-11] chalked it up to hunger, not eaten</td><td><span class="tag doubt">doubtful</span></td><td>The mistaken hunger explanation is promoted over the first symptoms.</td></tr><tr><td>nuclearity</td><td>1-11:11 nucleus=right</td><td class='clause'>LEFT [1-7] at work, usual job, getting late</td><td class='clause'>RIGHT [8-11] feeling strange through hunger explanation</td><td><span class="tag doubt">doubtful</span></td><td>Acceptable as setup vs first symptoms, but the later promotion of [11] &#x27;not having eaten yet that day&#x27; is a weak nucleus for the whole opening.</td></tr><tr><td>nuclearity</td><td>27-39:39 nucleus=right</td><td class='clause'>LEFT [27-34] hearing the manager, trying to yell</td><td class='clause'>RIGHT [35-39] manager walks over and catches the narrator</td><td><span class="tag ok">plausible</span></td><td>The catch is the rescue event.</td></tr><tr><td>nuclearity</td><td>35-37:3 nucleus=both</td><td class='clause'>LEFT [35-36] manager walking, world going dark</td><td class='clause'>RIGHT [37] I started to drop to the ground</td><td><span class="tag doubt">doubtful</span></td><td>Dropping is the central event of this span; multinuclear keeps walking and darkness equally promoted.</td></tr><tr><td>nuclearity</td><td>20-26:26 nucleus=left</td><td class='clause'>LEFT [20-24] spots, sweat, cannot catch breath</td><td class='clause'>RIGHT [25-26] scared, didn&#x27;t know what to do</td><td><span class="tag ok">plausible</span></td><td>Symptoms over the fear reaction.</td></tr><tr><td>nuclearity</td><td>52-53:2 nucleus=right</td><td class='clause'>LEFT [52] It was never a fun experience</td><td class='clause'>RIGHT [53] it really could have been much worse</td><td><span class="tag doubt">doubtful</span></td><td>Two evaluations; multinuclear would be more natural.</td></tr><tr><td>nuclearity</td><td>1-2:2 nucleus=right</td><td class='clause'>LEFT [1] Well, I was at work one day</td><td class='clause'>RIGHT [2] I was doing my usual job</td><td><span class="tag doubt">doubtful</span></td><td>Both are setting. Marking &#x27;usual job&#x27; as nucleus is arbitrary.</td></tr></tbody>
+  </table></div>
+
+  <h2>bear</h2>
+  <p class="muted">
+    122 clauses, 176 causal edges after chain fill-in,
+    mean degree 2.89, isolated 0.016,
+    chain 19 / 122,
+    tree depth 13, multinuclear splits 0.223.
+    Dropped later-to-earlier edges: 6→5, 9→6, 10→6, 35→34, 36→34, 95→94, 109→108.
+  </p>
+  <h3>High-degree causal segments</h3>
+  <div class="scroll"><table>
+    <thead><tr>
+      <th class="num">Id</th><th class="num">Degree</th><th>Clause</th>
+      <th>Causes</th><th>Effects</th>
+    </tr></thead>
+    <tbody><tr><td class='num'>11</td><td class='num'>9</td><td class='clause'>and we became quite good friends.</td><td>[1] This is a story about three of my friends; [5] we became friends after we all...; [6] went to school at the same place.; [10] we found that the four of us were all now attending the same school,</td><td>[14] So being big macho men that we all were,; [25] we did this for several years,; [26] they were always coming out to the farm,; [27] and hunting.; [29] one of them got the idea they&#x27;d like to go bear hunting up in Canada.</td></tr><tr><td class='num'>25</td><td class='num'>8</td><td class='clause'>we did this for several years,</td><td>[11] and we became quite good friends.; [16] and they&#x27;d come out,; [18] Then we&#x27;d go rabbit hunting and squirrel hunting and things of that nature.; [24] Things went on,</td><td>[26] they were always coming out to the farm,; [27] and hunting.; [28] After we&#x27;d been acquainted for several years,; [29] one of them got the idea they&#x27;d like to go bear hunting up in Canada.</td></tr><tr><td class='num'>29</td><td class='num'>8</td><td class='clause'>one of them got the idea they&#x27;d like to go bear hunting up in Canada.</td><td>[11] and we became quite good friends.; [24] Things went on,; [25] we did this for several years,; [28] After we&#x27;d been acquainted for several years,</td><td>[30] Now that didn&#x27;t really appeal to me,; [31] but I&#x27;d always been one of the group,; [32] and I couldn&#x27;t find any real reason not to go,; [33] so I left them talk me into it,</td></tr><tr><td class='num'>58</td><td class='num'>7</td><td class='clause'>We sat around there for three or four days,</td><td>[57] those guys weren&#x27;t any more hot about going out in those woods and looking for a bear than I was.</td><td>[59] played cards,; [60] and ate,; [61] and slept,; [62] and we just couldn&#x27;t ...; [67] Well after we&#x27;d been there for three or four days,; [68] we got to talking it over,</td></tr><tr><td class='num'>76</td><td class='num'>7</td><td class='clause'>so we all decided that we&#x27;d cut the cards.</td><td>[70] if we don&#x27;t go out and hunt some bear ...; [75] Soo ... no one wanted to go out,</td><td>[77] Whoever got the high card ... would go out and get a bear,; [78] and the rest of them would skin him butcher him and pack him back down,; [79] so we could take him home with us.; [80] So you know who YOU KNOW WHO got the high card,; [81] the guy that didn&#x27;t even want to be there in the first place.</td></tr><tr><td class='num'>90</td><td class='num'>7</td><td class='clause'>and there was the biggest old bear I&#x27;d ever seen in my life,</td><td>[84] and I go out bear hunting.; [89] and I turned around,</td><td>[91] I&#x27;d never even seen a PICTURE of one THAT big.; [92] I whipped up the gun,; [94] and nothing happened.; [97] he just had no desires to have me in his territory,; [98] and he made for me.</td></tr><tr><td class='num'>98</td><td class='num'>7</td><td class='clause'>and he made for me.</td><td>[90] and there was the biggest old bear I&#x27;d ever seen in my life,; [94] and nothing happened.; [96] Well he had ...; [97] he just had no desires to have me in his territory,</td><td>[99] Well there was nothing for me to do but run,; [101] I ran as hard as I could go,; [109] and that old bear right on my tail,</td></tr><tr><td class='num'>101</td><td class='num'>7</td><td class='clause'>I ran as hard as I could go,</td><td>[98] and he made for me.; [99] Well there was nothing for me to do but run,; [100] and I turned around,</td><td>[102] and I thought I used to be pretty fast,; [103] but that old bear,; [104] man he was gaining,; [106] And when I got within sight of that cabin</td></tr><tr><td class='num'>33</td><td class='num'>6</td><td class='clause'>so I left them talk me into it,</td><td>[29] one of them got the idea they&#x27;d like to go bear hunting up in Canada.; [30] Now that didn&#x27;t really appeal to me,; [31] but I&#x27;d always been one of the group,; [32] and I couldn&#x27;t find any real reason not to go,</td><td>[39] I left them talk me into it.; [40] So we took an airplane out of Fort Wayne,</td></tr><tr><td class='num'>84</td><td class='num'>6</td><td class='clause'>and I go out bear hunting.</td><td>[77] Whoever got the high card ... would go out and get a bear,; [80] So you know who YOU KNOW WHO got the high card,; [83] So ... I took the old gun,</td><td>[85] I didn&#x27;t like this at all.; [86] I&#x27;m walking out there in the woods for hours it seems like,; [90] and there was the biggest old bear I&#x27;d ever seen in my life,</td></tr></tbody>
+  </table></div>
+  <h3>Causal chain</h3>
+  <ol><li><span class='clause'>[1] This is a story about three of my friends</span></li><li><span class='clause'>[11] and we became quite good friends.</span></li><li><span class='clause'>[29] one of them got the idea they&#x27;d like to go bear hunting up in Canada.</span></li><li><span class='clause'>[33] so I left them talk me into it,</span></li><li><span class='clause'>[40] So we took an airplane out of Fort Wayne,</span></li><li><span class='clause'>[57] those guys weren&#x27;t any more hot about going out in those woods and looking for a bear than I was.</span></li><li><span class='clause'>[70] if we don&#x27;t go out and hunt some bear ...</span></li><li><span class='clause'>[76] so we all decided that we&#x27;d cut the cards.</span></li><li><span class='clause'>[80] So you know who YOU KNOW WHO got the high card,</span></li><li><span class='clause'>[84] and I go out bear hunting.</span></li><li><span class='clause'>[90] and there was the biggest old bear I&#x27;d ever seen in my life,</span></li><li><span class='clause'>[94] and nothing happened.</span></li><li><span class='clause'>[98] and he made for me.</span></li><li><span class='clause'>[101] I ran as hard as I could go,</span></li><li><span class='clause'>[106] And when I got within sight of that cabin</span></li><li><span class='clause'>[110] and they opened the door,</span></li><li><span class='clause'>[113] and that old bear went right on in.</span></li><li><span class='clause'>[116] and said “THERE HE IS FELLOWS,</span></li><li><span class='clause'>[122] they haven&#x27;t asked me to go hunting one time since that day.</span></li></ol>
+  <h3>Marcu promotion</h3>
+  <p><strong>Highest Marcu scores.</strong> [101] 13 “I ran as hard as I could go,”; [107] 13 “I started yelling “OPEN THE DOOR, OPEN THE DOOR!””; [108] 13 “Man I was whipping down there just as hard as I could go,”; [109] 13 “and that old bear right on my tail,”; [112] 13 “I made a quick turn to the left,”; [113] 13 “and that old bear went right on in.”</p><p><strong>Lowest Marcu scores.</strong> [86] 2 “I&#x27;m walking out there in the woods for hours it seems like,”; [100] 2 “and I turned around,”; [102] 2 “and I thought I used to be pretty fast,”; [85] 1 “I didn&#x27;t like this at all.”; [103] 1 “but that old bear,”; [106] 1 “And when I got within sight of that cabin”</p>
+  <h3>RST tree</h3>
+  <details>
+    <summary>Show indented tree</summary>
+    <div class="tree">[1-122] split_after=39 nucleus=right
+  [1-39] split_after=11 nucleus=right
+    [1-11] split_after=5 nucleus=right
+      [1-5] split_after=3 nucleus=right
+        [1-3] split_after=2 nucleus=left
+          [1-2] split_after=1 nucleus=left
+            [1] This is a story about three of my friends
+            [2] that I met in 1949
+          [3] when I started college.
+        [4-5] split_after=4 nucleus=right
+          [4] Actually I met them before that,
+          [5] we became friends after we all...
+      [6-11] split_after=8 nucleus=right
+        [6-8] split_after=6 nucleus=left
+          [6] went to school at the same place.
+          [7-8] split_after=7 nucleus=right
+            [7] Previous to that during high school we&#x27;d all been high school athletes at different schools,
+            [8] and so we were acquainted.
+        [9-11] split_after=10 nucleus=right
+          [9-10] split_after=9 nucleus=right
+            [9] But then after graduation when we all enrolled in school,
+            [10] we found that the four of us were all now attending the same school,
+          [11] and we became quite good friends.
+    [12-39] split_after=27 nucleus=right
+      [12-27] split_after=13 nucleus=right
+        [12-13] split_after=12 nucleus=both
+          [12] I was the kid from the farm,
+          [13] the other three guys all lived in the city.
+        [14-27] split_after=18 nucleus=both
+          [14-18] split_after=17 nucleus=left
+            [14-17] split_after=14 nucleus=right
+              [14] So being big macho men that we all were,
+              [15-17] split_after=15 nucleus=left
+                [15] they used to like to come out to the farm and hunt,
+                [16-17] split_after=16 nucleus=right
+                  [16] and they&#x27;d come out,
+                  [17] and help me do chores and things like that.
+            [18] Then we&#x27;d go rabbit hunting and squirrel hunting and things of that nature.
+          [19-27] split_after=23 nucleus=right
+            [19-23] split_after=21 nucleus=right
+              [19-21] split_after=19 nucleus=left
+                [19] I never really enjoyed hunting.
+                [20-21] split_after=20 nucleus=right
+                  [20] Uh ... being born and raised on the farm I was used to the outdoors,
+                  [21] wasn&#x27;t all that exciting to me.
+              [22-23] split_after=22 nucleus=both
+                [22] But these guys got a big kick out of it,
+                [23] so I&#x27;d go along just to be one of the group.
+            [24-27] split_after=25 nucleus=both
+              [24-25] split_after=24 nucleus=right
+                [24] Things went on,
+                [25] we did this for several years,
+              [26-27] split_after=26 nucleus=both
+                [26] they were always coming out to the farm,
+                [27] and hunting.
+      [28-39] split_after=29 nucleus=both
+        [28-29] split_after=28 nucleus=right
+          [28] After we&#x27;d been acquainted for several years,
+          [29] one of them got the idea they&#x27;d like to go bear hunting up in Canada.
+        [30-39] split_after=38 nucleus=right
+          [30-38] split_after=33 nucleus=left
+            [30-33] split_after=32 nucleus=right
+              [30-32] split_after=31 nucleus=right
+                [30-31] split_after=30 nucleus=left
+                  [30] Now that didn&#x27;t really appeal to me,
+                  [31] but I&#x27;d always been one of the group,
+                [32] and I couldn&#x27;t find any real reason not to go,
+              [33] so I left them talk me into it,
+            [34-38] split_after=36 nucleus=left
+              [34-36] split_after=34 nucleus=right
+                [34] wasn&#x27;t too hepped up on this at all.
+                [35-36] split_after=35 nucleus=right
+                  [35] I don&#x27;t care anything really much about hunting period,
+                  [36] let alone bear hunting.
+              [37-38] split_after=37 nucleus=left
+                [37] Be about my luck the bear would wind up hunting me.
+                [38] But as I said,
+          [39] I left them talk me into it.
+  [40-122] split_after=66 nucleus=right
+    [40-66] split_after=55 nucleus=right
+      [40-55] split_after=48 nucleus=right
+        [40-48] split_after=45 nucleus=both
+          [40-45] split_after=42 nucleus=both
+            [40-42] split_after=41 nucleus=right
+              [40-41] split_after=40 nucleus=both
+                [40] So we took an airplane out of Fort Wayne,
+                [41] and we flew way up into Canada some place,
+              [42] and we landed on a lake,
+            [43-45] split_after=44 nucleus=right
+              [43-44] split_after=43 nucleus=both
+                [43] and then we rented canoes,
+                [44] and paddled for another ... day and a half it seemed to me,
+              [45] &#x27;till we got way up in the north woods.
+          [46-48] split_after=47 nucleus=right
+            [46-47] split_after=46 nucleus=both
+              [46] Then after we ... went as far as we could in the canoes,
+              [47] then we had to backpack for another ... five hundred miles I thought,
+            [48] &#x27;till we got to this cabin that they had rented way up there in the north woods.
+        [49-55] split_after=52 nucleus=left
+          [49-52] split_after=50 nucleus=right
+            [49-50] split_after=49 nucleus=right
+              [49] And after I got there,
+              [50] I was even more apprehensive than I had been even before we started,
+            [51-52] split_after=51 nucleus=right
+              [51] &#x27;cause I didn&#x27;t really need any part of that.
+              [52] That was pretty spooky looking territory, let me tell you.
+          [53-55] split_after=54 nucleus=left
+            [53-54] split_after=53 nucleus=right
+              [53] So we got up there,
+              [54] and got set up in the cabin,
+            [55] and ... got our groceries stored and everything.
+      [56-66] split_after=57 nucleus=right
+        [56-57] split_after=56 nucleus=right
+          [56] And after we got to discussing it
+          [57] those guys weren&#x27;t any more hot about going out in those woods and looking for a bear than I was.
+        [58-66] split_after=64 nucleus=left
+          [58-64] split_after=61 nucleus=right
+            [58-61] split_after=59 nucleus=both
+              [58-59] split_after=58 nucleus=both
+                [58] We sat around there for three or four days,
+                [59] played cards,
+              [60-61] split_after=60 nucleus=both
+                [60] and ate,
+                [61] and slept,
+            [62-64] split_after=63 nucleus=left
+              [62-63] split_after=62 nucleus=right
+                [62] and we just couldn&#x27;t ...
+                [63] no one was in the mood to go out and hunt bear
+              [64] &#x27;cause that&#x27;s just a plain old spooky looking place.
+          [65-66] split_after=65 nucleus=both
+            [65] We never ventured outside at night,
+            [66] we stayed right there in the old cabin.
+    [67-122] split_after=84 nucleus=right
+      [67-84] split_after=81 nucleus=right
+        [67-81] split_after=74 nucleus=right
+          [67-74] split_after=68 nucleus=right
+            [67-68] split_after=67 nucleus=right
+              [67] Well after we&#x27;d been there for three or four days,
+              [68] we got to talking it over,
+            [69-74] split_after=71 nucleus=both
+              [69-71] split_after=70 nucleus=right
+                [69-70] split_after=69 nucleus=right
+                  [69] and somebody said “Hey,
+                  [70] if we don&#x27;t go out and hunt some bear ...
+                [71] we&#x27;ve got to find a bear to take back home with us,
+              [72-74] split_after=72 nucleus=right
+                [72] or we&#x27;re really going to get a bad time from the rest of the people,
+                [73-74] split_after=73 nucleus=right
+                  [73] &#x27;cause too many people know we&#x27;d gone bear hunting,
+                  [74] and if we come home skunked with no bear they&#x27;re really going to give us a bad time.”
+          [75-81] split_after=80 nucleus=left
+            [75-80] split_after=79 nucleus=left
+              [75-79] split_after=76 nucleus=right
+                [75-76] split_after=75 nucleus=right
+                  [75] Soo ... no one wanted to go out,
+                  [76] so we all decided that we&#x27;d cut the cards.
+                [77-79] split_after=78 nucleus=right
+                  [77-78] split_after=77 nucleus=left
+                    [77] Whoever got the high card ... would go out and get a bear,
+                    [78] and the rest of them would skin him butcher him and pack him back down,
+                  [79] so we could take him home with us.
+              [80] So you know who YOU KNOW WHO got the high card,
+            [81] the guy that didn&#x27;t even want to be there in the first place.
+        [82-84] split_after=82 nucleus=right
+          [82] But I had agreed to play the game ...
+          [83-84] split_after=83 nucleus=right
+            [83] So ... I took the old gun,
+            [84] and I go out bear hunting.
+      [85-122] split_after=118 nucleus=left
+        [85-118] split_after=98 nucleus=right
+          [85-98] split_after=95 nucleus=right
+            [85-95] split_after=91 nucleus=right
+              [85-91] split_after=89 nucleus=right
+                [85-89] split_after=88 nucleus=right
+                  [85-88] split_after=87 nucleus=right
+                    [85-87] split_after=86 nucleus=right
+                      [85-86] split_after=85 nucleus=right
+                        [85] I didn&#x27;t like this at all.
+                        [86] I&#x27;m walking out there in the woods for hours it seems like,
+                      [87] and I just wasn&#x27;t seeing any bears or anything,
+                    [88] and finally I heard a noise,
+                  [89] and I turned around,
+                [90-91] split_after=90 nucleus=left
+                  [90] and there was the biggest old bear I&#x27;d ever seen in my life,
+                  [91] I&#x27;d never even seen a PICTURE of one THAT big.
+              [92-95] split_after=94 nucleus=right
+                [92-94] split_after=93 nucleus=right
+                  [92-93] split_after=92 nucleus=both
+                    [92] I whipped up the gun,
+                    [93] and pulled the trigger,
+                  [94] and nothing happened.
+                [95] I&#x27;d forgot to LOAD that turkey.
+            [96-98] split_after=97 nucleus=right
+              [96-97] split_after=96 nucleus=right
+                [96] Well he had ...
+                [97] he just had no desires to have me in his territory,
+              [98] and he made for me.
+          [99-118] split_after=113 nucleus=both
+            [99-113] split_after=111 nucleus=both
+              [99-111] split_after=105 nucleus=both
+                [99-105] split_after=101 nucleus=left
+                  [99-101] split_after=100 nucleus=right
+                    [99-100] split_after=99 nucleus=left
+                      [99] Well there was nothing for me to do but run,
+                      [100] and I turned around,
+                    [101] I ran as hard as I could go,
+                  [102-105] split_after=104 nucleus=right
+                    [102-104] split_after=102 nucleus=right
+                      [102] and I thought I used to be pretty fast,
+                      [103-104] split_after=103 nucleus=right
+                        [103] but that old bear,
+                        [104] man he was gaining,
+                    [105] he was just right on my heels ...
+                [106-111] split_after=110 nucleus=left
+                  [106-110] split_after=109 nucleus=left
+                    [106-109] split_after=107 nucleus=both
+                      [106-107] split_after=106 nucleus=right
+                        [106] And when I got within sight of that cabin
+                        [107] I started yelling “OPEN THE DOOR, OPEN THE DOOR!”
+                      [108-109] split_after=108 nucleus=both
+                        [108] Man I was whipping down there just as hard as I could go,
+                        [109] and that old bear right on my tail,
+                    [110] and they opened the door,
+                  [111] and I got right to the cabin door,
+              [112-113] split_after=112 nucleus=both
+                [112] I made a quick turn to the left,
+                [113] and that old bear went right on in.
+            [114-118] split_after=115 nucleus=both
+              [114-115] split_after=114 nucleus=right
+                [114] I just reached back,
+                [115] and pulled the door shut,
+              [116-118] split_after=116 nucleus=right
+                [116] and said “THERE HE IS FELLOWS,
+                [117-118] split_after=117 nucleus=both
+                  [117] YOU SKIN HIM,
+                  [118] I&#x27;LL GO GET ANOTHER ONE!”
+        [119-122] split_after=120 nucleus=both
+          [119-120] split_after=119 nucleus=right
+            [119] Now all this happened thirty years ago,
+            [120] and all my buddies agreed ... that I lived up to my commitment.
+          [121-122] split_after=121 nucleus=both
+            [121] But can you BELIEVE,
+            [122] they haven&#x27;t asked me to go hunting one time since that day.</div>
+  </details>
+  <h3>Spot-checks</h3>
+  <div class="scroll"><table>
+    <thead><tr>
+      <th>Kind</th><th>Id</th><th>Span A</th><th>Span B</th>
+      <th>Judgment</th><th>Note</th>
+    </tr></thead>
+    <tbody><tr><td>causal</td><td>90-&gt;98</td><td class='clause'>and there was the biggest old bear I&#x27;d ever seen in my life,</td><td class='clause'>and he made for me.</td><td><span class="tag ok">plausible</span></td><td>Encountering the bear leads to the charge.</td></tr><tr><td>causal</td><td>94-&gt;98</td><td class='clause'>and nothing happened.</td><td class='clause'>and he made for me.</td><td><span class="tag ok">plausible</span></td><td>The gun failing leaves the narrator unable to stop the bear.</td></tr><tr><td>causal</td><td>98-&gt;101</td><td class='clause'>and he made for me.</td><td class='clause'>I ran as hard as I could go,</td><td><span class="tag ok">plausible</span></td><td>The charge causes the flight.</td></tr><tr><td>causal</td><td>112-&gt;113</td><td class='clause'>I made a quick turn to the left,</td><td class='clause'>and that old bear went right on in.</td><td><span class="tag ok">plausible</span></td><td>The dodge sends the bear through the cabin door.</td></tr><tr><td>causal</td><td>80-&gt;84</td><td class='clause'>So you know who YOU KNOW WHO got the high card,</td><td class='clause'>and I go out bear hunting.</td><td><span class="tag ok">plausible</span></td><td>Losing the card cut sends the narrator out.</td></tr><tr><td>causal</td><td>76-&gt;80</td><td class='clause'>so we all decided that we&#x27;d cut the cards.</td><td class='clause'>So you know who YOU KNOW WHO got the high card,</td><td><span class="tag ok">plausible</span></td><td>The card cut produces the high card.</td></tr><tr><td>causal</td><td>33-&gt;40</td><td class='clause'>so I left them talk me into it,</td><td class='clause'>So we took an airplane out of Fort Wayne,</td><td><span class="tag ok">plausible</span></td><td>Agreeing to go enables the trip.</td></tr><tr><td>causal</td><td>57-&gt;58</td><td class='clause'>those guys weren&#x27;t any more hot about going out in those woods and looking for a bear than I was.</td><td class='clause'>We sat around there for three or four days,</td><td><span class="tag ok">plausible</span></td><td>Reluctance explains staying in the cabin.</td></tr><tr><td>causal</td><td>1-&gt;11</td><td class='clause'>This is a story about three of my friends</td><td class='clause'>and we became quite good friends.</td><td><span class="tag bad">wrong</span></td><td>Story-orientation sentence treated as a cause of becoming friends.</td></tr><tr><td>causal</td><td>11-&gt;14</td><td class='clause'>and we became quite good friends.</td><td class='clause'>So being big macho men that we all were,</td><td><span class="tag bad">wrong</span></td><td>Friendship does not cause the &#x27;macho men&#x27; characterization.</td></tr><tr><td>causal</td><td>11-&gt;29</td><td class='clause'>and we became quite good friends.</td><td class='clause'>one of them got the idea they&#x27;d like to go bear hunting up in Canada.</td><td><span class="tag doubt">doubtful</span></td><td>Friendship is background; it is not a direct cause of the hunting idea.</td></tr><tr><td>causal</td><td>95-&gt;94</td><td class='clause'>I&#x27;d forgot to LOAD that turkey.</td><td class='clause'>and nothing happened.</td><td><span class="tag bad">wrong</span></td><td>The unloaded gun is the true cause of the misfire, but the explanation is told after the misfire. The raw annotation also listed the reverse direction; the loader drops later-to-earlier edges, so this link can disappear from the scored graph.</td></tr><tr><td>nuclearity</td><td>1-122:122 nucleus=right</td><td class='clause'>LEFT [1-39] friends, farm hunting, being talked into the trip</td><td class='clause'>RIGHT [40-122] Canada trip, card cut, bear chase, punchline</td><td><span class="tag ok">plausible</span></td><td>The hunt is the story; the friendship is setup.</td></tr><tr><td>nuclearity</td><td>28-29:2 nucleus=right</td><td class='clause'>LEFT [28] After we&#x27;d been acquainted for several years,</td><td class='clause'>RIGHT [29] one of them got the idea they&#x27;d like to go bear hunting up in Canada.</td><td><span class="tag ok">plausible</span></td><td>Time phrase as satellite, initiating idea as nucleus.</td></tr><tr><td>nuclearity</td><td>12-13:2 nucleus=both</td><td class='clause'>LEFT [12] I was the kid from the farm,</td><td class='clause'>RIGHT [13] the other three guys all lived in the city.</td><td><span class="tag ok">plausible</span></td><td>Contrast of two setting facts.</td></tr><tr><td>nuclearity</td><td>19-21:3 nucleus=left</td><td class='clause'>LEFT [19] I never really enjoyed hunting.</td><td class='clause'>RIGHT [20-21] farm upbringing, outdoors not exciting</td><td><span class="tag ok">plausible</span></td><td>Attitude over explanation.</td></tr><tr><td>nuclearity</td><td>37-38:2 nucleus=left</td><td class='clause'>LEFT [37] Be about my luck the bear would wind up hunting me.</td><td class='clause'>RIGHT [38] But as I said,</td><td><span class="tag ok">plausible</span></td><td>Joke over a discourse restart.</td></tr><tr><td>nuclearity</td><td>1-39:39 nucleus=right</td><td class='clause'>LEFT [1-11] meeting the friends</td><td class='clause'>RIGHT [12-39] farm life and agreeing to the bear hunt</td><td><span class="tag ok">plausible</span></td><td>The decision to hunt is closer to the plot than the meeting story.</td></tr><tr><td>nuclearity</td><td>30-39:10 nucleus=right</td><td class='clause'>LEFT [30-38] reluctance, dislike of hunting, joke about luck</td><td class='clause'>RIGHT [39] I left them talk me into it.</td><td><span class="tag bad">wrong</span></td><td>A restatement of [33] is marked as nucleus of the whole reluctance span, so the restatement is promoted and the earlier decision can drop.</td></tr><tr><td>nuclearity</td><td>16-17:2 nucleus=right</td><td class='clause'>LEFT [16] and they&#x27;d come out,</td><td class='clause'>RIGHT [17] and help me do chores and things like that.</td><td><span class="tag doubt">doubtful</span></td><td>Coming out to the farm is the visit; chores are one activity during it.</td></tr><tr><td>nuclearity</td><td>24-25:2 nucleus=right</td><td class='clause'>LEFT [24] Things went on,</td><td class='clause'>RIGHT [25] we did this for several years,</td><td><span class="tag ok">plausible</span></td><td>Empty continuer as satellite.</td></tr><tr><td>nuclearity</td><td>1-5:5 nucleus=right</td><td class='clause'>LEFT [1-3] story about friends, 1949, started college</td><td class='clause'>RIGHT [4-5] met them before, became friends</td><td><span class="tag ok">plausible</span></td><td>Correction/friendship over the opening orientation. Still, [1] later gets a low Marcu score.</td></tr><tr><td>nuclearity</td><td>40-122:83 nucleus=right</td><td class='clause'>LEFT [40-66] travel and waiting in the cabin</td><td class='clause'>RIGHT [67-122] decision to hunt through the punchline</td><td><span class="tag ok">plausible</span></td><td>The hunt itself over the trip and waiting.</td></tr><tr><td>nuclearity</td><td>14-17:4 nucleus=right</td><td class='clause'>LEFT [14] So being big macho men that we all were,</td><td class='clause'>RIGHT [15-17] come out to the farm and hunt, chores</td><td><span class="tag ok">plausible</span></td><td>The hunting habit over the characterization.</td></tr></tbody>
+  </table></div>
+
+  <h2>costa</h2>
+  <p class="muted">
+    194 clauses, 211 causal edges after chain fill-in,
+    mean degree 2.18, isolated 0.113,
+    chain 11 / 194,
+    tree depth 15, multinuclear splits 0.233.
+    Dropped later-to-earlier edges: 5→1, 9→8, 18→1, 22→1, 90→89, 92→83, 118→117, 119→117, 122→113, 144→140, 145→1, 145→140, 160→159.
+  </p>
+  <h3>High-degree causal segments</h3>
+  <div class="scroll"><table>
+    <thead><tr>
+      <th class="num">Id</th><th class="num">Degree</th><th>Clause</th>
+      <th>Causes</th><th>Effects</th>
+    </tr></thead>
+    <tbody><tr><td class='num'>92</td><td class='num'>7</td><td class='clause'>And just as I turned my back, my daughter passed away.</td><td>[1] My daughter died.; [67] The nurse hung up the phone and came to me. She said, “Mrs. Costa, has your daughter ever had a fainting spell?”; [90] I went hysterical, you know what I mean? She was only eighteen years old.</td><td>[122] I was so hysterical.; [145] Later, they said it was a blood clot.; [146] I said, “Don’t you dare touch my daughter.; [147] I’ll burn this hospital down!</td></tr><tr><td class='num'>162</td><td class='num'>7</td><td class='clause'>I said, “Mike, we lost Marie. Marie died.” It was just a shock.</td><td>[128] Marie died.”; [145] Later, they said it was a blood clot.</td><td>[163] My husband had a heart attack.; [165] Then my son, Michael, yeah. That night.; [173] So, I got home and called everybody, told them what happened.; [185] But when he got there, the poor kid’s eyes were all red.; [190] It was a shock to everybody. That was a shock that –</td></tr><tr><td class='num'>19</td><td class='num'>6</td><td class='clause'>and she passed out,</td><td>[8] She was still under ether.; [18] So, they went to get her out of bed,</td><td>[20] and they had to put her back in bed.; [21] See, here, she never – I don’t know if they knew or what,; [22] but I blame them for the blood clot she got, taking her out of bed.; [145] Later, they said it was a blood clot.</td></tr><tr><td class='num'>22</td><td class='num'>6</td><td class='clause'>but I blame them for the blood clot she got, taking her out of bed.</td><td>[19] and she passed out,; [21] See, here, she never – I don’t know if they knew or what,</td><td>[23] So, when she was walking around to come home after ten days,; [140] And how did they figure how Marie died?; [144] And then Marie collapsed.; [145] Later, they said it was a blood clot.</td></tr><tr><td class='num'>23</td><td class='num'>6</td><td class='clause'>So, when she was walking around to come home after ten days,</td><td>[22] but I blame them for the blood clot she got, taking her out of bed.</td><td>[24] I was waiting for the call from the hospital.; [29] She’s discharged.”; [57] But when I got there, the nurse said to me, “Sit down, Mrs. Costa, sit here for a while.”; [93] She was getting ready to go home.; [169] They waited because they knew she was coming home that day, waiting for the call.</td></tr><tr><td class='num'>122</td><td class='num'>6</td><td class='clause'>I was so hysterical.</td><td>[90] I went hysterical, you know what I mean? She was only eighteen years old.; [92] And just as I turned my back, my daughter passed away.; [115] “You killed my daughter, now you want to kill me?”</td><td>[123] I was banging my head against the wall and everything.; [124] They had to grab me.; [161] I didn’t know what I had done to myself.</td></tr><tr><td class='num'>130</td><td class='num'>6</td><td class='clause'>She went down like lightning.</td><td>[129] Well, that’s this one. This is a picture of Rita.</td><td>[131] Dropped to the floor, and that’s a marble floor.; [132] She went down like lightning.; [133] And the back of her leg, it felt just like a pole.; [135] And that girl is suffering.; [137] When she gets that pain, it’s like she has phlebitis from it.</td></tr><tr><td class='num'>145</td><td class='num'>6</td><td class='clause'>Later, they said it was a blood clot.</td><td>[19] and she passed out,; [22] but I blame them for the blood clot she got, taking her out of bed.; [92] And just as I turned my back, my daughter passed away.; [144] And then Marie collapsed.</td><td>[149] I said, “Don’t you dare touch my daughter.; [162] I said, “Mike, we lost Marie. Marie died.” It was just a shock.</td></tr><tr><td class='num'>18</td><td class='num'>5</td><td class='clause'>So, they went to get her out of bed,</td><td>[5] She had an operation for appendicitis.; [14] The nurse said, “Well, we’ve got to get her out of bed.”; [17] But the nurse said, “Well, that’s the doctor’s orders.”</td><td>[19] and she passed out,; [21] See, here, she never – I don’t know if they knew or what,</td></tr><tr><td class='num'>27</td><td class='num'>5</td><td class='clause'>“Mrs. Costa, they just called you from the hospital.</td><td>[26] The lady from the store who had a phone called me, “Mrs. Costa,” at aquarter to five at night.</td><td>[28] Go Pick Marie up.; [41] I’m going to get Marie; they called me.”; [53] They told me on the phone, it would be ten dollars more for her board.; [54] And to make sure I brought her girdle to put on.</td></tr></tbody>
+  </table></div>
+  <h3>Causal chain</h3>
+  <ol><li><span class='clause'>[1] My daughter died.</span></li><li><span class='clause'>[5] She had an operation for appendicitis.</span></li><li><span class='clause'>[18] So, they went to get her out of bed,</span></li><li><span class='clause'>[19] and she passed out,</span></li><li><span class='clause'>[22] but I blame them for the blood clot she got, taking her out of bed.</span></li><li><span class='clause'>[23] So, when she was walking around to come home after ten days,</span></li><li><span class='clause'>[57] But when I got there, the nurse said to me, “Sit down, Mrs. Costa, sit here for a while.”</span></li><li><span class='clause'>[67] The nurse hung up the phone and came to me. She said, “Mrs. Costa, has your daughter ever had a fainting spell?”</span></li><li><span class='clause'>[92] And just as I turned my back, my daughter passed away.</span></li><li><span class='clause'>[145] Later, they said it was a blood clot.</span></li><li><span class='clause'>[162] I said, “Mike, we lost Marie. Marie died.” It was just a shock.</span></li></ol>
+  <h3>Marcu promotion</h3>
+  <p><strong>Highest Marcu scores.</strong> [1] 15 “My daughter died.”; [2] 15 “It’ll be twenty-eight years this month.”; [3] 15 “The thirtieth of this month, yeah.”; [4] 15 “She died at Methodist Hospital.”; [5] 15 “She had an operation for appendicitis.”; [6] 15 “It was late Saturday afternoon when they operated, very late.”</p><p><strong>Lowest Marcu scores.</strong> [179] 3 “but instead, I sent my son James, he was little then.”; [183] 3 “They said, “Here comes little Jamie,” and now they said,”; [186] 3 “They said, “James, what’s the matter, honey?”; [182] 2 “and done the cement work, and they were cleaning the pavement.”; [185] 2 “But when he got there, the poor kid’s eyes were all red.”; [181] 1 “They had cleaned the pavement,”</p>
+  <h3>RST tree</h3>
+  <details>
+    <summary>Show indented tree</summary>
+    <div class="tree">[1-194] split_after=92 nucleus=both
+  [1-92] split_after=22 nucleus=both
+    [1-22] split_after=5 nucleus=both
+      [1-5] split_after=1 nucleus=both
+        [1] My daughter died.
+        [2-5] split_after=3 nucleus=both
+          [2-3] split_after=2 nucleus=both
+            [2] It’ll be twenty-eight years this month.
+            [3] The thirtieth of this month, yeah.
+          [4-5] split_after=4 nucleus=both
+            [4] She died at Methodist Hospital.
+            [5] She had an operation for appendicitis.
+      [6-22] split_after=20 nucleus=both
+        [6-20] split_after=11 nucleus=both
+          [6-11] split_after=7 nucleus=both
+            [6-7] split_after=6 nucleus=both
+              [6] It was late Saturday afternoon when they operated, very late.
+              [7] Sunday morning, my oldest daughter, Victoria, went to the hospital to see how she was.
+            [8-11] split_after=9 nucleus=both
+              [8-9] split_after=8 nucleus=left
+                [8] She was still under ether.
+                [9] Back then, they used a lot of ether.
+              [10-11] split_after=10 nucleus=right
+                [10] There was a chair there.
+                [11] They were just starting to get people out of bed, you know.
+          [12-20] split_after=17 nucleus=right
+            [12-17] split_after=13 nucleus=right
+              [12-13] split_after=12 nucleus=right
+                [12] So, Victoria saw the chair,
+                [13] and she said to the nurse, “What’s this chair doing here?”
+              [14-17] split_after=14 nucleus=right
+                [14] The nurse said, “Well, we’ve got to get her out of bed.”
+                [15-17] split_after=16 nucleus=right
+                  [15-16] split_after=15 nucleus=both
+                    [15] She said, “What are you talking about? She’s still under ether.”
+                    [16] “She’s too sick.”
+                  [17] But the nurse said, “Well, that’s the doctor’s orders.”
+            [18-20] split_after=19 nucleus=left
+              [18-19] split_after=18 nucleus=right
+                [18] So, they went to get her out of bed,
+                [19] and she passed out,
+              [20] and they had to put her back in bed.
+        [21-22] split_after=21 nucleus=right
+          [21] See, here, she never – I don’t know if they knew or what,
+          [22] but I blame them for the blood clot she got, taking her out of bed.
+    [23-92] split_after=56 nucleus=right
+      [23-56] split_after=38 nucleus=both
+        [23-38] split_after=29 nucleus=left
+          [23-29] split_after=25 nucleus=right
+            [23-25] split_after=24 nucleus=left
+              [23-24] split_after=23 nucleus=right
+                [23] So, when she was walking around to come home after ten days,
+                [24] I was waiting for the call from the hospital.
+              [25] I didn’t have a phone then.
+            [26-29] split_after=28 nucleus=right
+              [26-28] split_after=27 nucleus=right
+                [26-27] split_after=26 nucleus=left
+                  [26] The lady from the store who had a phone called me, “Mrs. Costa,” at aquarter to five at night.
+                  [27] “Mrs. Costa, they just called you from the hospital.
+                [28] Go Pick Marie up.
+              [29] She’s discharged.”
+          [30-38] split_after=37 nucleus=right
+            [30-37] split_after=35 nucleus=left
+              [30-35] split_after=31 nucleus=right
+                [30-31] split_after=30 nucleus=left
+                  [30] I had all the clothes laid out on the table.
+                  [31] And Rita was – I was cooking,
+                [32-35] split_after=33 nucleus=right
+                  [32-33] split_after=32 nucleus=left
+                    [32] I said, “Rita, finish the cooking.”
+                    [33] Daddy will be home soon.”
+                  [34-35] split_after=34 nucleus=right
+                    [34] He was working down in the yard.
+                    [35] I said, “And put a big pot of coffee on,” because she had been wishing for coffee.
+              [36-37] split_after=36 nucleus=both
+                [36] And you know, every morning, that first cup of coffee, I offered it to her.
+                [37] When I get up in the morning, the first cup is hers.
+            [38] Since she’s gone, I never forget that.
+        [39-56] split_after=42 nucleus=right
+          [39-42] split_after=41 nucleus=left
+            [39-41] split_after=40 nucleus=right
+              [39-40] split_after=39 nucleus=both
+                [39] So I said, “Put a pot of coffee on,
+                [40] and send for some cake from the bakery.”
+              [41] I’m going to get Marie; they called me.”
+            [42] “All right, mother, go ahead,” she said, “I’ll finish up.”
+          [43-56] split_after=52 nucleus=left
+            [43-52] split_after=49 nucleus=right
+              [43-49] split_after=47 nucleus=left
+                [43-47] split_after=43 nucleus=right
+                  [43] And I went myself. You know, I had the coat on my arm.
+                  [44-47] split_after=46 nucleus=left
+                    [44-46] split_after=45 nucleus=both
+                      [44-45] split_after=44 nucleus=right
+                        [44] She was operated on in March –
+                        [45] No, April! So that was the thirtieth.
+                      [46] She was operated – ten days before, so that would be the twentieth.
+                    [47] The twentieth of April, right? It was kind of chilly.
+                [48-49] split_after=48 nucleus=both
+                  [48] Oh, and I had everything in a bag,
+                  [49] and I had the coat on my arm and her dress hanging on my arm.
+              [50-52] split_after=51 nucleus=both
+                [50-51] split_after=50 nucleus=both
+                  [50] She saw me from the windows, from Wolf Street.
+                  [51] She said, “My mother’s just coming.”
+                [52] She was with the girls, saying goodbye to everyone – you know how it is.
+            [53-56] split_after=55 nucleus=left
+              [53-55] split_after=54 nucleus=left
+                [53-54] split_after=53 nucleus=both
+                  [53] They told me on the phone, it would be ten dollars more for her board.
+                  [54] And to make sure I brought her girdle to put on.
+                [55] I said, “All right, I’ll be right over.”
+              [56] And I went.
+      [57-92] split_after=62 nucleus=right
+        [57-62] split_after=59 nucleus=right
+          [57-59] split_after=57 nucleus=right
+            [57] But when I got there, the nurse said to me, “Sit down, Mrs. Costa, sit here for a while.”
+            [58-59] split_after=58 nucleus=left
+              [58] So I sat down, and I was praying for another lady in the hospital that had an operation for her gall bladder.
+              [59] She lived near my sister, and she had ten children.
+          [60-62] split_after=61 nucleus=left
+            [60-61] split_after=60 nucleus=right
+              [60] They had said she was in very bad shape.
+              [61] I prayed, “Oh dear God, don’t take that mother away from her children.”
+            [62] I was praying for her, you know.
+        [63-92] split_after=77 nucleus=both
+          [63-77] split_after=69 nucleus=right
+            [63-69] split_after=68 nucleus=right
+              [63-68] split_after=67 nucleus=right
+                [63-67] split_after=66 nucleus=right
+                  [63-66] split_after=65 nucleus=right
+                    [63-65] split_after=64 nucleus=left
+                      [63-64] split_after=63 nucleus=left
+                        [63] Then a little nurse’s aide went to the closet and got some blankets.
+                        [64] I started getting the chills,
+                      [65] and I was thinking about it,
+                    [66] when the aide said to the nurse, “Oh, she’s going into a cold sweat now.”
+                  [67] The nurse hung up the phone and came to me. She said, “Mrs. Costa, has your daughter ever had a fainting spell?”
+                [68] “Oh my God!” I said, “Don’t tell me you’re running for my daughter!”
+              [69] “Yes,” she said, “come on in.”
+            [70-77] split_after=73 nucleus=right
+              [70-73] split_after=71 nucleus=right
+                [70-71] split_after=70 nucleus=right
+                  [70] So, I went into the room.
+                  [71] And my daughter was on the bed with her bedroom slippers and her housecoat on.
+                [72-73] split_after=72 nucleus=both
+                  [72] And the beads of sweat – honest to God, not to exaggerate, they were that big.
+                  [73] It came – just poured from her –
+              [74-77] split_after=76 nucleus=left
+                [74-76] split_after=75 nucleus=right
+                  [74-75] split_after=74 nucleus=right
+                    [74] I said, “What did you do, kill my daughter?
+                    [75] You killed her! You killed her!”
+                  [76] That’s what I kept yelling.
+                [77] And the doctor rushed in,
+          [78-92] split_after=84 nucleus=right
+            [78-84] split_after=82 nucleus=right
+              [78-82] split_after=80 nucleus=right
+                [78-80] split_after=78 nucleus=right
+                  [78] see, they were trying to get the doctor, you know.
+                  [79-80] split_after=79 nucleus=right
+                    [79] She was a lady doctor.
+                    [80] Dr. Schwartz actually did the operation, but she was his assistant, Dr. Montique.
+                [81-82] split_after=81 nucleus=right
+                  [81] She was a lady doctor.
+                  [82] So, she came in and she said –
+              [83-84] split_after=83 nucleus=both
+                [83] I said, “You killed my daughter – what did you do to her?”
+                [84] She said, “We don’t know what happened, Mrs. Costa.”
+            [85-92] split_after=88 nucleus=right
+              [85-88] split_after=87 nucleus=left
+                [85-87] split_after=85 nucleus=right
+                  [85] She took me away from the bed.
+                  [86-87] split_after=86 nucleus=right
+                    [86] The nurse said to me, “Talk to her.”
+                    [87] I said, “Talk to her? My daughter’s dying, what am I supposed to tell her?”
+                [88] And I was screaming.
+              [89-92] split_after=91 nucleus=right
+                [89-91] split_after=90 nucleus=left
+                  [89-90] split_after=89 nucleus=right
+                    [89] My hair was all pulled out.
+                    [90] I went hysterical, you know what I mean? She was only eighteen years old.
+                  [91] Beautiful girl, you can see from her picture.
+                [92] And just as I turned my back, my daughter passed away.
+  [93-194] split_after=128 nucleus=both
+    [93-128] split_after=109 nucleus=right
+      [93-109] split_after=96 nucleus=right
+        [93-96] split_after=94 nucleus=left
+          [93-94] split_after=93 nucleus=both
+            [93] She was getting ready to go home.
+            [94] I had the clothes and everything ready.
+          [95-96] split_after=95 nucleus=both
+            [95] My husband was waiting for her.
+            [96] He came home, went upstairs to shave and wash, then sat on the step, waiting.
+        [97-109] split_after=102 nucleus=both
+          [97-102] split_after=99 nucleus=both
+            [97-99] split_after=98 nucleus=both
+              [97-98] split_after=97 nucleus=right
+                [97] “When is the mother coming?”
+                [98] The hospital kept calling.
+              [99] The people in the office didn’t know what had happened yet.
+            [100-102] split_after=101 nucleus=both
+              [100-101] split_after=100 nucleus=both
+                [100] They kept calling the store, trying to reach us.
+                [101] They asked, “When is the mother coming to pick up Marie?
+              [102] She’s discharged.”
+          [103-109] split_after=108 nucleus=both
+            [103-108] split_after=104 nucleus=both
+              [103-104] split_after=103 nucleus=right
+                [103] And Rita said “That’s strange, the mother went to the hospital. She should be there.”
+                [104] So they came back to the hospital to look for us.
+              [105-108] split_after=106 nucleus=both
+                [105-106] split_after=105 nucleus=right
+                  [105] Rita said, “Gee, that’s strange,”
+                  [106] she said, “Mother must’ve gotten really worked up about Marie.”
+                [107-108] split_after=107 nucleus=right
+                  [107] You know, I’ve always had a bad heart.
+                  [108] “Mother must’ve gotten so upset about Marie, she probably made herself sick,” Rita thought.
+            [109] So she came over with my son-in-law, in the car.
+      [110-128] split_after=125 nucleus=right
+        [110-125] split_after=115 nucleus=right
+          [110-115] split_after=111 nucleus=right
+            [110-111] split_after=110 nucleus=right
+              [110] And I was in the main hallway, at the office.
+              [111] I was all pulled apart.
+            [112-115] split_after=113 nucleus=right
+              [112-113] split_after=112 nucleus=left
+                [112] One doctor wanted to give me a shot.
+                [113] I said, “Get out of here,
+              [114-115] split_after=114 nucleus=right
+                [114] I’ll kick you,” I said.
+                [115] “You killed my daughter, now you want to kill me?”
+          [116-125] split_after=120 nucleus=right
+            [116-120] split_after=116 nucleus=left
+              [116] Another nurse came over.
+              [117-120] split_after=119 nucleus=left
+                [117-119] split_after=118 nucleus=both
+                  [117-118] split_after=117 nucleus=right
+                    [117] See, they all knew me.
+                    [118] I had three operations in no time, not even a year.
+                  [119] And I knew all the nurses.
+                [120] “Mrs. Costa, please, take –”
+            [121-125] split_after=124 nucleus=left
+              [121-124] split_after=122 nucleus=both
+                [121-122] split_after=121 nucleus=right
+                  [121] “Get out!” I said, “Don’t you dare come near me.”
+                  [122] I was so hysterical.
+                [123-124] split_after=123 nucleus=both
+                  [123] I was banging my head against the wall and everything.
+                  [124] They had to grab me.
+              [125] Then they brought me to the office, see.
+        [126-128] split_after=127 nucleus=left
+          [126-127] split_after=126 nucleus=both
+            [126] When Rita came in and saw me like that, she asked, “Mother, what happened?”
+            [127] I said, “We lost Marie.
+          [128] Marie died.”
+    [129-194] split_after=139 nucleus=right
+      [129-139] split_after=135 nucleus=right
+        [129-135] split_after=134 nucleus=right
+          [129-134] split_after=129 nucleus=right
+            [129] Well, that’s this one. This is a picture of Rita.
+            [130-134] split_after=132 nucleus=both
+              [130-132] split_after=130 nucleus=right
+                [130] She went down like lightning.
+                [131-132] split_after=131 nucleus=left
+                  [131] Dropped to the floor, and that’s a marble floor.
+                  [132] She went down like lightning.
+              [133-134] split_after=133 nucleus=both
+                [133] And the back of her leg, it felt just like a pole.
+                [134] Hard like a pole, the back of her leg.
+          [135] And that girl is suffering.
+        [136-139] split_after=136 nucleus=right
+          [136] Thirty – no, twenty-eight years since her sister died?
+          [137-139] split_after=138 nucleus=right
+            [137-138] split_after=137 nucleus=both
+              [137] When she gets that pain, it’s like she has phlebitis from it.
+              [138] She suffers – seven, eight, nine weeks at a time.
+            [139] She can’t walk, she goes through such pain since then.
+      [140-194] split_after=152 nucleus=right
+        [140-152] split_after=145 nucleus=left
+          [140-145] split_after=144 nucleus=right
+            [140-144] split_after=143 nucleus=right
+              [140-143] split_after=142 nucleus=right
+                [140-142] split_after=140 nucleus=right
+                  [140] And how did they figure how Marie died?
+                  [141-142] split_after=141 nucleus=right
+                    [141] The girl who was walking with Marie,
+                    [142] told the doctor that Marie was saying goodbye to Arlene.
+                [143] And all Marie said to that girl was, “Oh, I’ve got a pain in my leg and I can’t see.”
+              [144] And then Marie collapsed.
+            [145] Later, they said it was a blood clot.
+          [146-152] split_after=151 nucleus=right
+            [146-151] split_after=150 nucleus=right
+              [146-150] split_after=148 nucleus=right
+                [146-148] split_after=147 nucleus=left
+                  [146-147] split_after=146 nucleus=left
+                    [146] I said, “Don’t you dare touch my daughter.
+                    [147] I’ll burn this hospital down!
+                  [148] I don’t care who’s in it.”
+                [149-150] split_after=149 nucleus=right
+                  [149] I said, “Don’t you dare touch my daughter.
+                  [150] You want to find out what she died from.”
+              [151] But if you touch my daughter, I’ll kill you.”
+            [152] I wouldn’t let them touch her.
+        [153-194] split_after=167 nucleus=left
+          [153-167] split_after=162 nucleus=right
+            [153-162] split_after=159 nucleus=right
+              [153-159] split_after=157 nucleus=left
+                [153-157] split_after=156 nucleus=left
+                  [153-156] split_after=154 nucleus=left
+                    [153-154] split_after=153 nucleus=right
+                      [153] So when I got home – they took me home.
+                      [154] I was screaming in the car.
+                    [155-156] split_after=155 nucleus=right
+                      [155] I couldn’t get out, you know, I couldn’t –
+                      [156] I was screaming!
+                  [157] Everybody came out, coming out of their doors because they could hear the screams.
+                [158-159] split_after=158 nucleus=right
+                  [158] My husband was sitting on the step.
+                  [159] He asked, “What’s the matter? What happened to you?”
+              [160-162] split_after=161 nucleus=right
+                [160-161] split_after=160 nucleus=left
+                  [160] Well, my hair was all pulled, and my face – I was a mess.
+                  [161] I didn’t know what I had done to myself.
+                [162] I said, “Mike, we lost Marie. Marie died.” It was just a shock.
+            [163-167] split_after=164 nucleus=both
+              [163-164] split_after=163 nucleus=left
+                [163] My husband had a heart attack.
+                [164] Yes, he had a heart attack.
+              [165-167] split_after=166 nucleus=right
+                [165-166] split_after=165 nucleus=right
+                  [165] Then my son, Michael, yeah. That night.
+                  [166] Right there, my Michael came, and my Michael collapsed.
+                [167] He had a heart attack too, no kidding.
+          [168-194] split_after=172 nucleus=right
+            [168-172] split_after=171 nucleus=left
+              [168-171] split_after=169 nucleus=left
+                [168-169] split_after=168 nucleus=right
+                  [168] It was all – my two sisters were here, waiting until about half-past four.
+                  [169] They waited because they knew she was coming home that day, waiting for the call.
+                [170-171] split_after=170 nucleus=right
+                  [170] My younger sister had brought an orange for Marie, and I had never seen an orange like it. It was a big orange, like that.
+                  [171] She said, “Mary, look, when they call you, when you pick Marie up, let us know, and we’ll come over.”
+              [172] I said, “All right.”
+            [173-194] split_after=178 nucleus=right
+              [173-178] split_after=177 nucleus=left
+                [173-177] split_after=173 nucleus=left
+                  [173] So, I got home and called everybody, told them what happened.
+                  [174-177] split_after=176 nucleus=left
+                    [174-176] split_after=175 nucleus=left
+                      [174-175] split_after=174 nucleus=left
+                        [174] I called my brother-in-law.
+                        [175] He was an undertaker.
+                      [176] My sister’s husband – he’s passed away now too. God rest his soul.
+                    [177] Maybe you know him...
+                [178] So they were waiting for my call, you know,
+              [179-194] split_after=190 nucleus=left
+                [179-190] split_after=188 nucleus=left
+                  [179-188] split_after=184 nucleus=right
+                    [179-184] split_after=180 nucleus=left
+                      [179-180] split_after=179 nucleus=right
+                        [179] but instead, I sent my son James, he was little then.
+                        [180] I said, “Go tell Aunt Millie and Aunt Jenny.”
+                      [181-184] split_after=183 nucleus=right
+                        [181-183] split_after=182 nucleus=right
+                          [181-182] split_after=181 nucleus=right
+                            [181] They had cleaned the pavement,
+                            [182] and done the cement work, and they were cleaning the pavement.
+                          [183] They said, “Here comes little Jamie,” and now they said,
+                        [184] “Maybe he’s come to tell us Marie’s home.”
+                    [185-188] split_after=187 nucleus=right
+                      [185-187] split_after=186 nucleus=right
+                        [185-186] split_after=185 nucleus=right
+                          [185] But when he got there, the poor kid’s eyes were all red.
+                          [186] They said, “James, what’s the matter, honey?
+                        [187] Why are you crying?”
+                      [188] “Aunt Jenny, Aunt Millie, Marie died,” he said.
+                  [189-190] split_after=189 nucleus=right
+                    [189] Well, my sisters and my mother, you know, they were all alive.
+                    [190] It was a shock to everybody. That was a shock that –
+                [191-194] split_after=193 nucleus=left
+                  [191-193] split_after=191 nucleus=both
+                    [191] The neighborhood – Annie at the store always says, “Mrs. Costa,” every time I go in there, she reminds me, “I just picture Marie standing at that step, looking over here.” She used to stand at that step.
+                    [192-193] split_after=192 nucleus=both
+                      [192] She was a real quiet girl, pleasant, didn’t talk much,
+                      [193] but she was so good, I can’t even tell you.
+                  [194] That’s all. So that’s what happened.</div>
+  </details>
+  <h3>Spot-checks</h3>
+  <div class="scroll"><table>
+    <thead><tr>
+      <th>Kind</th><th>Id</th><th>Span A</th><th>Span B</th>
+      <th>Judgment</th><th>Note</th>
+    </tr></thead>
+    <tbody><tr><td>causal</td><td>18-&gt;19</td><td class='clause'>So, they went to get her out of bed,</td><td class='clause'>and she passed out,</td><td><span class="tag ok">plausible</span></td><td>Getting her out of bed while still under ether causes the faint.</td></tr><tr><td>causal</td><td>8-&gt;19</td><td class='clause'>She was still under ether.</td><td class='clause'>and she passed out,</td><td><span class="tag ok">plausible</span></td><td>Being under ether is an enabling condition for passing out when moved.</td></tr><tr><td>causal</td><td>19-&gt;20</td><td class='clause'>and she passed out,</td><td class='clause'>and they had to put her back in bed.</td><td><span class="tag ok">plausible</span></td><td>The faint forces them to put her back.</td></tr><tr><td>causal</td><td>12-&gt;13</td><td class='clause'>So, Victoria saw the chair,</td><td class='clause'>and she said to the nurse, “What’s this chair doing here?”</td><td><span class="tag ok">plausible</span></td><td>Seeing the chair prompts the question.</td></tr><tr><td>causal</td><td>67-&gt;68</td><td class='clause'>The nurse hung up the phone and came to me. She said, “Mrs. Costa, has your daughter ever had a fainting spell?”</td><td class='clause'>“Oh my God!” I said, “Don’t tell me you’re running for my daughter!”</td><td><span class="tag ok">plausible</span></td><td>The nurse&#x27;s question causes the mother&#x27;s alarm.</td></tr><tr><td>causal</td><td>162-&gt;163</td><td class='clause'>I said, “Mike, we lost Marie. Marie died.” It was just a shock.</td><td class='clause'>My husband had a heart attack.</td><td><span class="tag ok">plausible</span></td><td>Hearing of the death is followed by the husband&#x27;s heart attack; the story presents this as the shock.</td></tr><tr><td>causal</td><td>1-&gt;5</td><td class='clause'>My daughter died.</td><td class='clause'>She had an operation for appendicitis.</td><td><span class="tag bad">wrong</span></td><td>The opening announces the outcome. The operation does not happen because she died; the death is later. Raw annotation also listed later events as causes of segment 1.</td></tr><tr><td>causal</td><td>1-&gt;92</td><td class='clause'>My daughter died.</td><td class='clause'>And just as I turned my back, my daughter passed away.</td><td><span class="tag bad">wrong</span></td><td>Restatement of the same death, treated as cause and effect.</td></tr><tr><td>causal</td><td>90-&gt;92</td><td class='clause'>I went hysterical, you know what I mean? She was only eighteen years old.</td><td class='clause'>And just as I turned my back, my daughter passed away.</td><td><span class="tag bad">wrong</span></td><td>The mother&#x27;s hysteria does not cause the death. The annotation reverses the natural order of reaction and event.</td></tr><tr><td>causal</td><td>129-&gt;130</td><td class='clause'>Well, that’s this one. This is a picture of Rita.</td><td class='clause'>She went down like lightning.</td><td><span class="tag bad">wrong</span></td><td>A picture comment is not a cause of Rita collapsing. Hearing that Marie died is the cause, and that link is missing here.</td></tr><tr><td>causal</td><td>22-&gt;145</td><td class='clause'>but I blame them for the blood clot she got, taking her out of bed.</td><td class='clause'>Later, they said it was a blood clot.</td><td><span class="tag doubt">doubtful</span></td><td>The mother&#x27;s blame is not what caused the later medical statement.</td></tr><tr><td>causal</td><td>92-&gt;122</td><td class='clause'>And just as I turned my back, my daughter passed away.</td><td class='clause'>I was so hysterical.</td><td><span class="tag ok">plausible</span></td><td>The death causes the later hysteria, though [90] already described hysteria before the death was narrated.</td></tr><tr><td>nuclearity</td><td>1-194:194 nucleus=both</td><td class='clause'>LEFT [1-92] death, operation, hospital collapse, Marie dies</td><td class='clause'>RIGHT [93-194] aftermath, Rita&#x27;s fall, family reactions, coda</td><td><span class="tag ok">plausible</span></td><td>Death and aftermath are both central to this telling. Because the split is multinuclear, many opening clauses keep high Marcu scores.</td></tr><tr><td>nuclearity</td><td>8-9:2 nucleus=left</td><td class='clause'>LEFT [8] She was still under ether.</td><td class='clause'>RIGHT [9] Back then, they used a lot of ether.</td><td><span class="tag ok">plausible</span></td><td>Patient state over a general remark.</td></tr><tr><td>nuclearity</td><td>18-19:2 nucleus=right</td><td class='clause'>LEFT [18] So, they went to get her out of bed,</td><td class='clause'>RIGHT [19] and she passed out,</td><td><span class="tag ok">plausible</span></td><td>The collapse is the event; getting her up is the attempt.</td></tr><tr><td>nuclearity</td><td>21-22:2 nucleus=right</td><td class='clause'>LEFT [21] See, here, she never – I don’t know if they knew or what,</td><td class='clause'>RIGHT [22] but I blame them for the blood clot she got, taking her out of bed.</td><td><span class="tag ok">plausible</span></td><td>The blame/causal claim over the hesitation.</td></tr><tr><td>nuclearity</td><td>12-20:9 nucleus=right</td><td class='clause'>LEFT [12-17] Victoria questions the nurse</td><td class='clause'>RIGHT [18-20] they get Marie out of bed, she passes out</td><td><span class="tag ok">plausible</span></td><td>The harmful action over the argument.</td></tr><tr><td>nuclearity</td><td>10-11:2 nucleus=right</td><td class='clause'>LEFT [10] There was a chair there.</td><td class='clause'>RIGHT [11] They were just starting to get people out of bed, you know.</td><td><span class="tag ok">plausible</span></td><td>Hospital practice over the chair detail.</td></tr><tr><td>nuclearity</td><td>23-25:3 nucleus=left</td><td class='clause'>LEFT [23-24] walking around to come home, waiting for the call</td><td class='clause'>RIGHT [25] I didn’t have a phone then.</td><td><span class="tag ok">plausible</span></td><td>Main situation over a side fact.</td></tr><tr><td>nuclearity</td><td>1-5:5 nucleus=both</td><td class='clause'>LEFT [1] My daughter died.</td><td class='clause'>RIGHT [2-5] twenty-eight years, date, hospital, appendicitis</td><td><span class="tag doubt">doubtful</span></td><td>The death announcement and the operation are not equal list items; the announcement is an abstract of the whole story.</td></tr><tr><td>nuclearity</td><td>4-5:2 nucleus=both</td><td class='clause'>LEFT [4] She died at Methodist Hospital.</td><td class='clause'>RIGHT [5] She had an operation for appendicitis.</td><td><span class="tag doubt">doubtful</span></td><td>Death vs the earlier operation: both matter, but they are not a simple list.</td></tr><tr><td>nuclearity</td><td>2-3:2 nucleus=both</td><td class='clause'>LEFT [2] It’ll be twenty-eight years this month.</td><td class='clause'>RIGHT [3] The thirtieth of this month, yeah.</td><td><span class="tag ok">plausible</span></td><td>Date elaboration as a pair.</td></tr><tr><td>nuclearity</td><td>6-7:2 nucleus=both</td><td class='clause'>LEFT [6] It was late Saturday afternoon when they operated, very late.</td><td class='clause'>RIGHT [7] Sunday morning, my oldest daughter, Victoria, went to the hospital to see how she was.</td><td><span class="tag ok">plausible</span></td><td>Two successive time points in the hospital sequence.</td></tr><tr><td>nuclearity</td><td>30-38:9 nucleus=right</td><td class='clause'>LEFT [30-37] clothes ready, cooking, coffee for Marie</td><td class='clause'>RIGHT [38] Since she’s gone, I never forget that.</td><td><span class="tag bad">wrong</span></td><td>A later reflection is marked as nucleus of the earlier home-preparation scene, so the coffee ritual can outrank the preparations.</td></tr></tbody>
+  </table></div>
+
+  <div class="note">
+    Spot-check counts are over the sampled edges and nuclearity decisions on the
+    four inspected stories, not over every annotation in the 12-story set.
+    Graph stats in annotation_stats.csv cover all 12 stories.
+  </div>
+
+</div>
+</body>
+</html>

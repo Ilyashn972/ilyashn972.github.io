@@ -1,0 +1,81 @@
+{
+  "n_stories": 12,
+  "q2_mean_semantic": 0.4081422920615863,
+  "q2_mean_semantic_degree": 0.09063692744073994,
+  "mean_sem_vs_deg": 0.3527367086734148,
+  "mean_sem_human": 0.4081422920615863,
+  "mean_deg_human": 0.09063692744073994,
+  "mean_sem_summary": 0.32432101257880436,
+  "mean_deg_summary": 0.16740068893891155,
+  "mean_sem_len": 0.4345912351602766,
+  "mean_deg_len": -0.08938098712241355,
+  "mean_sem_tokens": 0.4379583184284271,
+  "mean_deg_tokens": -0.03440223264648018,
+  "mean_sem_pos": 0.044871629957946746,
+  "mean_deg_pos": 0.018237906490089186,
+  "mean_sem_maxsim": 0.26465793720935554,
+  "mean_deg_maxsim": 0.49348119637238136,
+  "mean_partial_deg_given_sem": -0.04239716869787244,
+  "mean_partial_sem_given_deg": 0.3990724681311824,
+  "mean_partial_sem_given_len": 0.338020234795841,
+  "mean_partial_deg_given_len": 0.1563217992985864,
+  "n_vs_deg_human": -0.3831336205203045,
+  "n_vs_sem_human": -0.8014171144828386,
+  "n_vs_sem_vs_deg": 0.24604911409560837,
+  "group_counts": {
+    "mid": 735,
+    "high_narr_low_deg": 39,
+    "high_deg_low_narr": 36
+  },
+  "group_means": {
+    "high_deg_low_narr": {
+      "human_pcaught": 44.79672230242224,
+      "n_tokens": 5.555555555555555,
+      "max_sim": 0.589791757426715,
+      "mean_sim": 0.26215441554068064,
+      "semantic": 0.22827658629627207,
+      "semantic_degree": 24.11549451026032
+    },
+    "high_narr_low_deg": {
+      "human_pcaught": 60.02163688966912,
+      "n_tokens": 12.051282051282051,
+      "max_sim": 0.4909861456883618,
+      "mean_sim": 0.19598339267404197,
+      "semantic": 0.40706211558605015,
+      "semantic_degree": 19.558649518909068
+    },
+    "mid": {
+      "human_pcaught": 51.715053307688734,
+      "n_tokens": 9.095238095238095,
+      "max_sim": 0.5437932140974031,
+      "mean_sim": 0.2284475266345742,
+      "semantic": 0.3010841072469192,
+      "semantic_degree": 24.63047317646592
+    }
+  },
+  "inspect_stories": [
+    "schissel_v1-pool",
+    "panic",
+    "bear",
+    "costa"
+  ],
+  "spotcheck_causal_n": 48,
+  "spotcheck_nuclearity_n": 48,
+  "spotcheck_causal": {
+    "plausible": 26,
+    "wrong": 14,
+    "doubtful": 8
+  },
+  "spotcheck_nuclearity": {
+    "plausible": 34,
+    "doubtful": 12,
+    "wrong": 2
+  },
+  "mean_n_causal_edges": 90.58333333333333,
+  "mean_degree": 2.5803931709507513,
+  "mean_isolated_fraction": 0.06648462062488032,
+  "mean_chain_over_n": 0.30161109981534906,
+  "mean_tree_depth": 10.416666666666666,
+  "mean_frac_multinuclear": 0.2585628917951809,
+  "reading": "Lee & Chen degree is weak because it rewards generic similarity to many other clauses, while clause-narrative cosine rewards gist match. Degree adds nothing after clause-narrative cosine. Causal and RST annotations are usable locally and noisy globally."
+}

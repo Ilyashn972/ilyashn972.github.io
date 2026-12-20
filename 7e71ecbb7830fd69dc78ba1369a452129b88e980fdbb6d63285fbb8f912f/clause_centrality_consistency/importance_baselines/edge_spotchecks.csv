@@ -1,0 +1,97 @@
+story,kind,id,span_a,span_b,judgment,note,nucleus
+schissel_v1-pool,causal,5->7,"she spotted a bee hovering near my face,",and she tried to save me from being stung.,plausible,Seeing the bee enables the rescue attempt.,
+schissel_v1-pool,causal,11->12,"So that's when she gave me a little shove,",and I tumbled into the water.,plausible,Direct physical cause of falling in.,
+schissel_v1-pool,causal,12->16,and I tumbled into the water.,"And... my beautiful dress was ruined,",plausible,Falling in the pool ruins the dress.,
+schissel_v1-pool,causal,8->9,"And my aunt had just handed me a glass of champagne,",and I warned her to be careful.,plausible,Holding the glass is why the warning is given.,
+schissel_v1-pool,causal,13->14,"When I resurfaced, gasping for air,","she just started laughing,",plausible,The friend's laugh is a reaction to the resurfacing.,
+schissel_v1-pool,causal,1->5,My best friend pushed me into the pool.,"she spotted a bee hovering near my face,",wrong,Opening announcement treated as a cause of a later setup event. The prompt said an opening that announces a later event is not a cause.,
+schissel_v1-pool,causal,4->5,"And the reason it happened,","she spotted a bee hovering near my face,",wrong,Meta discourse ('the reason it happened') is not an event that causes the bee sighting.,
+schissel_v1-pool,causal,10->11,"'Course friends, y'know, they don't always think things through.","So that's when she gave me a little shove,",doubtful,"Speaker commentary, not a causing event.",
+schissel_v1-pool,causal,12->18,and I tumbled into the water.,"and my cousin just says, ""Just about a few inches more,"" she says, ""and you'd have landed on the cake.""",doubtful,"The fall occasions the joke, but the cousin's remark is not a necessary causal outcome of falling.",
+schissel_v1-pool,causal,14->15,"she just started laughing,",and she apologized profusely.,doubtful,Temporal sequence of two reactions; laughing does not cause the apology.,
+schissel_v1-pool,causal,1->12,My best friend pushed me into the pool.,and I tumbled into the water.,doubtful,"Segment 1 restates the later shove/tumble. The chain-edge adder also links consecutive chain nodes, which can create this shortcut.",
+schissel_v1-pool,causal,12->17,and I tumbled into the water.,"and naturally, the first thing to do was to get out and dry off,",plausible,Getting wet causes the need to dry off.,
+schissel_v1-pool,nuclearity,1-18:18,LEFT [1-12] push into the pool through tumbling into the water,"RIGHT [13-18] resurfacing, reactions, ruined dress, cake joke",plausible,Main event vs aftermath.,left
+schissel_v1-pool,nuclearity,1-12:12,LEFT [1-11] opening through the shove,RIGHT [12] and I tumbled into the water.,doubtful,"Promotes one result clause over the whole setup, including the opening statement of the push.",right
+schissel_v1-pool,nuclearity,6-7:2,LEFT [6] - this was at a fancy hotel garden -,RIGHT [7] and she tried to save me from being stung.,plausible,"Setting as satellite, rescue attempt as nucleus.",right
+schissel_v1-pool,nuclearity,10-11:2,"LEFT [10] 'Course friends, y'know, they don't always think things through.","RIGHT [11] So that's when she gave me a little shove,",plausible,"Commentary as satellite, action as nucleus.",right
+schissel_v1-pool,nuclearity,1-3:3,LEFT [1] My best friend pushed me into the pool.,"RIGHT [2-3] wedding reception, dressed to impress",plausible,Event over setting.,left
+schissel_v1-pool,nuclearity,2-3:2,"LEFT [2] This happened during my cousin's wedding reception,",RIGHT [3] where everyone was dressed to impress.,plausible,Occasion over clothing detail.,left
+schissel_v1-pool,nuclearity,13-14:2,"LEFT [13] When I resurfaced, gasping for air,","RIGHT [14] she just started laughing,",doubtful,Both are reactions; a multinuclear pair would also be defensible.,left
+schissel_v1-pool,nuclearity,16-17:2,"LEFT [16] And... my beautiful dress was ruined,","RIGHT [17] and naturally, the first thing to do was to get out and dry off,",plausible,Outcome over the obvious next action.,left
+schissel_v1-pool,nuclearity,16-18:3,"LEFT [16-17] dress ruined, get out and dry off",RIGHT [18] cousin's cake remark,doubtful,The cake line is a coda/punchline; treating it as equally nuclear keeps it at the top of Marcu scores.,both
+schissel_v1-pool,nuclearity,5-7:3,"LEFT [5] she spotted a bee hovering near my face,","RIGHT [6-7] hotel garden, tried to save me from being stung",doubtful,The rescue attempt is the action; spotting the bee is preparation.,left
+schissel_v1-pool,nuclearity,1-4:4,"LEFT [1-3] push, wedding, dressed to impress","RIGHT [4] And the reason it happened,",plausible,Event span over a discourse hinge.,left
+schissel_v1-pool,nuclearity,8-9:2,"LEFT [8] And my aunt had just handed me a glass of champagne,",RIGHT [9] and I warned her to be careful.,plausible,"The champagne is the setup for the later accident; the warning is a side remark. Either nucleus is arguable, left is acceptable.",left
+panic,causal,18->19,the pressure only got stronger,I could feel my heart pounding in my chest,plausible,Escalating symptoms in the attack.,
+panic,causal,37->38,I started to drop to the ground,luckily the manager got to me in time,plausible,Collapsing creates the need for the catch.,
+panic,causal,38->40,luckily the manager got to me in time,He took me to the staff room,plausible,Rescue enables taking the narrator to the staff room.,
+panic,causal,49->54,It turned out I had been having a panic attack,it taught me to check in with myself,plausible,The diagnosis is what the narrator learned from.,
+panic,causal,14->49,I started to feel a strange tightness,It turned out I had been having a panic attack,plausible,The tightness is part of the attack that is later named.,
+panic,causal,1->8,"Well, I was at work one day",I had been feeling a bit strange,wrong,"Being at work is setting, not a cause of feeling strange. Segment 1 is also linked to many later work actions.",
+panic,causal,12->14,"But then, as I was walking around the warehouse",I started to feel a strange tightness,doubtful,"Circumstance/time, not a cause of the tightness.",
+panic,causal,17->18,leaned against a nearby wall for a bit,the pressure only got stronger,wrong,Leaning is a response to the pressure; it does not make the pressure stronger.,
+panic,causal,20->27,"Next thing I know, I started seeing spots",Suddenly I heard a voice coming from across the warehouse.,wrong,Temporal succession. Seeing spots does not cause the manager to call out. This edge is added because both nodes sit on the causal chain.,
+panic,causal,35->37,The manager started walking towards me,I started to drop to the ground,wrong,The manager approaching does not cause the collapse.,
+panic,causal,47->49,the pressure in my chest slowly eased up,It turned out I had been having a panic attack,wrong,Recovery does not cause the diagnosis; the diagnosis explains the earlier attack.,
+panic,causal,11->14,not having eaten yet that day,I started to feel a strange tightness,doubtful,"The narrator first blamed hunger, but the story later identifies a panic attack.",
+panic,nuclearity,1-56:56,LEFT [1-26] work setup and the attack,"RIGHT [27-56] manager, rescue, diagnosis, lesson",plausible,Two main halves of the story.,both
+panic,nuclearity,1-26:26,LEFT [1-11] work and early unease,RIGHT [12-26] tightness through fear,plausible,Attack over setup.,right
+panic,nuclearity,6-7:2,LEFT [6] I had been working for a few hours,RIGHT [7] it was getting late,plausible,Two setting details of similar weight.,both
+panic,nuclearity,27-28:2,LEFT [27] Suddenly I heard a voice coming from across the warehouse.,RIGHT [28] It was the manager,plausible,The new event over the identification. Marcu still leaves [27] near the bottom because later promotions skip it.,left
+panic,nuclearity,46-47:2,LEFT [46] After a few minutes,RIGHT [47] the pressure in my chest slowly eased up,plausible,Time phrase as satellite.,right
+panic,nuclearity,8-11:4,"LEFT [8-9] feeling strange, lightheaded","RIGHT [10-11] chalked it up to hunger, not eaten",doubtful,The mistaken hunger explanation is promoted over the first symptoms.,right
+panic,nuclearity,1-11:11,"LEFT [1-7] at work, usual job, getting late",RIGHT [8-11] feeling strange through hunger explanation,doubtful,"Acceptable as setup vs first symptoms, but the later promotion of [11] 'not having eaten yet that day' is a weak nucleus for the whole opening.",right
+panic,nuclearity,27-39:39,"LEFT [27-34] hearing the manager, trying to yell",RIGHT [35-39] manager walks over and catches the narrator,plausible,The catch is the rescue event.,right
+panic,nuclearity,35-37:3,"LEFT [35-36] manager walking, world going dark",RIGHT [37] I started to drop to the ground,doubtful,Dropping is the central event of this span; multinuclear keeps walking and darkness equally promoted.,both
+panic,nuclearity,20-26:26,"LEFT [20-24] spots, sweat, cannot catch breath","RIGHT [25-26] scared, didn't know what to do",plausible,Symptoms over the fear reaction.,left
+panic,nuclearity,52-53:2,LEFT [52] It was never a fun experience,RIGHT [53] it really could have been much worse,doubtful,Two evaluations; multinuclear would be more natural.,right
+panic,nuclearity,1-2:2,"LEFT [1] Well, I was at work one day",RIGHT [2] I was doing my usual job,doubtful,Both are setting. Marking 'usual job' as nucleus is arbitrary.,right
+bear,causal,90->98,"and there was the biggest old bear I'd ever seen in my life,",and he made for me.,plausible,Encountering the bear leads to the charge.,
+bear,causal,94->98,and nothing happened.,and he made for me.,plausible,The gun failing leaves the narrator unable to stop the bear.,
+bear,causal,98->101,and he made for me.,"I ran as hard as I could go,",plausible,The charge causes the flight.,
+bear,causal,112->113,"I made a quick turn to the left,",and that old bear went right on in.,plausible,The dodge sends the bear through the cabin door.,
+bear,causal,80->84,"So you know who YOU KNOW WHO got the high card,",and I go out bear hunting.,plausible,Losing the card cut sends the narrator out.,
+bear,causal,76->80,so we all decided that we'd cut the cards.,"So you know who YOU KNOW WHO got the high card,",plausible,The card cut produces the high card.,
+bear,causal,33->40,"so I left them talk me into it,","So we took an airplane out of Fort Wayne,",plausible,Agreeing to go enables the trip.,
+bear,causal,57->58,those guys weren't any more hot about going out in those woods and looking for a bear than I was.,"We sat around there for three or four days,",plausible,Reluctance explains staying in the cabin.,
+bear,causal,1->11,This is a story about three of my friends,and we became quite good friends.,wrong,Story-orientation sentence treated as a cause of becoming friends.,
+bear,causal,11->14,and we became quite good friends.,"So being big macho men that we all were,",wrong,Friendship does not cause the 'macho men' characterization.,
+bear,causal,11->29,and we became quite good friends.,one of them got the idea they'd like to go bear hunting up in Canada.,doubtful,Friendship is background; it is not a direct cause of the hunting idea.,
+bear,causal,95->94,I'd forgot to LOAD that turkey.,and nothing happened.,wrong,"The unloaded gun is the true cause of the misfire, but the explanation is told after the misfire. The raw annotation also listed the reverse direction; the loader drops later-to-earlier edges, so this link can disappear from the scored graph.",
+bear,nuclearity,1-122:122,"LEFT [1-39] friends, farm hunting, being talked into the trip","RIGHT [40-122] Canada trip, card cut, bear chase, punchline",plausible,The hunt is the story; the friendship is setup.,right
+bear,nuclearity,28-29:2,"LEFT [28] After we'd been acquainted for several years,",RIGHT [29] one of them got the idea they'd like to go bear hunting up in Canada.,plausible,"Time phrase as satellite, initiating idea as nucleus.",right
+bear,nuclearity,12-13:2,"LEFT [12] I was the kid from the farm,",RIGHT [13] the other three guys all lived in the city.,plausible,Contrast of two setting facts.,both
+bear,nuclearity,19-21:3,LEFT [19] I never really enjoyed hunting.,"RIGHT [20-21] farm upbringing, outdoors not exciting",plausible,Attitude over explanation.,left
+bear,nuclearity,37-38:2,LEFT [37] Be about my luck the bear would wind up hunting me.,"RIGHT [38] But as I said,",plausible,Joke over a discourse restart.,left
+bear,nuclearity,1-39:39,LEFT [1-11] meeting the friends,RIGHT [12-39] farm life and agreeing to the bear hunt,plausible,The decision to hunt is closer to the plot than the meeting story.,right
+bear,nuclearity,30-39:10,"LEFT [30-38] reluctance, dislike of hunting, joke about luck",RIGHT [39] I left them talk me into it.,wrong,"A restatement of [33] is marked as nucleus of the whole reluctance span, so the restatement is promoted and the earlier decision can drop.",right
+bear,nuclearity,16-17:2,"LEFT [16] and they'd come out,",RIGHT [17] and help me do chores and things like that.,doubtful,Coming out to the farm is the visit; chores are one activity during it.,right
+bear,nuclearity,24-25:2,"LEFT [24] Things went on,","RIGHT [25] we did this for several years,",plausible,Empty continuer as satellite.,right
+bear,nuclearity,1-5:5,"LEFT [1-3] story about friends, 1949, started college","RIGHT [4-5] met them before, became friends",plausible,"Correction/friendship over the opening orientation. Still, [1] later gets a low Marcu score.",right
+bear,nuclearity,40-122:83,LEFT [40-66] travel and waiting in the cabin,RIGHT [67-122] decision to hunt through the punchline,plausible,The hunt itself over the trip and waiting.,right
+bear,nuclearity,14-17:4,"LEFT [14] So being big macho men that we all were,","RIGHT [15-17] come out to the farm and hunt, chores",plausible,The hunting habit over the characterization.,right
+costa,causal,18->19,"So, they went to get her out of bed,","and she passed out,",plausible,Getting her out of bed while still under ether causes the faint.,
+costa,causal,8->19,She was still under ether.,"and she passed out,",plausible,Being under ether is an enabling condition for passing out when moved.,
+costa,causal,19->20,"and she passed out,",and they had to put her back in bed.,plausible,The faint forces them to put her back.,
+costa,causal,12->13,"So, Victoria saw the chair,","and she said to the nurse, “What’s this chair doing here?”",plausible,Seeing the chair prompts the question.,
+costa,causal,67->68,"The nurse hung up the phone and came to me. She said, “Mrs. Costa, has your daughter ever had a fainting spell?”","“Oh my God!” I said, “Don’t tell me you’re running for my daughter!”",plausible,The nurse's question causes the mother's alarm.,
+costa,causal,162->163,"I said, “Mike, we lost Marie. Marie died.” It was just a shock.",My husband had a heart attack.,plausible,Hearing of the death is followed by the husband's heart attack; the story presents this as the shock.,
+costa,causal,1->5,My daughter died.,She had an operation for appendicitis.,wrong,The opening announces the outcome. The operation does not happen because she died; the death is later. Raw annotation also listed later events as causes of segment 1.,
+costa,causal,1->92,My daughter died.,"And just as I turned my back, my daughter passed away.",wrong,"Restatement of the same death, treated as cause and effect.",
+costa,causal,90->92,"I went hysterical, you know what I mean? She was only eighteen years old.","And just as I turned my back, my daughter passed away.",wrong,The mother's hysteria does not cause the death. The annotation reverses the natural order of reaction and event.,
+costa,causal,129->130,"Well, that’s this one. This is a picture of Rita.",She went down like lightning.,wrong,"A picture comment is not a cause of Rita collapsing. Hearing that Marie died is the cause, and that link is missing here.",
+costa,causal,22->145,"but I blame them for the blood clot she got, taking her out of bed.","Later, they said it was a blood clot.",doubtful,The mother's blame is not what caused the later medical statement.,
+costa,causal,92->122,"And just as I turned my back, my daughter passed away.",I was so hysterical.,plausible,"The death causes the later hysteria, though [90] already described hysteria before the death was narrated.",
+costa,nuclearity,1-194:194,"LEFT [1-92] death, operation, hospital collapse, Marie dies","RIGHT [93-194] aftermath, Rita's fall, family reactions, coda",plausible,"Death and aftermath are both central to this telling. Because the split is multinuclear, many opening clauses keep high Marcu scores.",both
+costa,nuclearity,8-9:2,LEFT [8] She was still under ether.,"RIGHT [9] Back then, they used a lot of ether.",plausible,Patient state over a general remark.,left
+costa,nuclearity,18-19:2,"LEFT [18] So, they went to get her out of bed,","RIGHT [19] and she passed out,",plausible,The collapse is the event; getting her up is the attempt.,right
+costa,nuclearity,21-22:2,"LEFT [21] See, here, she never – I don’t know if they knew or what,","RIGHT [22] but I blame them for the blood clot she got, taking her out of bed.",plausible,The blame/causal claim over the hesitation.,right
+costa,nuclearity,12-20:9,LEFT [12-17] Victoria questions the nurse,"RIGHT [18-20] they get Marie out of bed, she passes out",plausible,The harmful action over the argument.,right
+costa,nuclearity,10-11:2,LEFT [10] There was a chair there.,"RIGHT [11] They were just starting to get people out of bed, you know.",plausible,Hospital practice over the chair detail.,right
+costa,nuclearity,23-25:3,"LEFT [23-24] walking around to come home, waiting for the call",RIGHT [25] I didn’t have a phone then.,plausible,Main situation over a side fact.,left
+costa,nuclearity,1-5:5,LEFT [1] My daughter died.,"RIGHT [2-5] twenty-eight years, date, hospital, appendicitis",doubtful,The death announcement and the operation are not equal list items; the announcement is an abstract of the whole story.,both
+costa,nuclearity,4-5:2,LEFT [4] She died at Methodist Hospital.,RIGHT [5] She had an operation for appendicitis.,doubtful,"Death vs the earlier operation: both matter, but they are not a simple list.",both
+costa,nuclearity,2-3:2,LEFT [2] It’ll be twenty-eight years this month.,"RIGHT [3] The thirtieth of this month, yeah.",plausible,Date elaboration as a pair.,both
+costa,nuclearity,6-7:2,"LEFT [6] It was late Saturday afternoon when they operated, very late.","RIGHT [7] Sunday morning, my oldest daughter, Victoria, went to the hospital to see how she was.",plausible,Two successive time points in the hospital sequence.,both
+costa,nuclearity,30-38:9,"LEFT [30-37] clothes ready, cooking, coffee for Marie","RIGHT [38] Since she’s gone, I never forget that.",wrong,"A later reflection is marked as nucleus of the earlier home-preparation scene, so the coffee ritual can outrank the preparations.",right

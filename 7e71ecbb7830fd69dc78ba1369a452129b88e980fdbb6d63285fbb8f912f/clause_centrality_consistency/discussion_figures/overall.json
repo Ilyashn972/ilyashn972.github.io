@@ -1,0 +1,266 @@
+{
+  "n_stories": 12,
+  "n_segments": 810,
+  "n_human_recalls": 1129,
+  "mean_summary_vs_human": 0.7432910038143533,
+  "concat_summary_vs_human": 0.7804146086426649,
+  "mean_human_split_half": 0.9078514428471075,
+  "mean_summary_q1": 0.6985954574221518,
+  "mean_summary_q4": 0.572866821076604,
+  "mean_q1_pcaught": 52.38262543301051,
+  "mean_q4_pcaught": 72.20351545355503,
+  "mean_q1_q4_n": 0.4681577424787715,
+  "mean_q1_q4_char": 0.5156980162071916,
+  "mean_char_q1_vs_human": 0.6963528814875898,
+  "mean_char_q4_vs_human": 0.5703711484855681,
+  "representative_stories": [
+    {
+      "story": "schissel_v1-pool",
+      "length_class": "short",
+      "blurb": "Pool / bee at a wedding reception",
+      "n_segments": 18,
+      "n_human": 54,
+      "rho_pooled": 0.8376421923474663,
+      "rho_q1": 0.8797946356585795,
+      "rho_q4": 0.40809528602725814
+    },
+    {
+      "story": "panic",
+      "length_class": "medium",
+      "blurb": "Warehouse panic attack",
+      "n_segments": 56,
+      "n_human": 100,
+      "rho_pooled": 0.6525255649475347,
+      "rho_q1": 0.7186834407621032,
+      "rho_q4": 0.2889191850316001
+    },
+    {
+      "story": "bear",
+      "length_class": "medium-long",
+      "blurb": "College friends and a bear hunt",
+      "n_segments": 122,
+      "n_human": 100,
+      "rho_pooled": 0.8061862625995244,
+      "rho_q1": 0.6323229469301511,
+      "rho_q4": 0.7229800167501554
+    },
+    {
+      "story": "costa",
+      "length_class": "long",
+      "blurb": "Daughter\u2019s death and later heart attacks",
+      "n_segments": 194,
+      "n_human": 93,
+      "rho_pooled": 0.5327589708455768,
+      "rho_q1": 0.675838784377509,
+      "rho_q4": 0.40613536835125685
+    }
+  ],
+  "clauses": {
+    "schissel_v1-pool": [
+      {
+        "segment_id": 1,
+        "role": "stable high",
+        "short": "pushed me into the pool"
+      },
+      {
+        "segment_id": 9,
+        "role": "rising",
+        "short": "I warned her to be careful"
+      },
+      {
+        "segment_id": 4,
+        "role": "falling",
+        "short": "And the reason it happened"
+      },
+      {
+        "segment_id": 17,
+        "role": "stable low",
+        "short": "get out and dry off"
+      }
+    ],
+    "panic": [
+      {
+        "segment_id": 14,
+        "role": "stable high",
+        "short": "strange tightness"
+      },
+      {
+        "segment_id": 7,
+        "role": "rising",
+        "short": "it was getting late"
+      },
+      {
+        "segment_id": 55,
+        "role": "falling",
+        "short": "make sure to properly rest"
+      },
+      {
+        "segment_id": 50,
+        "role": "stable low",
+        "short": "I escaped from the situation"
+      }
+    ],
+    "bear": [
+      {
+        "segment_id": 29,
+        "role": "stable high",
+        "short": "bear hunting up in Canada"
+      },
+      {
+        "segment_id": 59,
+        "role": "rising",
+        "short": "played cards"
+      },
+      {
+        "segment_id": 91,
+        "role": "falling",
+        "short": "never seen a PICTURE that big"
+      },
+      {
+        "segment_id": 4,
+        "role": "stable low",
+        "short": "Actually I met them before that"
+      }
+    ],
+    "costa": [
+      {
+        "segment_id": 1,
+        "role": "stable high",
+        "short": "My daughter died"
+      },
+      {
+        "segment_id": 6,
+        "role": "rising",
+        "short": "late Saturday afternoon"
+      },
+      {
+        "segment_id": 164,
+        "role": "falling",
+        "short": "Yes, he had a heart attack"
+      },
+      {
+        "segment_id": 55,
+        "role": "stable low",
+        "short": "I\u2019ll be right over"
+      }
+    ]
+  },
+  "percentile_table": [
+    {
+      "measure": "summary_pooled",
+      "measure_label": "Summary p-caught (pooled)",
+      "mean_spearman_vs_human": 0.7432910038143533,
+      "bottom_quintile": 1,
+      "top_quintile": 5,
+      "bottom_mean_human": 30.736250581650125,
+      "top_mean_human": 77.02690068999418,
+      "bottom_n_stories": 12,
+      "top_n_stories": 12,
+      "top_minus_bottom": 46.29065010834405
+    },
+    {
+      "measure": "semantic",
+      "measure_label": "Clause\u2013narrative semantic",
+      "mean_spearman_vs_human": 0.4081422920615864,
+      "bottom_quintile": 1,
+      "top_quintile": 5,
+      "bottom_mean_human": 43.05314602930099,
+      "top_mean_human": 66.73370234576625,
+      "bottom_n_stories": 12,
+      "top_n_stories": 12,
+      "top_minus_bottom": 23.680556316465257
+    },
+    {
+      "measure": "semantic_degree",
+      "measure_label": "Lee & Chen semantic degree",
+      "mean_spearman_vs_human": 0.09063692744073994,
+      "bottom_quintile": 1,
+      "top_quintile": 5,
+      "bottom_mean_human": 51.536062251076544,
+      "top_mean_human": 56.568841748217494,
+      "bottom_n_stories": 12,
+      "top_n_stories": 12,
+      "top_minus_bottom": 5.03277949714095
+    },
+    {
+      "measure": "causal",
+      "measure_label": "Trabasso causal degree",
+      "mean_spearman_vs_human": 0.29055432208285675,
+      "bottom_quintile": 1,
+      "top_quintile": 5,
+      "bottom_mean_human": 47.588285899972796,
+      "top_mean_human": 68.18853812108026,
+      "bottom_n_stories": 12,
+      "top_n_stories": 12,
+      "top_minus_bottom": 20.60025222110746
+    },
+    {
+      "measure": "causal_chain",
+      "measure_label": "Causal-chain membership",
+      "mean_spearman_vs_human": 0.3384921424218054,
+      "bottom_quintile": 1,
+      "top_quintile": 5,
+      "bottom_mean_human": null,
+      "top_mean_human": 67.50076640229994,
+      "bottom_n_stories": 0,
+      "top_n_stories": 10,
+      "top_minus_bottom": null
+    },
+    {
+      "measure": "hierarchical",
+      "measure_label": "Marcu promotion",
+      "mean_spearman_vs_human": 0.21414515098124384,
+      "bottom_quintile": 1,
+      "top_quintile": 5,
+      "bottom_mean_human": 48.31597849612749,
+      "top_mean_human": 64.3119122862878,
+      "bottom_n_stories": 12,
+      "top_n_stories": 11,
+      "top_minus_bottom": 15.9959337901603
+    }
+  ],
+  "causal_chain_on_off": {
+    "on_chain_mean_human": 68.52774648140537,
+    "off_chain_mean_human": 50.739137530759585,
+    "n_stories_on": 12,
+    "n_stories_off": 12,
+    "gap": 17.788608950645788
+  },
+  "causal_chain_percentile_points": {
+    "off_percentile": 36.229970913999395,
+    "on_percentile": 86.22997091399941,
+    "off_human": 50.739137530759585,
+    "on_human": 68.52774648140537,
+    "off_human_sem": 2.7012708566159773,
+    "on_human_sem": 2.1389943582808595
+  },
+  "summary_top_human": 77.02690068999418,
+  "summary_bottom_human": 30.736250581650125,
+  "lee_top_human": 56.568841748217494,
+  "lee_bottom_human": 51.536062251076544,
+  "semantic_top_human": 66.73370234576625,
+  "semantic_bottom_human": 43.05314602930099,
+  "causal_top_human": 68.18853812108026,
+  "causal_bottom_human": 47.588285899972796,
+  "marcu_top_human": 64.3119122862878,
+  "marcu_bottom_human": 48.31597849612749,
+  "chain_top_human": 68.52774648140537,
+  "chain_bottom_human": 50.739137530759585,
+  "costa_rho": 0.5327589708455768,
+  "costa_split_half": 0.7801599708060116,
+  "measure_mean_rho": {
+    "summary_pooled": 0.7432910038143533,
+    "semantic": 0.4081422920615864,
+    "semantic_degree": 0.09063692744073994,
+    "causal": 0.29055432208285675,
+    "causal_chain": 0.3384921424218054,
+    "hierarchical": 0.21414515098124384
+  },
+  "length_axis_primary": "n_keypoints",
+  "percentile_bins": "within-story quintiles of average-tie percentile rank",
+  "notes": [
+    "Headline rho is the mean of 12 within-story Spearman correlations.",
+    "Percentile curves average story-level quintile means with equal story weight.",
+    "Causal-chain membership is binary; some quintiles are empty."
+  ]
+}

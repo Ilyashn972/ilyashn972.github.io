@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Follow-up on four suggestions — report for Doron</title>
+  <style>
+    :root {
+      --ink:#1a2332; --muted:#5a6577; --line:#d8dee8; --bg:#f7f8fa;
+      --card:#fff; --accent:#1f4e79; --soft:#eef2f7; --ok:#1e7a46;
+    }
+    body { margin:0; font-family: Georgia, "Times New Roman", serif; color:var(--ink);
+           background:var(--bg); line-height:1.6; }
+    .wrap { max-width:980px; margin:0 auto; padding:1.5rem 1.1rem 3rem; }
+    h1,h2,h3 { font-family: system-ui, -apple-system, sans-serif; font-weight:600; }
+    h1 { font-size:1.65rem; line-height:1.25; }
+    h2 { font-size:1.2rem; margin-top:2.1rem; padding-top:.55rem; border-top:1px solid var(--line); }
+    h3 { font-size:1.02rem; margin:1.3rem 0 .4rem; }
+    .muted { color:var(--muted); }
+    .nav { font-family:system-ui,sans-serif; font-size:.85rem; }
+    a { color:#0645ad; }
+    .callout { background:#e8f6ee; border:1px solid #b7dfc6; border-left:4px solid var(--ok);
+                border-radius:6px; padding:.9rem 1rem; margin:1rem 0; }
+    .note { background:#fff8e8; border:1px solid #ead7a4; border-left:4px solid #c48a12;
+            border-radius:6px; padding:.9rem 1rem; margin:1rem 0; }
+    .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:.75rem; }
+    .stat { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:.75rem .9rem; }
+    .stat .v { font-family:system-ui,sans-serif; font-size:1.2rem; font-weight:600; color:var(--accent); }
+    .stat .l { font-family:system-ui,sans-serif; font-size:.75rem; color:var(--muted); margin-top:.2rem; }
+    table { border-collapse:collapse; width:100%; font-size:.88rem; font-family:system-ui,sans-serif; background:var(--card); }
+    th,td { border-bottom:1px solid var(--line); padding:.4rem .55rem; text-align:left; vertical-align:top; }
+    th { font-size:.72rem; text-transform:uppercase; color:var(--muted); background:var(--soft); }
+    td.num, th.num { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
+    .scroll { overflow-x:auto; }
+    ul.links { padding-left:1.2rem; }
+    ul.links li { margin:.25rem 0; }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size:.86em; }
+    blockquote { margin:1rem 0; padding:.2rem 0 .2rem 1rem; border-left:3px solid var(--line); color:var(--muted); }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <p class="nav">
+    <a href="index.html">Reports index</a> ·
+    <a href="doron_followup_report.html">Previous follow-up</a> ·
+    <a href="../clause_centrality_consistency/discussion_figures/index.html">Discussion figures</a>
+  </p>
+
+  <h1>Follow-up on four suggestions</h1>
+  <p class="muted">
+    Report for Doron. Human recall is the benchmark. Importance is segment p-caught:
+    the share of texts that catch each story segment. Rankings are compared with Spearman ρ,
+    averaged over the 12 stories. This report and the source pages linked below are prepared
+    for GitHub Pages.
+  </p>
+
+  <div class="callout">
+    <strong>Short answer.</strong>
+    Matching summaries to the full human length histogram leaves agreement with human recall
+    almost unchanged (ρ = 0.746, against 0.743 pooled). Pairwise semantic degree is weak because
+    it rewards clauses that resemble many other clauses; clause–narrative cosine rewards gist.
+    Short summaries and short human recalls both use higher-fan-out clauses. That compression
+    marks which clauses fall as summaries lengthen, and it does not by itself explain the
+    short-versus-long ranking change. Discussion figures for Misha are ready.
+  </div>
+
+  <div class="stats">
+    <div class="stat"><div class="v">0.746</div><div class="l">Length-distribution match vs human ρ</div></div>
+    <div class="stat"><div class="v">0.091</div><div class="l">Lee &amp; Chen degree vs human ρ</div></div>
+    <div class="stat"><div class="v">4.3 → 1.4</div><div class="l">Summary mapping size, short then long</div></div>
+    <div class="stat"><div class="v">19%</div><div class="l">Segments whose p-caught falls ≥10 points</div></div>
+  </div>
+
+  <h2>The four suggestions</h2>
+  <blockquote>
+    Length matching: match the entire human length distribution, by binning summaries and
+    recalls and averaging summary p-caught profiles weighted by the fraction of human recalls
+    in each bin.<br/><br/>
+    Importance baselines: understand why pairwise semantic centrality correlates so weakly
+    compared with clause–narrative similarity, and inspect a few causal networks and
+    rhetorical trees.<br/><br/>
+    Importance and abstraction: compare mapping size of output clauses as a function of
+    text length; ask how much ranking change is associated with mapping size; examine
+    clauses that become less likely to be caught as summaries become longer.<br/><br/>
+    Figures: prepare profiles, length-evolution curves, and human recall versus importance
+    percentile, for discussion with Misha.
+  </blockquote>
+
+  <h2>1. Length matching to the full human distribution</h2>
+  <p>
+    The previous check kept the 25% of GPT-4o summaries closest to the median human recall
+    length. That lowered mean ρ from 0.743 to 0.715. The new check bins summaries and human
+    recalls by character length, computes summary p-caught in each bin, and averages those
+    profiles with weights equal to the fraction of human recalls in each bin. The primary
+    bins are the human length quartiles. Quintiles, equal-width bins, and a kernel reweight
+    are sensitivity checks.
+  </p>
+  <div class="scroll"><table>
+    <thead><tr>
+      <th>Ranking vs human p-caught</th>
+      <th class="num">All segments</th>
+      <th class="num">Middle segments</th>
+    </tr></thead>
+    <tbody>
+      <tr><td>Pooled GPT-4o summaries</td><td class="num">0.743</td><td class="num">0.574</td></tr>
+      <tr><td>Previous median-length match</td><td class="num">0.715</td><td class="num">0.523</td></tr>
+      <tr><td>Human-quartile distribution match</td><td class="num">0.746</td><td class="num">0.564</td></tr>
+      <tr><td>Human 5-quantile bins</td><td class="num">0.744</td><td class="num">0.569</td></tr>
+      <tr><td>Equal-width bins</td><td class="num">0.749</td><td class="num">0.567</td></tr>
+      <tr><td>Kernel reweight</td><td class="num">0.747</td><td class="num">0.564</td></tr>
+      <tr><td>Human split-half ceiling</td><td class="num">0.908</td><td class="num">0.850</td></tr>
+    </tbody>
+  </table></div>
+  <p>
+    The quartile-matched profile agrees with the pooled profile at ρ = 0.984.
+    It beats the pooled map on 6 of 12 stories and beats the median-length match on 9 of 12.
+    Mean 91% of human recalls fall inside the summary length range. Boyscout’s shortest
+    human quartile had only 3 summaries, so that bin was merged with the next quartile.
+    Matching helps Costa most (0.533 to 0.605), where summaries pile into the longest
+    human quartile.
+  </p>
+  <div class="note">
+    Summary–recall agreement is only weakly sensitive to the summary-length distribution.
+    The earlier drop came from using a smaller summary subset. Reweighting to the human
+    histogram moves all-segment ρ by about +0.003 from the pooled map.
+  </div>
+  <h3>Pages</h3>
+  <ul class="links">
+    <li><a href="https://ilyashn972.github.io/7e71ecbb7830fd69dc78ba1369a452129b88e980fdbb6d63285fbb8f912f/clause_centrality_consistency/length_distribution_match/index.html">Length-distribution match tables</a></li>
+    <li><a href="https://ilyashn972.github.io/7e71ecbb7830fd69dc78ba1369a452129b88e980fdbb6d63285fbb8f912f/clause_centrality_consistency/length_distribution_match/detailed.html">Length-distribution match write-up</a></li>
+  </ul>
+
+  <h2>2. Importance baselines</h2>
+  <p>
+    Clause–narrative cosine predicts human p-caught at ρ = 0.408. Lee &amp; Chen semantic
+    degree predicts it at 0.091. The two scores agree with each other at only 0.353.
+    Degree is the sum of a clause’s cosine similarities to every other clause in the same
+    story, so it ranks clauses by resemblance to the rest of the story. After cosine is
+    partialled out, degree predicts humans at −0.042. After degree is partialled out,
+    cosine still predicts humans at 0.399.
+  </p>
+  <p>
+    The clause texts match that reading. High-degree, low-narrative clauses are shorter
+    (mean 5.6 tokens) and less recalled (mean human p-caught 45). Examples:
+    hester_v1-park “I looked around once more.”; bear “So we got up there,”;
+    costa “I said, ‘All right.’” High-narrative, low-degree clauses are longer
+    (12.1 tokens) and more recalled (mean 60). Examples:
+    schissel_v1-pool “My best friend pushed me into the pool.”;
+    panic “Suddenly I heard a voice coming from across the warehouse.”;
+    bear “I never really enjoyed hunting.”
+  </p>
+  <p>
+    Causal networks and rhetorical trees were inspected on schissel_v1-pool, panic, bear,
+    and costa. Of 48 sampled causal edges, 26 were plausible, 8 doubtful, and 14 wrong.
+    Of 48 sampled nuclearity decisions, 34 were plausible, 12 doubtful, and 2 wrong.
+    Local physical links are often right: “she gave me a little shove” causes
+    “I tumbled into the water.” Openings, setting, and commentary are sometimes treated
+    as causes: the pool opening is linked as a cause of spotting the bee. Costa’s causal
+    chain has 11 of 194 clauses and stops before “My husband had a heart attack.”
+    RST nuclearity is often locally sensible. Marcu scores then inherit every promotion,
+    including a few bad ones, such as Bear marking the restatement
+    “I left them talk me into it.” as nucleus of the reluctance span.
+  </p>
+  <h3>Pages</h3>
+  <ul class="links">
+    <li><a href="https://ilyashn972.github.io/7e71ecbb7830fd69dc78ba1369a452129b88e980fdbb6d63285fbb8f912f/clause_centrality_consistency/importance_baselines/index.html">Semantic-gap findings</a></li>
+    <li><a href="https://ilyashn972.github.io/7e71ecbb7830fd69dc78ba1369a452129b88e980fdbb6d63285fbb8f912f/clause_centrality_consistency/importance_baselines/examples.html">Clause disagreements</a></li>
+    <li><a href="https://ilyashn972.github.io/7e71ecbb7830fd69dc78ba1369a452129b88e980fdbb6d63285fbb8f912f/clause_centrality_consistency/importance_baselines/annotations.html">Causal networks and rhetorical trees</a></li>
+    <li><a href="https://ilyashn972.github.io/7e71ecbb7830fd69dc78ba1369a452129b88e980fdbb6d63285fbb8f912f/clause_centrality_consistency/importance_baselines/detailed.html">Baselines write-up</a></li>
+  </ul>
+
+  <h2>3. Importance and abstraction</h2>
+  <p>
+    Mapping size is the number of story segments linked to one output clause.
+    Mean mapping size, averaged over stories:
+  </p>
+  <div class="scroll"><table>
+    <thead><tr>
+      <th>Source</th>
+      <th class="num">Short quartile</th>
+      <th class="num">Long quartile</th>
+    </tr></thead>
+    <tbody>
+      <tr><td>GPT-4o summaries</td><td class="num">4.3</td><td class="num">1.4</td></tr>
+      <tr><td>Human recalls</td><td class="num">3.8</td><td class="num">1.8</td></tr>
+    </tbody>
+  </table></div>
+  <p>
+    Within-story Spearman of mean mapping size versus character length is −0.799 for
+    summaries and −0.335 for human recalls. Both curves fall as texts get longer; the
+    summary curve is steeper. In 200-character bins that contain both sources, summaries
+    average mapping size 3.28 and human recalls 3.11. This is the compression pattern
+    the random-tree memory discussion points to. No formal random-tree model was fit.
+  </p>
+  <p>
+    Restricting catches to fan-out-1 clauses raises short-versus-long ranking agreement
+    only from 0.468 to 0.501. Multi-segment catches alone agree at 0.333. Short summaries
+    barely use one-to-one maps, so Q1 fan-out-1 rankings versus human recall are weak
+    (0.329). Mapping size does mark which clauses fall: among segments whose p-caught
+    drops by at least 10 points, 99.9% of short-summary catches are multi-segment only.
+    The overall ranking reshuffle also includes many local details that rise in long
+    summaries.
+  </p>
+  <p>
+    From the short quartile to the long quartile, 19.0% of segments lose at least
+    10 points of p-caught, and 52.6% gain at least 10 points. Rising is more common
+    because long summaries catch more of the story. Falling is still common enough to
+    matter. Representative curves:
+  </p>
+  <ul>
+    <li>Bear restatement, “I’d never even seen a PICTURE of one THAT big.”: 67% → 3%. Human recall 47%. The neighboring “biggest old bear I’d ever seen” stays high.</li>
+    <li>Costa restatement, “Yes, he had a heart attack.”: 74% → 20%. Human recall 65%. “My husband had a heart attack.” stays at 100% in long summaries.</li>
+    <li>Panic ending, “make sure to properly rest”: 78% → 13%. Human recall 72%.</li>
+    <li>Costa local price, “ten dollars more for her board”: 14% → 93%. Human recall 26%. This one rises.</li>
+  </ul>
+  <h3>Pages</h3>
+  <ul class="links">
+    <li><a href="https://ilyashn972.github.io/7e71ecbb7830fd69dc78ba1369a452129b88e980fdbb6d63285fbb8f912f/clause_centrality_consistency/importance_abstraction/index.html">Importance and abstraction overview</a></li>
+    <li><a href="https://ilyashn972.github.io/7e71ecbb7830fd69dc78ba1369a452129b88e980fdbb6d63285fbb8f912f/clause_centrality_consistency/importance_abstraction/curves.html">Individual p-caught curves</a></li>
+    <li><a href="https://ilyashn972.github.io/7e71ecbb7830fd69dc78ba1369a452129b88e980fdbb6d63285fbb8f912f/clause_centrality_consistency/importance_abstraction/detailed.html">Importance and abstraction write-up</a></li>
+  </ul>
+
+  <h2>4. Figures for discussion with Misha</h2>
+  <p>
+    The figure page uses the same four stories throughout: schissel_v1-pool (short),
+    panic (medium), bear (medium-long), and costa (long).
+  </p>
+  <ul>
+    <li>
+      Human and pooled summary p-caught profiles along each narrative, with scatters.
+      Mean within-story ρ is 0.743. Representative ρ: pool 0.838, panic 0.653,
+      bear 0.806, costa 0.533.
+    </li>
+    <li>
+      Evolution of p-caught with summary length, for the whole narrative and for
+      individual clauses. Mean catch rate rises from 52.4% in short summaries to
+      72.2% in long summaries. Agreement with human recall falls from 0.699 to 0.573.
+    </li>
+    <li>
+      Human recall probability versus importance quintile. Summary p-caught gives a
+      steep gradient: bottom quintile human recall 30.7%, top quintile 77.0%.
+      Lee &amp; Chen degree is nearly flat: 51.5% versus 56.6%, and its top quintile
+      sits below its fourth quintile (61.4%).
+    </li>
+  </ul>
+  <div class="scroll"><table>
+    <thead><tr>
+      <th>Measure</th>
+      <th class="num">Bottom quintile human %</th>
+      <th class="num">Top quintile human %</th>
+      <th class="num">Mean ρ vs human</th>
+    </tr></thead>
+    <tbody>
+      <tr><td>Summary p-caught</td><td class="num">30.7</td><td class="num">77.0</td><td class="num">0.743</td></tr>
+      <tr><td>Clause–narrative cosine</td><td class="num">43.1</td><td class="num">66.7</td><td class="num">0.408</td></tr>
+      <tr><td>Trabasso causal degree</td><td class="num">47.6</td><td class="num">68.2</td><td class="num">0.291</td></tr>
+      <tr><td>Causal-chain membership (off vs on)</td><td class="num">50.7</td><td class="num">68.5</td><td class="num">0.338</td></tr>
+      <tr><td>Marcu promotion</td><td class="num">48.3</td><td class="num">64.3</td><td class="num">0.214</td></tr>
+      <tr><td>Lee &amp; Chen degree</td><td class="num">51.5</td><td class="num">56.6</td><td class="num">0.091</td></tr>
+    </tbody>
+  </table></div>
+  <h3>Pages</h3>
+  <ul class="links">
+    <li><a href="https://ilyashn972.github.io/7e71ecbb7830fd69dc78ba1369a452129b88e980fdbb6d63285fbb8f912f/clause_centrality_consistency/discussion_figures/index.html">Discussion figures</a></li>
+    <li><a href="https://ilyashn972.github.io/7e71ecbb7830fd69dc78ba1369a452129b88e980fdbb6d63285fbb8f912f/clause_centrality_consistency/discussion_figures/detailed.html">Discussion figures, extra panels</a></li>
+  </ul>
+
+  <h2>Index of public pages</h2>
+  <ul class="links">
+    <li><a href="https://ilyashn972.github.io/7e71ecbb7830fd69dc78ba1369a452129b88e980fdbb6d63285fbb8f912f/reports/index.html">Reports index</a></li>
+    <li><a href="https://ilyashn972.github.io/7e71ecbb7830fd69dc78ba1369a452129b88e980fdbb6d63285fbb8f912f/reports/doron_followup_round2_report.html">This report</a></li>
+    <li><a href="https://ilyashn972.github.io/7e71ecbb7830fd69dc78ba1369a452129b88e980fdbb6d63285fbb8f912f/clause_centrality_consistency/length_distribution_match/index.html">Length-distribution match</a></li>
+    <li><a href="https://ilyashn972.github.io/7e71ecbb7830fd69dc78ba1369a452129b88e980fdbb6d63285fbb8f912f/clause_centrality_consistency/importance_baselines/index.html">Importance baselines</a></li>
+    <li><a href="https://ilyashn972.github.io/7e71ecbb7830fd69dc78ba1369a452129b88e980fdbb6d63285fbb8f912f/clause_centrality_consistency/importance_abstraction/index.html">Importance and abstraction</a></li>
+    <li><a href="https://ilyashn972.github.io/7e71ecbb7830fd69dc78ba1369a452129b88e980fdbb6d63285fbb8f912f/clause_centrality_consistency/discussion_figures/index.html">Discussion figures</a></li>
+  </ul>
+
+  <p class="muted">
+    Sources: GPT-4o keypoint summaries; human mappings in
+    <code>data/processed/&lt;story&gt;/clauses_to_segments_set.csv</code>;
+    annotation caches under <code>data/processed/&lt;story&gt;/cache/</code>;
+    tables under <code>html/clause_centrality_consistency/</code>.
+    Copy these pages to the github.io repo before sending if they are not live yet.
+  </p>
+</div>
+</body>
+</html>

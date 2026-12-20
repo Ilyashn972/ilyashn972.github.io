@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Semantic gap write-up</title>
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js" charset="utf-8"></script>
+  <style>
+    :root {
+      --ink:#1a2332; --muted:#5a6577; --line:#d8dee8; --bg:#f7f8fa;
+      --card:#fff; --accent:#1f4e79; --soft:#eef2f7; --ok:#1e7a46;
+      --warn:#8a5a00; --drop:#9b2c2c; --rise:#1e7a46;
+    }
+    body { margin:0; font-family: Georgia, "Times New Roman", serif; color:var(--ink);
+           background:var(--bg); line-height:1.6; }
+    .wrap { max-width:1080px; margin:0 auto; padding:1.5rem 1.1rem 3rem; }
+    h1,h2,h3 { font-family: system-ui, -apple-system, sans-serif; font-weight:600; }
+    h1 { font-size:1.65rem; line-height:1.25; }
+    h2 { font-size:1.2rem; margin-top:2.1rem; padding-top:.55rem; border-top:1px solid var(--line); }
+    h3 { font-size:1.02rem; margin:1.3rem 0 .4rem; }
+    .muted { color:var(--muted); }
+    .nav { font-family:system-ui,sans-serif; font-size:.85rem; }
+    .nav a, a { color:#0645ad; }
+    .callout { background:#e8f6ee; border:1px solid #b7dfc6; border-left:4px solid var(--ok);
+                border-radius:6px; padding:.9rem 1rem; margin:1rem 0; }
+    .note { background:#fff8e8; border:1px solid #ead7a4; border-left:4px solid #c48a12;
+            border-radius:6px; padding:.9rem 1rem; margin:1rem 0; }
+    .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:.75rem; }
+    .stat { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:.75rem .9rem; }
+    .stat .v { font-family:system-ui,sans-serif; font-size:1.25rem; font-weight:600; color:var(--accent); }
+    .stat .l { font-family:system-ui,sans-serif; font-size:.75rem; color:var(--muted); margin-top:.2rem; }
+    table { border-collapse:collapse; width:100%; font-size:.86rem; font-family:system-ui,sans-serif; background:var(--card); }
+    th,td { border-bottom:1px solid var(--line); padding:.45rem .55rem; text-align:left; vertical-align:top; }
+    th { font-size:.72rem; text-transform:uppercase; color:var(--muted); background:var(--soft); }
+    td.num, th.num { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
+    .scroll { overflow-x:auto; }
+    .clause { font-style:italic; }
+    .pair { display:grid; grid-template-columns:1fr 1fr; gap:.9rem; }
+    .box { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:.9rem 1rem; }
+    .box h3 { margin-top:0; }
+    .chart { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:.7rem .8rem .4rem; margin:.6rem 0 1rem; }
+    .tree { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size:.78rem;
+            background:var(--card); border:1px solid var(--line); border-radius:8px;
+            padding:.8rem 1rem; overflow-x:auto; white-space:pre; line-height:1.45; }
+    .tag { display:inline-block; font-family:system-ui,sans-serif; font-size:.7rem;
+           padding:.05rem .4rem; border-radius:4px; margin-right:.25rem; }
+    .ok { background:#e8f6ee; color:var(--ok); }
+    .doubt { background:#fff8e8; color:var(--warn); }
+    .bad { background:#fdecec; color:var(--drop); }
+    details { background:var(--card); border:1px solid var(--line); border-radius:8px;
+              padding:.5rem .8rem; margin:.6rem 0; }
+    summary { cursor:pointer; font-family:system-ui,sans-serif; font-weight:600; }
+    @media (max-width: 760px) { .pair { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <p class="nav">
+    <a href="index.html">Findings</a> ·
+    <a href="detailed.html">Write-up</a> ·
+    <a href="examples.html">Clause disagreements</a> ·
+    <a href="annotations.html">Causal networks and trees</a> ·
+    <a href="../summary_vs_measures/index.html">Question 2</a>
+  </p>
+  <h1>Semantic gap: clause–narrative cosine vs Lee &amp; Chen degree</h1>
+  <p class="muted">
+    Scores are the Question 2 values in measure_scores.csv. They were recomputed
+    from cached text-embedding-3-small vectors and matched the CSV. Spearman
+    correlations are computed inside each story and then averaged over 12 stories.
+  </p>
+  <div class="callout">
+    Clause–narrative cosine asks whether a clause looks like the whole story.
+    Lee &amp; Chen degree asks whether a clause looks like many other clauses.
+    Human recall follows gist events more than generic resemblance.
+  </div>
+  <div class="chart"><div id="rhochart"></div><script>Plotly.newPlot('rhochart', [{"type": "bar", "name": "Clause\u2013narrative cosine", "x": ["schissel_v1-pool", "schissel_v2-lake", "boyscout", "triplett_v1-rookie", "triplett_v2-catlady", "hester_v1-park", "hester_v2-church", "panic", "doSomething", "bear", "stein", "costa"], "y": [0.7179755897265071, 0.6663240087322728, 0.6242320228502211, 0.6049157900998109, 0.4579551608323614, 0.5163295604821386, 0.18883678865346595, 0.17190038544151723, 0.2977098949146138, 0.13195896649907332, 0.3203456164300172, 0.1992237200770363], "marker": {"color": "#1f4e79"}}, {"type": "bar", "name": "Lee & Chen degree", "x": ["schissel_v1-pool", "schissel_v2-lake", "boyscout", "triplett_v1-rookie", "triplett_v2-catlady", "hester_v1-park", "hester_v2-church", "panic", "doSomething", "bear", "stein", "costa"], "y": [0.41735559460360994, 0.6363187350471239, 0.0386303924126719, 0.13371243510696246, -0.12654748136737257, -0.2059446094205768, -0.05676922638905932, 0.03658182426858064, 0.09518538849055092, 0.021038853161642012, 0.10770972922406717, -0.009628505849320835], "marker": {"color": "#b0892e"}}], {"barmode": "group", "height": 420, "margin": {"l": 50, "r": 20, "t": 40, "b": 110}, "yaxis": {"title": "Spearman vs human p-caught", "range": [-0.35, 1.0]}, "legend": {"orientation": "h"}, "title": "Per-story agreement with human recall"}, {responsive:true});</script></div>
+  <h2>Mean within-story Spearman</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>Comparison</th><th class="num">Mean ρ</th></tr></thead>
+    <tbody><tr><td>Clause–narrative cosine vs human p-caught</td><td class='num'>0.408</td></tr><tr><td>Lee &amp; Chen degree vs human p-caught</td><td class='num'>0.091</td></tr><tr><td>Clause–narrative cosine vs degree</td><td class='num'>0.353</td></tr><tr><td>Clause–narrative cosine vs summary p-caught</td><td class='num'>0.324</td></tr><tr><td>Degree vs summary p-caught</td><td class='num'>0.167</td></tr><tr><td>Clause–narrative cosine vs segment length</td><td class='num'>0.435</td></tr><tr><td>Degree vs segment length</td><td class='num'>-0.089</td></tr><tr><td>Clause–narrative cosine vs token count</td><td class='num'>0.438</td></tr><tr><td>Degree vs token count</td><td class='num'>-0.034</td></tr><tr><td>Clause–narrative cosine vs position</td><td class='num'>0.045</td></tr><tr><td>Degree vs position</td><td class='num'>0.018</td></tr><tr><td>Clause–narrative cosine vs max similarity to another clause</td><td class='num'>0.265</td></tr><tr><td>Degree vs max similarity to another clause</td><td class='num'>0.493</td></tr><tr><td>Partial: degree vs human, given cosine</td><td class='num'>-0.042</td></tr><tr><td>Partial: cosine vs human, given degree</td><td class='num'>0.399</td></tr><tr><td>Partial: cosine vs human, given length</td><td class='num'>0.338</td></tr><tr><td>Partial: degree vs human, given length</td><td class='num'>0.156</td></tr></tbody>
+  </table></div>
+
+  <h2>What the gap is made of</h2>
+  <p>
+    Degree is exactly (n−1) times a clause’s mean cosine to the other clauses,
+    so ranking by degree is ranking by mean pairwise similarity. That quantity
+    correlates with the single nearest-neighbour similarity at
+    0.493. Clause–narrative cosine correlates with
+    nearest-neighbour similarity at only 0.265.
+    Degree is therefore pulled toward restatements and stock first-person actions.
+  </p>
+  <p>
+    Clause–narrative cosine also tracks length: mean ρ with segment length is
+    0.435, and with token count 0.438.
+    Degree does not: -0.089 with length and
+    -0.034 with tokens. After length is partialled out,
+    cosine still predicts humans at 0.338,
+    while degree falls to 0.156.
+    Length helps cosine, but it is not the whole story.
+  </p>
+  <p>
+    Position is weak for both scores
+    (0.045 and 0.018).
+    Neither score is a primacy/recency proxy.
+  </p>
+  <p>
+    Partial Spearman of degree with human p-caught, given clause–narrative cosine,
+    averages -0.042. The reverse partial,
+    cosine given degree, stays at 0.399.
+    Degree does not add a second semantic signal.
+  </p>
+
+  <h2>High-degree / low-narrative vs the reverse</h2>
+  <p>
+    A clause is in the high-narrative / low-degree group if its within-story
+    percentile is at least 0.70 on cosine and at most 0.30 on degree. The reverse
+    group uses the opposite cuts. Counts:
+    high-narrative / low-degree 39,
+    high-degree / low-narrative 36,
+    other 735.
+  </p>
+  <div class="scroll"><table>
+    <thead><tr>
+      <th>Group</th><th class="num">Mean human p-caught</th>
+      <th class="num">Median-like mean tokens</th>
+      <th class="num">Mean max similarity</th>
+      <th class="num">Mean pairwise similarity</th>
+    </tr></thead>
+    <tbody>
+      <tr><td>High narrative, low degree</td>
+          <td class="num">60.02</td>
+          <td class="num">12.1</td>
+          <td class="num">0.49</td>
+          <td class="num">0.20</td></tr>
+      <tr><td>High degree, low narrative</td>
+          <td class="num">44.80</td>
+          <td class="num">5.6</td>
+          <td class="num">0.59</td>
+          <td class="num">0.26</td></tr>
+      <tr><td>Other clauses</td>
+          <td class="num">51.72</td>
+          <td class="num">9.1</td>
+          <td class="num">0.54</td>
+          <td class="num">0.23</td></tr>
+    </tbody>
+  </table></div>
+  <p>
+    High-degree / low-narrative clauses are shorter
+    (mean 5.6 tokens) and closer to some other
+    clause (mean max similarity 0.59).
+    High-narrative / low-degree clauses are longer
+    (12.1 tokens) and more distinctive
+    (max similarity 0.49).
+    Humans recall the high-narrative group more
+    (60.02 vs
+    44.80).
+  </p>
+  <p>
+    Typical high-degree / low-narrative clauses are function-like or repeated:
+    “And I did.”, “and left.”, “I looked around once more.”,
+    “So we got up there,”, “I said, “All right.””
+    Typical high-narrative / low-degree clauses are gist or distinctive:
+    “My best friend pushed me into the pool.”,
+    “In the neighborhood I grew up in, Mrs. Baker was the resident cat lady.”,
+    “I never really enjoyed hunting.”
+  </p>
+
+  <h2>Story length</h2>
+  <p>
+    Across the 12 stories, the correlation between n_segments and degree’s
+    human ρ is -0.383 (not a reliable drop with this
+    sample size). The same correlation for clause–narrative cosine is
+    -0.801. Cosine is hurt more by long stories, yet
+    it remains the stronger of the two scores. Degree is weak even on several
+    short stories: boyscout 0.039, and it is negative on hester_v1-park
+    (−0.206) because repeated “I looked around” clauses get high degree and
+    low recall. Raw degree also grows with story length, because it sums more
+    pairwise similarities; within-story ranks remove that scale effect.
+  </p>
+  <div class="chart"><div id="lenchart"></div><script>Plotly.newPlot('lenchart', [{"type": "scatter", "mode": "markers", "x": [18, 18, 19, 32, 32, 54, 54, 56, 81, 122, 130, 194], "y": [0.41735559460360994, 0.6363187350471239, 0.0386303924126719, 0.13371243510696246, -0.12654748136737257, -0.2059446094205768, -0.05676922638905932, 0.03658182426858064, 0.09518538849055092, 0.021038853161642012, 0.10770972922406717, -0.009628505849320835], "text": ["schissel_v1-pool", "schissel_v2-lake", "boyscout", "triplett_v1-rookie", "triplett_v2-catlady", "hester_v1-park", "hester_v2-church", "panic", "doSomething", "bear", "stein", "costa"], "marker": {"color": "#1f4e79", "size": 9}}], {"height": 380, "margin": {"l": 55, "r": 20, "t": 40, "b": 50}, "title": "Story length vs Lee & Chen degree\u2019s human correlation", "xaxis": {"title": "Number of clauses"}, "yaxis": {"title": "Degree vs human Spearman"}}, {responsive:true});</script></div>
+
+  <h2>Per-story table</h2>
+  <div class="scroll"><table>
+    <thead><tr>
+      <th>Story</th><th class="num">n</th>
+      <th class="num">Cosine vs human</th>
+      <th class="num">Degree vs human</th>
+      <th class="num">Cosine vs degree</th>
+      <th class="num">Cosine vs length</th>
+      <th class="num">Degree vs length</th>
+      <th class="num">Degree | cosine</th>
+    </tr></thead>
+    <tbody><tr><td>schissel_v1-pool</td><td class='num'>18</td><td class='num'>0.718</td><td class='num'>0.417</td><td class='num'>0.560</td><td class='num'>0.373</td><td class='num'>-0.033</td><td class='num'>0.079</td></tr><tr><td>schissel_v2-lake</td><td class='num'>18</td><td class='num'>0.666</td><td class='num'>0.636</td><td class='num'>0.449</td><td class='num'>0.304</td><td class='num'>-0.399</td><td class='num'>0.368</td></tr><tr><td>boyscout</td><td class='num'>19</td><td class='num'>0.624</td><td class='num'>0.039</td><td class='num'>0.389</td><td class='num'>0.539</td><td class='num'>0.153</td><td class='num'>-0.212</td></tr><tr><td>triplett_v1-rookie</td><td class='num'>32</td><td class='num'>0.605</td><td class='num'>0.134</td><td class='num'>0.024</td><td class='num'>0.491</td><td class='num'>-0.407</td><td class='num'>0.214</td></tr><tr><td>triplett_v2-catlady</td><td class='num'>32</td><td class='num'>0.458</td><td class='num'>-0.127</td><td class='num'>0.036</td><td class='num'>0.319</td><td class='num'>-0.536</td><td class='num'>-0.145</td></tr><tr><td>hester_v1-park</td><td class='num'>54</td><td class='num'>0.516</td><td class='num'>-0.206</td><td class='num'>-0.014</td><td class='num'>0.607</td><td class='num'>-0.287</td><td class='num'>-0.230</td></tr><tr><td>hester_v2-church</td><td class='num'>54</td><td class='num'>0.189</td><td class='num'>-0.057</td><td class='num'>0.326</td><td class='num'>0.535</td><td class='num'>0.035</td><td class='num'>-0.143</td></tr><tr><td>panic</td><td class='num'>56</td><td class='num'>0.172</td><td class='num'>0.037</td><td class='num'>0.686</td><td class='num'>0.520</td><td class='num'>0.257</td><td class='num'>-0.132</td></tr><tr><td>doSomething</td><td class='num'>81</td><td class='num'>0.298</td><td class='num'>0.095</td><td class='num'>0.505</td><td class='num'>0.443</td><td class='num'>0.031</td><td class='num'>-0.054</td></tr><tr><td>bear</td><td class='num'>122</td><td class='num'>0.132</td><td class='num'>0.021</td><td class='num'>0.184</td><td class='num'>0.323</td><td class='num'>-0.144</td><td class='num'>-0.008</td></tr><tr><td>stein</td><td class='num'>130</td><td class='num'>0.320</td><td class='num'>0.108</td><td class='num'>0.570</td><td class='num'>0.437</td><td class='num'>0.169</td><td class='num'>-0.111</td></tr><tr><td>costa</td><td class='num'>194</td><td class='num'>0.199</td><td class='num'>-0.010</td><td class='num'>0.517</td><td class='num'>0.324</td><td class='num'>0.089</td><td class='num'>-0.136</td></tr></tbody>
+  </table></div>
+
+  <h2>Causal and RST graph stats</h2>
+  <p>
+    Causal degree uses the Question 2 graph: cached v4 edges with later-to-earlier
+    links dropped, plus consecutive edges along the cached causal chain.
+    Mean isolated fraction is 0.066.
+    Mean chain length / n is 0.302.
+    Mean tree depth is 10.417.
+    Mean fraction of multinuclear splits is 0.259.
+  </p>
+  <div class="scroll"><table>
+    <thead><tr>
+      <th>Story</th><th class="num">n</th><th class="num">Edges</th>
+      <th class="num">Mean degree</th><th class="num">Isolated</th>
+      <th class="num">Chain / n</th><th class="num">Tree depth</th>
+      <th class="num">Multinuclear</th><th class="num">Dropped reversed</th>
+    </tr></thead>
+    <tbody>
+      <tr><td>schissel_v1-pool</td><td class='num'>18</td><td class='num'>17</td><td class='num'>1.89</td><td class='num'>0.167</td><td class='num'>0.333</td><td class='num'>7</td><td class='num'>0.118</td><td class='num'>2</td></tr><tr><td>schissel_v2-lake</td><td class='num'>18</td><td class='num'>21</td><td class='num'>2.33</td><td class='num'>0.167</td><td class='num'>0.556</td><td class='num'>8</td><td class='num'>0.059</td><td class='num'>3</td></tr><tr><td>boyscout</td><td class='num'>19</td><td class='num'>21</td><td class='num'>2.21</td><td class='num'>0.000</td><td class='num'>0.368</td><td class='num'>8</td><td class='num'>0.444</td><td class='num'>0</td></tr><tr><td>triplett_v1-rookie</td><td class='num'>32</td><td class='num'>37</td><td class='num'>2.31</td><td class='num'>0.062</td><td class='num'>0.469</td><td class='num'>9</td><td class='num'>0.097</td><td class='num'>0</td></tr><tr><td>triplett_v2-catlady</td><td class='num'>32</td><td class='num'>33</td><td class='num'>2.06</td><td class='num'>0.062</td><td class='num'>0.344</td><td class='num'>9</td><td class='num'>0.194</td><td class='num'>0</td></tr><tr><td>hester_v1-park</td><td class='num'>54</td><td class='num'>62</td><td class='num'>2.30</td><td class='num'>0.056</td><td class='num'>0.278</td><td class='num'>10</td><td class='num'>0.321</td><td class='num'>0</td></tr><tr><td>hester_v2-church</td><td class='num'>54</td><td class='num'>70</td><td class='num'>2.59</td><td class='num'>0.056</td><td class='num'>0.241</td><td class='num'>9</td><td class='num'>0.226</td><td class='num'>0</td></tr><tr><td>panic</td><td class='num'>56</td><td class='num'>109</td><td class='num'>3.89</td><td class='num'>0.000</td><td class='num'>0.250</td><td class='num'>9</td><td class='num'>0.418</td><td class='num'>2</td></tr><tr><td>doSomething</td><td class='num'>81</td><td class='num'>133</td><td class='num'>3.28</td><td class='num'>0.037</td><td class='num'>0.284</td><td class='num'>12</td><td class='num'>0.312</td><td class='num'>2</td></tr><tr><td>bear</td><td class='num'>122</td><td class='num'>176</td><td class='num'>2.89</td><td class='num'>0.016</td><td class='num'>0.156</td><td class='num'>13</td><td class='num'>0.223</td><td class='num'>7</td></tr><tr><td>stein</td><td class='num'>130</td><td class='num'>197</td><td class='num'>3.03</td><td class='num'>0.062</td><td class='num'>0.285</td><td class='num'>16</td><td class='num'>0.457</td><td class='num'>4</td></tr><tr><td>costa</td><td class='num'>194</td><td class='num'>211</td><td class='num'>2.18</td><td class='num'>0.113</td><td class='num'>0.057</td><td class='num'>15</td><td class='num'>0.233</td><td class='num'>13</td></tr>
+    </tbody>
+  </table></div>
+  <div class="note">
+    Caveats. Spot-checks are a sample of cached GPT-4o annotations, judged from
+    the story text. They are not a second gold annotation. Chain edges added
+    between consecutive chain nodes can create temporal shortcuts that were not
+    in the pairwise causal annotation. Later-to-earlier raw links are dropped
+    before scoring, so some flashback causes never enter the graph.
+  </div>
+
+</div>
+</body>
+</html>
