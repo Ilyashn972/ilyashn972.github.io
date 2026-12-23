@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Pairwise compression: detailed explanation</title>
+  
+  <style>
+    :root {
+      --ink:#1a2332; --muted:#5a6577; --line:#d8dee8; --bg:#f7f8fa;
+      --card:#fff; --accent:#1f4e79; --soft:#eef2f7; --ok:#1e7a46;
+    }
+    body { margin:0; font-family: Georgia, "Times New Roman", serif; color:var(--ink);
+           background:var(--bg); line-height:1.6; }
+    .wrap { max-width:1180px; margin:0 auto; padding:1.5rem 1.1rem 3rem; }
+    h1,h2,h3 { font-family: system-ui, -apple-system, sans-serif; font-weight:600; }
+    h1 { font-size:1.65rem; line-height:1.25; }
+    h2 { font-size:1.2rem; margin-top:2.1rem; padding-top:.55rem; border-top:1px solid var(--line); }
+    h3 { font-size:1.02rem; margin:1.3rem 0 .4rem; }
+    .muted { color:var(--muted); }
+    .nav { font-family:system-ui,sans-serif; font-size:.85rem; }
+    .nav a, a { color:#0645ad; }
+    .callout { background:#e8f6ee; border:1px solid #b7dfc6; border-left:4px solid var(--ok);
+                border-radius:6px; padding:.9rem 1rem; margin:1rem 0; }
+    .note { background:#fff8e8; border:1px solid #ead7a4; border-left:4px solid #c48a12;
+            border-radius:6px; padding:.9rem 1rem; margin:1rem 0; }
+    .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:.75rem; }
+    .stat { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:.75rem .9rem; }
+    .stat .v { font-family:system-ui,sans-serif; font-size:1.25rem; font-weight:600; color:var(--accent); }
+    .stat .l { font-family:system-ui,sans-serif; font-size:.75rem; color:var(--muted); margin-top:.2rem; }
+    table { border-collapse:collapse; width:100%; font-size:.78rem; font-family:system-ui,sans-serif; background:var(--card); }
+    th,td { border-bottom:1px solid var(--line); padding:.35rem .45rem; text-align:left; vertical-align:top; }
+    th { font-size:.7rem; text-transform:uppercase; color:var(--muted); background:var(--soft); }
+    td.num, th.num { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
+    .scroll { overflow-x:auto; }
+    .chart { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:.7rem .8rem .4rem; margin:.6rem 0 1rem; }
+    .chart img { width:100%; height:auto; display:block; }
+    .caption { font-size:.9rem; color:var(--muted); margin:.15rem 0 .85rem; }
+    .gloss { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:.2rem 1rem .6rem; }
+    .gloss dt { font-family:system-ui,sans-serif; font-weight:600; margin-top:.7rem; }
+    .gloss dd { margin:.15rem 0 0; }
+    .toc { columns:2; font-family:system-ui,sans-serif; font-size:.9rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <p class="nav"><a href="index.html">Pairwise compression</a> · <strong>Detailed explanation</strong></p>
+  <h1>Detailed explanation of the pairwise compression report</h1>
+  <p>This note explains what was computed, how to read the matrices, and what the first pass shows.
+  The analysis uses the frozen human-recall and GPT-4o summary mappings already stored in this repository.
+  No new summaries, recalls, or mappings were generated.</p>
+
+  <h2>Question</h2>
+  <p>The existing importance measure is single-segment catch probability: the fraction of texts that preserve original segment i.
+  That profile says which segments survive compression. It does not say whether two segments survive together, whether their survival is statistically dependent, or whether they are represented inside the same output clause.
+  The pairwise observables were defined to keep those questions separate.</p>
+  <p>The empirical question at this stage is phenomenological. After plotting the matrices in original narrative order, does any sequential, block, or co-compression organization appear on its own?
+  Contiguity, order preservation, exclusive mappings, and hierarchical structure were not imposed.</p>
+
+  <h2>Data</h2>
+  <p>There are 12 narratives, 810 original segments, 1,129 human recalls, and 1,486 GPT-4o key-point summaries.
+  Human clause maps are in <code>clauses_to_segments_set.csv</code>. GPT-4o key-point maps are in <code>gpt4o_clauses_to_segments_set.csv</code>.
+  Segment IDs are 1-based and follow the original narrative order in <code>segments.csv</code>.</p>
+  <p>A mapping is a list of segment IDs. The list may be empty, may contain one ID, or may contain many IDs.
+  Human recalls and GPT-4o summaries are analysed as separate representation families. Emulated recalls are outside this report.</p>
+
+  <h2>Estimators</h2>
+  <p>For an ensemble of N texts, every probability below is an average over those texts.</p>
+  <div class="gloss">
+    <dl>
+      <dt>p_i</dt>
+      <dd>p_i = (1/N) Σ_R c_i(R). This is ordinary catch probability.</dd>
+      <dt>J_ij</dt>
+      <dd>J_ij = (1/N) Σ_R c_i(R) c_j(R). The product c_i c_j equals 1 only when both segments are caught, regardless of which clauses did the catching.</dd>
+      <dt>K_ij</dt>
+      <dd>K_ij = J_ij − p_i p_j. This is the finite-sample covariance of the two catch indicators. It is zero when joint catch equals the product of the margins.</dd>
+      <dt>C_ij</dt>
+      <dd>C_ij = (1/N) Σ_R d_ij(R), where d_ij(R) = 1 if at least one clause of R maps to both i and j. A clause that maps to {i, j, k} contributes to C_ij, C_ik, and C_jk.</dd>
+      <dt>G_ij</dt>
+      <dd>G_ij = C_ij / J_ij when J_ij &gt; 0. Because co-compression implies joint catch, this equals the conditional probability that a joint catch is co-compressed. When J_ij = 0, G_ij is undefined and is drawn gray.</dd>
+    </dl>
+  </div>
+  <p>These identities are required by the definitions and were checked on every ensemble:
+  C_ii = J_ii = p_i; C_ij ≤ J_ij; J, K, C, and defined G are symmetric; J_ij ≤ min(p_i, p_j); G_ii = 1 when p_i &gt; 0; and K_ii = p_i(1 − p_i).
+  All 120 ensembles passed. Recomputed p_i matches the stored p-caught tables
+  (maximum absolute difference 2.2e-16 on the probability scale).</p>
+
+  <h2>Ensembles and length</h2>
+  <p>Each story has ten ensembles: pooled human, pooled GPT-4o, and four length quartiles for each source.
+  Human length is n_clauses, the maximum clause ID in the recall. GPT-4o length is n_keypoints, the generation axis used in the existing length analysis.
+  Quartiles are assigned within story by the existing <code>assign_quartile_bins</code> rule. Discrete lengths produce unequal bin sizes. Every bin is retained, including small human bins such as Pool Q3 and Q4 with N = 11.</p>
+  <p>Length matters because shorter outputs have fewer clauses and, in the existing mapping-size analysis, larger fan-out.
+  A short summary can catch two segments either by preserving both in one key point or by dropping one of them.
+  A long summary can catch both segments in different key points. That is why C and G are expected to change with length even if the underlying narrative is fixed.</p>
+
+  <h2>How to read the figures</h2>
+  <p>Rows and columns follow original segment order, with segment 1 at the top and left.
+  J, C, and G use a common [0,1] color scale on every story, so human and GPT-4o panels are comparable.
+  K uses a diverging scale centered at 0 and shared within a story across sources and quartiles.
+  Joint-catch counts use a within-story scale set by the pooled maximum.</p>
+  <p>On G figures, gray means undefined, not zero. Zero means the pair was jointly caught at least once and never co-compressed.
+  Hover the interactive G panels for C, J, and n_joint. For Pool, Lake, and Boyscout, the full count matrices are also printed as tables.</p>
+
+  <h2>Mapping audit</h2>
+  <p>The audit inspects the frozen maps and does not repair them.
+  No mapped ID fell outside the story universe, and no clause listed a duplicate segment ID.
+  Empty maps are present on every story and remain in the files. They catch nothing.</p>
+  <p>Two mapping facts matter for the pairwise matrices.
+  First, fan-out creates C: a clause that maps to several segments co-compresses every pair inside that set.
+  Second, many-to-many catch creates J without creating C: two clauses can catch i and j separately, which raises J and leaves C unchanged.</p>
+  <p>Notable cases: Do Something human recall H0838 contains one unmapped clause, “my laptop froze”, and therefore catches nothing.
+  Costa human mappings include a gist clause with fan-out 194, H1124: “However, the core of the story was that the woman's daughter, Marie, died.”
+  Costa human mean fan-out is 5.8. Bear GPT-4o has 160 empty clauses, often evaluative codas such as “This was my last hunting trip with them.”
+  Several GPT-4o summaries have requested n_keypoints different from the mapped clause count; quartile assignment still uses n_keypoints.</p>
+  <div class='scroll'><table><thead><tr><th class=''>story</th><th class=''>source</th><th class='num'>texts</th><th class='num'>clauses</th><th class='num'>empty maps</th><th class='num'>mean fan-out</th><th class='num'>max fan-out</th><th class='num'>texts catching nothing</th><th class='num'>n_keypoints ≠ mapped clauses</th></tr></thead><tbody><tr><td class=''>Pool</td><td class=''>human</td><td class='num'>54</td><td class='num'>506</td><td class='num'>11</td><td class='num'>1.294</td><td class='num'>4</td><td class='num'>0</td><td class='num'>0</td></tr><tr><td class=''>Pool</td><td class=''>gpt-4o</td><td class='num'>104</td><td class='num'>936</td><td class='num'>0</td><td class='num'>1.327</td><td class='num'>6</td><td class='num'>0</td><td class='num'>0</td></tr><tr><td class=''>Lake</td><td class=''>human</td><td class='num'>98</td><td class='num'>977</td><td class='num'>16</td><td class='num'>1.360</td><td class='num'>6</td><td class='num'>0</td><td class='num'>0</td></tr><tr><td class=''>Lake</td><td class=''>gpt-4o</td><td class='num'>104</td><td class='num'>936</td><td class='num'>6</td><td class='num'>1.454</td><td class='num'>5</td><td class='num'>0</td><td class='num'>0</td></tr><tr><td class=''>Boyscout</td><td class=''>human</td><td class='num'>97</td><td class='num'>928</td><td class='num'>31</td><td class='num'>1.516</td><td class='num'>7</td><td class='num'>0</td><td class='num'>0</td></tr><tr><td class=''>Boyscout</td><td class=''>gpt-4o</td><td class='num'>104</td><td class='num'>936</td><td class='num'>2</td><td class='num'>1.895</td><td class='num'>10</td><td class='num'>0</td><td class='num'>0</td></tr><tr><td class=''>Rookie</td><td class=''>human</td><td class='num'>99</td><td class='num'>1502</td><td class='num'>33</td><td class='num'>1.664</td><td class='num'>11</td><td class='num'>0</td><td class='num'>0</td></tr><tr><td class=''>Rookie</td><td class=''>gpt-4o</td><td class='num'>114</td><td class='num'>1368</td><td class='num'>0</td><td class='num'>2.053</td><td class='num'>16</td><td class='num'>0</td><td class='num'>0</td></tr><tr><td class=''>Cat Lady</td><td class=''>human</td><td class='num'>98</td><td class='num'>1413</td><td class='num'>37</td><td class='num'>1.639</td><td class='num'>16</td><td class='num'>0</td><td class='num'>0</td></tr><tr><td class=''>Cat Lady</td><td class=''>gpt-4o</td><td class='num'>114</td><td class='num'>1368</td><td class='num'>2</td><td class='num'>2.186</td><td class='num'>19</td><td class='num'>0</td><td class='num'>0</td></tr><tr><td class=''>Park</td><td class=''>human</td><td class='num'>98</td><td class='num'>1766</td><td class='num'>28</td><td class='num'>1.583</td><td class='num'>15</td><td class='num'>0</td><td class='num'>0</td></tr><tr><td class=''>Park</td><td class=''>gpt-4o</td><td class='num'>102</td><td class='num'>1988</td><td class='num'>3</td><td class='num'>1.441</td><td class='num'>27</td><td class='num'>0</td><td class='num'>3</td></tr><tr><td class=''>Church</td><td class=''>human</td><td class='num'>100</td><td class='num'>1925</td><td class='num'>18</td><td class='num'>1.684</td><td class='num'>13</td><td class='num'>0</td><td class='num'>0</td></tr><tr><td class=''>Church</td><td class=''>gpt-4o</td><td class='num'>102</td><td class='num'>1985</td><td class='num'>1</td><td class='num'>1.655</td><td class='num'>16</td><td class='num'>0</td><td class='num'>4</td></tr><tr><td class=''>Panic</td><td class=''>human</td><td class='num'>100</td><td class='num'>1695</td><td class='num'>16</td><td class='num'>1.868</td><td class='num'>13</td><td class='num'>0</td><td class='num'>0</td></tr><tr><td class=''>Panic</td><td class=''>gpt-4o</td><td class='num'>102</td><td class='num'>1986</td><td class='num'>0</td><td class='num'>1.826</td><td class='num'>19</td><td class='num'>0</td><td class='num'>3</td></tr><tr><td class=''>Do Something</td><td class=''>human</td><td class='num'>95</td><td class='num'>2000</td><td class='num'>60</td><td class='num'>2.184</td><td class='num'>63</td><td class='num'>1</td><td class='num'>0</td></tr><tr><td class=''>Do Something</td><td class=''>gpt-4o</td><td class='num'>120</td><td class='num'>2681</td><td class='num'>79</td><td class='num'>1.905</td><td class='num'>25</td><td class='num'>0</td><td class='num'>18</td></tr><tr><td class=''>Bear</td><td class=''>human</td><td class='num'>100</td><td class='num'>2529</td><td class='num'>18</td><td class='num'>3.169</td><td class='num'>94</td><td class='num'>0</td><td class='num'>0</td></tr><tr><td class=''>Bear</td><td class=''>gpt-4o</td><td class='num'>147</td><td class='num'>3932</td><td class='num'>160</td><td class='num'>2.644</td><td class='num'>69</td><td class='num'>0</td><td class='num'>31</td></tr><tr><td class=''>Stein</td><td class=''>human</td><td class='num'>97</td><td class='num'>2376</td><td class='num'>79</td><td class='num'>2.615</td><td class='num'>88</td><td class='num'>0</td><td class='num'>0</td></tr><tr><td class=''>Stein</td><td class=''>gpt-4o</td><td class='num'>147</td><td class='num'>3972</td><td class='num'>38</td><td class='num'>2.008</td><td class='num'>80</td><td class='num'>0</td><td class='num'>22</td></tr><tr><td class=''>Costa</td><td class=''>human</td><td class='num'>93</td><td class='num'>2766</td><td class='num'>164</td><td class='num'>5.825</td><td class='num'>194</td><td class='num'>0</td><td class='num'>0</td></tr><tr><td class=''>Costa</td><td class=''>gpt-4o</td><td class='num'>226</td><td class='num'>9045</td><td class='num'>289</td><td class='num'>2.385</td><td class='num'>187</td><td class='num'>0</td><td class='num'>91</td></tr></tbody></table></div>
+
+  <h2>What the first pass shows</h2>
+  <p>Joint catch is common. Co-compression is rarer and, in original order, concentrated near the diagonal.
+  That diagonal concentration is visible in C and even more clearly in G.
+  Nearby segments are often packed into one clause when both survive. Distant segments more often survive in different clauses, or one of them is dropped.</p>
+  <p>Length sharpens this pattern. Short GPT-4o summaries often show broad high-G blocks. Long summaries more often show a thin diagonal band, with G near 0 away from the diagonal.
+  Human recalls show the same direction on most stories, with more leftover off-diagonal co-compression, especially on Bear, Stein, and Costa.</p>
+  <p>Costa human recalls are the clear outlier: mean off-diagonal G is 0.60. That is consistent with very large human mapping fan-out on that narrative.
+  Costa GPT-4o summaries have mean off-diagonal G 0.21, closer to the other long stories.</p>
+  <p>K is mostly positive. A positive K means two segments are caught together more often than independence would predict.
+  In a compression task, texts also differ in length, and a finite clause budget can make many segments rise and fall together.
+  For that reason K is reported as a descriptive covariance. It is not treated here as evidence of a specific semantic link.</p>
+
+  <h2>Limits of this report</h2>
+  <p>This is an exploratory description of the existing mappings. It does not fit trees, cluster segments, or estimate a generative model.
+  It does not claim that diagonal blocks are narrative episodes, only that co-compression is local in original order.
+  Mapping provenance remains unresolved in the repository notes: the model that produced the stored CSVs is not fully documented.
+  Quartile G estimates with small n_joint are noisy. The report therefore shows the counts beside the probabilities.</p>
+  <p>Story pages: <a href='schissel_v1-pool.html'>Pool</a> · <a href='schissel_v2-lake.html'>Lake</a> · <a href='boyscout.html'>Boyscout</a> · <a href='triplett_v1-rookie.html'>Rookie</a> · <a href='triplett_v2-catlady.html'>Cat Lady</a> · <a href='hester_v1-park.html'>Park</a> · <a href='hester_v2-church.html'>Church</a> · <a href='panic.html'>Panic</a> · <a href='doSomething.html'>Do Something</a> · <a href='bear.html'>Bear</a> · <a href='stein.html'>Stein</a> · <a href='costa.html'>Costa</a>.</p>
+
+</div>
+</body>
+</html>
