@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Dementia and narrative memory — introduction for Doron</title>
+  <style>
+    :root {
+      --ink:#1a2332; --muted:#5a6577; --line:#d8dee8; --bg:#f7f8fa;
+      --card:#fff; --accent:#1f4e79; --soft:#eef2f7; --ok:#1e7a46;
+    }
+    body { margin:0; font-family: Georgia, "Times New Roman", serif; color:var(--ink);
+           background:var(--bg); line-height:1.6; }
+    .wrap { max-width:980px; margin:0 auto; padding:1.5rem 1.1rem 3rem; }
+    h1,h2,h3 { font-family: system-ui, -apple-system, sans-serif; font-weight:600; }
+    h1 { font-size:1.65rem; line-height:1.25; }
+    h2 { font-size:1.2rem; margin-top:2.1rem; padding-top:.55rem; border-top:1px solid var(--line); }
+    h3 { font-size:1.02rem; margin:1.3rem 0 .4rem; }
+    .muted { color:var(--muted); }
+    .nav { font-family:system-ui,sans-serif; font-size:.85rem; }
+    a { color:#0645ad; }
+    .callout { background:#e8f6ee; border:1px solid #b7dfc6; border-left:4px solid var(--ok);
+                border-radius:6px; padding:.9rem 1rem; margin:1rem 0; }
+    .note { background:#fff8e8; border:1px solid #ead7a4; border-left:4px solid #c48a12;
+            border-radius:6px; padding:.9rem 1rem; margin:1rem 0; }
+    table { border-collapse:collapse; width:100%; font-size:.88rem; font-family:system-ui,sans-serif; background:var(--card); }
+    th,td { border-bottom:1px solid var(--line); padding:.4rem .55rem; text-align:left; vertical-align:top; }
+    th { font-size:.72rem; text-transform:uppercase; color:var(--muted); background:var(--soft); }
+    .scroll { overflow-x:auto; }
+    ul { padding-left:1.2rem; }
+    li { margin:.3rem 0; }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <p class="nav">
+    <a href="index.html">Reports index</a> ·
+    <a href="dementia_datasets.html">Datasets</a> ·
+    <a href="dementia_applications.html">Applications</a>
+  </p>
+
+  <h1>Introduction: from narrative recall to dementia</h1>
+  <p class="muted">
+    Note for Doron. This page keeps the clinical background, then adds the terms from our narrative-memory work so the later pages are readable without a methods detour.
+    The two companion pages are the dataset search and the application ideas.
+  </p>
+
+  <div class="callout">
+    <strong>The connection in one paragraph.</strong>
+    Our experiments ask a person to hear or read a story and then retell it from memory.
+    Clinics already do a short version of the same task. Logical Memory and Craft Story 21 are story-recall tests: the examiner reads a paragraph, and the person retells it immediately and again after a delay.
+    A clinic score usually counts how many idea units came back.
+    Our pipeline can ask a more detailed question: which clauses returned, how abstract each recalled clause was, and whether the retelling stayed faithful to the story.
+  </div>
+
+  <h2>Why this matters</h2>
+  <p>
+    Life expectancy is increasing, and as populations age, the number of people living with memory and other cognitive problems is also growing.
+  </p>
+  <p>
+    It is important to distinguish between normal age-related cognitive decline and dementia.
+    As people get older, many experience some deterioration in memory and other cognitive abilities.
+    This is generally considered part of healthy ageing.
+    In a significant proportion of people, cognitive decline is more severe and progresses beyond what would normally be expected with age.
+    This is what we call dementia.
+  </p>
+  <p>
+    There are several major types of dementia, including Alzheimer’s disease, Lewy body dementia, vascular dementia, and frontotemporal dementia.
+    Quite often, a person has a combination of more than one type of underlying pathology, known as mixed dementia.
+    Alzheimer’s disease is the most common form.
+  </p>
+  <p>
+    Unfortunately, most forms of dementia cannot currently be cured. A few points are still worth emphasizing.
+  </p>
+  <p>
+    First, not all memory problems that resemble dementia are caused by irreversible changes in the brain.
+    In some cases, they result from other conditions, such as depression, kidney or thyroid problems, vitamin deficiencies, or medication side effects.
+    Some of these conditions are treatable, and addressing them can significantly improve cognitive functioning.
+    It is therefore important to identify them correctly, although they can sometimes be overlooked.
+  </p>
+  <p>
+    Second, although dementia itself is generally not curable, its progression can sometimes be slowed.
+    Lifestyle changes and, more recently, new medications for early Alzheimer’s disease have shown that it is possible to reduce the rate of cognitive decline in some patients.
+    This makes early diagnosis particularly important.
+  </p>
+  <p>
+    One of the key challenges is that the underlying brain changes associated with dementia can begin many years before the first noticeable symptoms appear.
+    By the time a person or their family notices significant memory problems, the disease process may already have been progressing for quite some time.
+  </p>
+
+  <h2>How memory impairment is measured</h2>
+  <p>
+    When someone begins to experience memory problems, doctors typically start with a set of cognitive screening tests.
+    The most commonly used tests include:
+  </p>
+  <ul>
+    <li><strong>MoCA (Montreal Cognitive Assessment).</strong> A test that takes approximately 10–15 minutes. It evaluates several cognitive abilities, including short-term memory, attention, language, executive functions, and visuospatial skills. It is particularly useful for detecting mild cognitive impairment.</li>
+    <li><strong>MMSE (Mini-Mental State Examination).</strong> A widely used test that evaluates orientation, memory, attention, language, and other basic cognitive functions. It is useful for detecting dementia, although it is less sensitive to mild cognitive impairment.</li>
+    <li><strong>Mini-Cog.</strong> A very short screening test combining recall of three words with a clock-drawing task.</li>
+  </ul>
+  <p>
+    These tests involve relatively simple tasks. For example, a person may be asked to remember a list of words and recall them after a short delay, draw a clock, copy a geometric figure, follow instructions, or perform simple attention and language tasks.
+  </p>
+  <p>
+    If the initial screening suggests a problem, doctors may recommend a more comprehensive neuropsychological assessment.
+    This involves a larger battery of tests designed to examine different aspects of memory and cognition in greater detail.
+  </p>
+  <p>
+    These tests are primarily designed to identify cognitive impairment.
+    They do not directly diagnose the underlying disease, and a single test score is not sufficient to establish a diagnosis of dementia.
+  </p>
+
+  <h3>Story recall is already part of that battery</h3>
+  <p>
+    Word lists are one memory test. Story recall is another, and it is closer to our experiments.
+  </p>
+  <ul>
+    <li><strong>Logical Memory</strong> is a Wechsler Memory Scale subtest. The examiner reads a short story, such as the Anna Thompson story. The person retells it immediately, Logical Memory I, and again after about 20–30 minutes, Logical Memory II. The usual score counts recalled idea units, sometimes separately for verbatim wording and paraphrase.</li>
+    <li><strong>Craft Story 21</strong> is the story-recall test that replaced Logical Memory in the NACC Uniform Data Set, the standard battery used by many Alzheimer’s research centers. It has the same immediate and delayed structure. The two tests correlate only moderately, so their transcripts should be analyzed separately.</li>
+    <li><strong>Delayed recall</strong> is often more informative than immediate recall. Losing the story after a delay is a common early sign of amnestic impairment. This is the clinical cousin of our delayed “again” recalls.</li>
+  </ul>
+  <p>
+    A total story score says how much came back. It does not say whether the person kept the gist and lost the details, retold the story in more abstract sentences, or added material that was not in the story.
+    Those are the distinctions our measures were built for.
+  </p>
+
+  <h2>What is mild cognitive impairment?</h2>
+  <p>
+    Mild cognitive impairment, or MCI, is a clinical condition in which a person has measurable cognitive difficulties that are greater than would normally be expected for their age and educational background, but not severe enough to interfere significantly with independent daily functioning.
+  </p>
+  <p>
+    In other words, people with MCI have genuine cognitive difficulties, which can often be detected through standardized testing, but they can still manage their everyday lives independently.
+  </p>
+  <p>There are two broad forms:</p>
+  <ul>
+    <li><strong>Amnestic MCI.</strong> Primarily affects memory. A person may have difficulty remembering recent conversations, events, or information they have previously learned. Story recall, especially delayed story recall, is one of the tests used to detect this form.</li>
+    <li><strong>Non-amnestic MCI.</strong> Primarily affects other cognitive abilities, such as attention, executive functions, language, or visuospatial processing.</li>
+  </ul>
+  <p>
+    MCI is particularly interesting because it is not necessarily an early stage of dementia.
+    Some people with MCI remain stable for years, and some even return to normal cognitive functioning.
+    Others gradually progress to dementia.
+    When MCI is caused by Alzheimer’s disease, it may represent an early symptomatic stage of the disease.
+  </p>
+  <p>
+    This makes MCI a particularly interesting stage to study: cognitive changes are already measurable, while the person is still largely independent in everyday life.
+  </p>
+
+  <h2>Terms from our research, in clinical language</h2>
+  <p>
+    The later pages use the same measures as the narrative papers. Here they are in the form a dementia reader needs.
+  </p>
+  <div class="scroll">
+    <table>
+      <thead>
+        <tr><th>Our term</th><th>What it measures</th><th>Why it matters for aging and dementia</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Narrative, clause, segment</td>
+          <td>A story split into sentence-like units. Our 12 stories range from 18 to 194 segments.</td>
+          <td>Clinical stories are usually one short paragraph. They can be segmented, but they are too short to show a deep memory tree.</td>
+        </tr>
+        <tr>
+          <td>Free recall</td>
+          <td>The person retells the story in their own words, without a list of questions.</td>
+          <td>Logical Memory and Craft Story are free recalls of a heard paragraph. Cookie Theft is different: the person describes a picture that stays in view, or is described from the scene rather than from a heard text.</td>
+        </tr>
+        <tr>
+          <td>Mapping</td>
+          <td>Each recall clause is linked back to zero or more story segments.</td>
+          <td>This is what turns a transcript into a content analysis. A clinic score counts units. Mapping says which parts of the story those units came from.</td>
+        </tr>
+        <tr>
+          <td>p-caught, catch rate</td>
+          <td>The fraction of recalls that cover a given story segment. High p-caught means many people kept that clause.</td>
+          <td>This is a map of what a group treats as worth retelling. Healthy aging may keep high-p-caught gist clauses and drop low-p-caught details. MCI and Alzheimer’s disease may lose gist clauses as well.</td>
+        </tr>
+        <tr>
+          <td>Gist and detail</td>
+          <td>Gist is the main event or meaning. Detail is a local fact, name, number, or restatement.</td>
+          <td>Healthy older adults often remember gist better than verbatim detail. In MCI and mild Alzheimer’s disease, gist itself can already be impaired. A lower total score does not say which of these happened.</td>
+        </tr>
+        <tr>
+          <td>Fan-out, compression</td>
+          <td>How many story segments one recall clause covers. Fan-out 1 is a close, one-to-one retelling. Higher fan-out is a more abstract clause that covers several story units.</td>
+          <td>Short recalls and delayed recalls in our healthy sample already use higher fan-out. Older adults may also retell more abstractly. A vague sentence can cover many segments without being a successful gist, so fan-out has to be read together with how much of the story was covered.</td>
+        </tr>
+        <tr>
+          <td>Intrusion, fan-out = 0</td>
+          <td>A recall clause that maps to no story segment. In our healthy sample this is uncommon, about 2.7% of mapped clauses.</td>
+          <td>This is a scalable screen for material that does not belong to the story. It is not by itself a diagnosis of confabulation. Some wrong memories still map onto the story, for example by restoring a familiar fairy-tale event that the heard story had changed.</td>
+        </tr>
+        <tr>
+          <td>Confabulation, schema intrusion</td>
+          <td>A confident but false memory. A schema intrusion fills a gap with a typical event, such as the usual ending of a well-known tale.</td>
+          <td>Older adults, and more so people with Alzheimer’s disease, are more likely to import over-learned story material when recall fails.</td>
+        </tr>
+        <tr>
+          <td>Wording, verbatim vs paraphrase</td>
+          <td>Whether a caught clause reuses the story’s words or retells the same event differently.</td>
+          <td>Clinical scoring sometimes separates verbatim and paraphrase credit. Healthy aging often shifts toward paraphrase. Wording can also fail because of hearing, speech recognition, or a language disorder, so wording and memory have to be separated.</td>
+        </tr>
+        <tr>
+          <td>m-bits</td>
+          <td>How much a language model learns about the original story from a recall. A high rate means a compact retelling still carries the story.</td>
+          <td>Two recalls can catch similar clauses and still differ in how much of the story a reader could recover from the wording.</td>
+        </tr>
+        <tr>
+          <td>Key-point tree, random-tree model</td>
+          <td>Recall as readout from a hierarchy of key points, under a working-memory limit. Longer stories are recalled with more compression per sentence.</td>
+          <td>Healthy aging may prune the leaves and keep the skeleton. Impairment may also lose the skeleton, stop earlier, or change the order of recall. Testing that needs longer stories than a clinical paragraph.</td>
+        </tr>
+        <tr>
+          <td>Immediate vs delayed recall</td>
+          <td>Retelling at once, then again after a delay. Our “again” recalls were after a week or a month. Clinical delay is usually 20–30 minutes.</td>
+          <td>Our delayed recalls already became more abstract and produced more unmapped clauses. MCI delayed recall may look like an exaggerated version of that change. If immediate recall is already poor, the problem may be encoding rather than later forgetting.</td>
+        </tr>
+        <tr>
+          <td>Cookie Theft</td>
+          <td>A picture-description task used in many dementia speech corpora, including ADReSS.</td>
+          <td>Useful for language and discourse. It has no heard source story, so p-caught and fan-out do not transfer unchanged. It can serve as a language control beside story recall.</td>
+        </tr>
+        <tr>
+          <td>Primary progressive aphasia</td>
+          <td>A dementia in which language fails first, more than memory.</td>
+          <td>A useful contrast. Alzheimer’s disease may lose story content. Aphasia may leave more of the story known than free recall can show, because the words are hard to produce.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>What healthy aging and dementia may change</h2>
+  <p>
+    The applications page separates three questions that a total score mixes together.
+  </p>
+  <ul>
+    <li><strong>What is remembered.</strong> Which story clauses return. Healthy aging may keep the important clauses. MCI and Alzheimer’s disease may lose some of those as well.</li>
+    <li><strong>How abstract the retelling is.</strong> Fan-out, early stopping, and the depth of the recalled tree.</li>
+    <li><strong>How faithful the retelling is.</strong> Wording, order, and intrusions or confabulations.</li>
+  </ul>
+  <div class="note">
+    These are measurement hypotheses. A difference between groups would not, by itself, be a screening test or a diagnosis.
+    Education, hearing, depression, language ability, and transcription errors can all change a recall.
+  </div>
+
+  <h2>Where to read next</h2>
+  <ul>
+    <li><a href="dementia_datasets.html">Datasets</a>: which public or requestable corpora have story recalls, and which widely used dementia speech sets are picture description.</li>
+    <li><a href="dementia_applications.html">Applications</a>: how the tree, fan-out, wording, and intrusion measures could be used, and a first study that can start from existing transcripts.</li>
+  </ul>
+</div>
+</body>
+</html>

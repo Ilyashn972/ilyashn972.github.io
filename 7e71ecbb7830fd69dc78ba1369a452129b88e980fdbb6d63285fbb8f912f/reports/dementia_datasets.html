@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Story-recall datasets for aging and dementia</title>
+  <style>
+    :root {
+      --ink:#1a2332; --muted:#5a6577; --line:#d8dee8; --bg:#f7f8fa;
+      --card:#fff; --accent:#1f4e79; --soft:#eef2f7; --ok:#1e7a46;
+    }
+    body { margin:0; font-family: Georgia, "Times New Roman", serif; color:var(--ink);
+           background:var(--bg); line-height:1.6; }
+    .wrap { max-width:1100px; margin:0 auto; padding:1.5rem 1.1rem 3rem; }
+    h1,h2,h3 { font-family: system-ui, -apple-system, sans-serif; font-weight:600; }
+    h1 { font-size:1.65rem; line-height:1.25; }
+    h2 { font-size:1.2rem; margin-top:2.1rem; padding-top:.55rem; border-top:1px solid var(--line); }
+    h3 { font-size:1.02rem; margin:1.3rem 0 .4rem; }
+    .muted { color:var(--muted); }
+    .nav { font-family:system-ui,sans-serif; font-size:.85rem; }
+    a { color:#0645ad; }
+    .callout { background:#e8f6ee; border:1px solid #b7dfc6; border-left:4px solid var(--ok);
+                border-radius:6px; padding:.9rem 1rem; margin:1rem 0; }
+    .note { background:#fff8e8; border:1px solid #ead7a4; border-left:4px solid #c48a12;
+            border-radius:6px; padding:.9rem 1rem; margin:1rem 0; }
+    .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:.75rem; }
+    .stat { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:.75rem .9rem; }
+    .stat .v { font-family:system-ui,sans-serif; font-size:1.15rem; font-weight:600; color:var(--accent); }
+    .stat .l { font-family:system-ui,sans-serif; font-size:.75rem; color:var(--muted); margin-top:.2rem; }
+    table { border-collapse:collapse; width:100%; font-size:.86rem; font-family:system-ui,sans-serif; background:var(--card); }
+    th,td { border-bottom:1px solid var(--line); padding:.4rem .55rem; text-align:left; vertical-align:top; }
+    th { font-size:.72rem; text-transform:uppercase; color:var(--muted); background:var(--soft); }
+    .scroll { overflow-x:auto; }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <p class="nav">
+    <a href="index.html">Reports index</a> ·
+    <a href="dementia_intro.html">Introduction</a> ·
+    <a href="dementia_applications.html">Applications</a>
+  </p>
+
+  <h1>Datasets for story recall in aging and dementia</h1>
+  <p class="muted">
+    Note for Doron. Sources checked 22 December 2026.
+    Rank favors a known source story, recall language, and an aging or diagnosis label.
+    Access rules change. Unofficial copies of restricted corpora are not a license to use them.
+  </p>
+
+  <div class="callout">
+    <strong>Main finding.</strong>
+    No public corpus found here matches our protocol: long heard stories, clause-aligned recalls, delayed recall, and young, older, MCI, and Alzheimer’s groups.
+    The usable path is short clinical story recall, plus a few open retelling sets.
+    Most famous dementia speech challenges are Cookie Theft picture description, which has no heard source story.
+  </div>
+
+  <div class="stats">
+    <div class="stat"><div class="v">2</div><div class="l">Open heard-story sets with a diagnosis label</div></div>
+    <div class="stat"><div class="v">Pitt</div><div class="l">Shared clinical story recall, dementia group</div></div>
+    <div class="stat"><div class="v">Delaware</div><div class="l">Largest public MCI contrast, picture-supported Cinderella</div></div>
+    <div class="stat"><div class="v">Short</div><div class="l">Clinical stories limit how deep a tree can be</div></div>
+  </div>
+
+  <h2>Ranked datasets</h2>
+  <div class="scroll">
+    <table>
+      <thead>
+        <tr>
+          <th>Rank</th><th>Dataset</th><th>Fit</th><th>Who</th><th>Task and delay</th><th>Access</th><th>Why it fits or falls short</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1</td>
+          <td><a href="https://github.com/nilc-nlp/DNLT-BP">DNLT-BP Lucia Story</a></td>
+          <td>High</td>
+          <td>80 healthy older adults, 9 with Alzheimer’s disease</td>
+          <td>Heard-story retelling. Delay not stated on the release.</td>
+          <td>Open GitHub, research use</td>
+          <td>Closest open match to clause mapping. Portuguese. The Alzheimer’s cell is small, so this is a pilot.</td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td><a href="https://github.com/nilc-nlp/DNLT-BP">DNLT-BP Wallet Story</a></td>
+          <td>High</td>
+          <td>12 healthy older adults, 23 with MCI</td>
+          <td>Immediate and delayed story recall.</td>
+          <td>Open GitHub, research use</td>
+          <td>Open set with both immediate and delayed clinical story recall. Small sample. Direct test of the delay signature.</td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td><a href="https://talkbank.org/dementia/access/English/Pitt.html">Pitt story recall</a></td>
+          <td>High, with gaps</td>
+          <td>Dementia group. About 262 recall transcripts reported. The wider Pitt corpus also has controls, but shared recall files are dementia-only.</td>
+          <td>George and Melanie, source text published. Uncle Bill and Johnny has no source text. Protocol lists immediate and delayed recall; delayed files in the download still need confirmation.</td>
+          <td>DementiaBank membership</td>
+          <td>Shared clinical story recall, repeat visits, and MMSE. The story is short.</td>
+        </tr>
+        <tr>
+          <td>4</td>
+          <td><a href="https://talkbank.org/dementia/access/English/Protocol/Delaware.html">Delaware Cinderella</a></td>
+          <td>Medium</td>
+          <td>184 MCI, 299 neurotypical. Collection ongoing.</td>
+          <td>Picture-supported retelling. No delayed Cinderella recall.</td>
+          <td>DementiaBank membership</td>
+          <td>Largest public MCI contrast. Participants usually look through pictures first, so this is not free recall of a heard text. Logical Memory scores are collected; transcripts of those stories are not listed. Drop files still marked as unchecked speech recognition.</td>
+        </tr>
+        <tr>
+          <td>5</td>
+          <td><a href="https://github.com/aidelarazan/curbage_recall">Curbage young vs older recall</a></td>
+          <td>Medium</td>
+          <td>46 younger and 36 older healthy adults</td>
+          <td>Immediate free recall of a 26-minute sitcom.</td>
+          <td>Open GitHub, segmented transcripts</td>
+          <td>Open age contrast with event annotations. Mapping is to events, because the source is a film.</td>
+        </tr>
+        <tr>
+          <td>6</td>
+          <td><a href="https://fhsbap.bu.edu/docs_main/voice_transcriptions">Framingham Logical Memory</a></td>
+          <td>High if released</td>
+          <td>Adult lifespan cohort. Published speech work links recall to tau.</td>
+          <td>Anna Thompson and Joe Garcia stories. Delayed recall is part of the test.</td>
+          <td>Proposal, local ethics approval, data agreement, fees</td>
+          <td>Clinical story-recall transcripts exist. The stories are short paragraphs.</td>
+        </tr>
+        <tr>
+          <td>7</td>
+          <td><a href="https://eliteportal.synapse.org/Explore/Studies/DetailsPage/StudyDetails?studyKey=LLFS">Long Life Family Study</a></td>
+          <td>High if transcripts are shared</td>
+          <td>710 Boston-site recordings. A published analysis used 598 unimpaired and 112 impaired participants.</td>
+          <td>Immediate and delayed paragraph recall.</td>
+          <td>Controlled access. Ask specifically for transcripts.</td>
+          <td>Large aging sample already used for language scores on paragraph recall. Use is limited to healthy-aging research.</td>
+        </tr>
+        <tr>
+          <td>8</td>
+          <td><a href="https://talkbank.org/aphasia/access/English/Protocol/Capilouto.html">Capilouto healthy-aging discourse</a></td>
+          <td>Medium baseline</td>
+          <td>72 healthy controls</td>
+          <td>AphasiaBank protocol, including story retelling. No delayed recall.</td>
+          <td>AphasiaBank membership</td>
+          <td>Healthy older comparison for gist and fan-out. No MCI or Alzheimer’s labels.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Useful, with a weaker match or blocked transcripts</h2>
+  <div class="scroll">
+    <table>
+      <thead>
+        <tr><th>Resource</th><th>Limit</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><a href="https://adni.loni.usc.edu/data-samples/adni-data/remotely-collected-data-in-adni4/">ADNI4 Storyteller</a></td>
+          <td>Remote story recall was collected. Published policy shares numeric scores. Speech files and transcripts are withheld.</td>
+        </tr>
+        <tr>
+          <td><a href="https://www.naccdata.org/">NACC Craft Story 21</a></td>
+          <td>The standard research battery now uses Craft Story 21. Examiners transcribe the recall, and newer visits may record audio. No public transcript bank was found. An Alzheimer’s center would have to share local records.</td>
+        </tr>
+        <tr>
+          <td><a href="https://talkbank.org/dementia/access/English/Protocol/Baycrest-PPA.html">Baycrest protocol</a></td>
+          <td>Small MCI and Alzheimer’s set. Cinderella retellings are described. Confirm files and diagnosis labels before use.</td>
+        </tr>
+        <tr>
+          <td><a href="https://github.com/nilc-nlp/DNLT-BP">DNLT-BP Cinderella and Dog Story</a></td>
+          <td>Picture narratives with Alzheimer’s, MCI, and control labels. Discourse production, with pictures as the source.</td>
+        </tr>
+        <tr>
+          <td><a href="https://talkbank.org/dementia/access/English/Hopkins.html">Hopkins primary progressive aphasia</a></td>
+          <td>Cinderella telling. Useful as a language-failure contrast beside a memory study.</td>
+        </tr>
+        <tr>
+          <td><a href="https://talkbank.org/dementia/">ADReSS, ADReSSo, TAUKADIAL, PROCESS</a></td>
+          <td>Mostly Cookie Theft or other picture and fluency tasks. Useful speech sets, with no heard source story.</td>
+        </tr>
+        <tr>
+          <td><a href="https://talkbank.org/dementia/access/English/WLS.html">Wisconsin Longitudinal Study</a> and <a href="https://wrap.wisc.edu/data-requests-2/">WRAP</a></td>
+          <td>Cookie Theft or word recall. WRAP transcripts, where shared, require an application.</td>
+        </tr>
+        <tr>
+          <td><a href="https://osf.io/h2pkv/">Naturalistic Free Recall</a></td>
+          <td>Open spoken recall of four long stories, 229 adults, mean age 25. A method check for the mapper, without aging labels.</td>
+        </tr>
+        <tr>
+          <td><a href="https://osf.io/jq438/">Fenerci film recall</a></td>
+          <td>Young vs older recall of a short film. Public files are scores and event order, not full transcripts.</td>
+        </tr>
+        <tr>
+          <td><a href="https://carolinaconversations.musc.edu/">Carolinas Conversation Collection</a></td>
+          <td>Longitudinal dementia conversations. No source narrative.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>What a new collection would need</h2>
+  <p>
+    Heard narratives with a frozen text, immediate and delayed free recall, clause-level transcripts, and groups spanning younger adults, older controls, MCI, and Alzheimer’s disease.
+    Add education, a cognitive screen, and a language screen.
+    Clinical paragraphs are too short for tree depth and length scaling.
+    Cinderella is usually picture-supported and already familiar, so it answers a different question from free recall of an unknown story.
+  </p>
+
+  <div class="note">
+    DementiaBank and AphasiaBank require consortium membership.
+    Framingham and the Long Life Family Study require a proposal and ethics approval.
+    The Portuguese DNLT-BP files are for research use.
+  </div>
+</div>
+</body>
+</html>

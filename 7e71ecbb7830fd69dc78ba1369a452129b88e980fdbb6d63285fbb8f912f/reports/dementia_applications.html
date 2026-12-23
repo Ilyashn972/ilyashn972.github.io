@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Applications of narrative-memory measures to aging and dementia</title>
+  <style>
+    :root {
+      --ink:#1a2332; --muted:#5a6577; --line:#d8dee8; --bg:#f7f8fa;
+      --card:#fff; --accent:#1f4e79; --soft:#eef2f7; --ok:#1e7a46;
+    }
+    body { margin:0; font-family: Georgia, "Times New Roman", serif; color:var(--ink);
+           background:var(--bg); line-height:1.6; }
+    .wrap { max-width:980px; margin:0 auto; padding:1.5rem 1.1rem 3rem; }
+    h1,h2,h3 { font-family: system-ui, -apple-system, sans-serif; font-weight:600; }
+    h1 { font-size:1.65rem; line-height:1.25; }
+    h2 { font-size:1.2rem; margin-top:2.1rem; padding-top:.55rem; border-top:1px solid var(--line); }
+    h3 { font-size:1.02rem; margin:1.3rem 0 .4rem; }
+    .muted { color:var(--muted); }
+    .nav { font-family:system-ui,sans-serif; font-size:.85rem; }
+    a { color:#0645ad; }
+    .callout { background:#e8f6ee; border:1px solid #b7dfc6; border-left:4px solid var(--ok);
+                border-radius:6px; padding:.9rem 1rem; margin:1rem 0; }
+    .note { background:#fff8e8; border:1px solid #ead7a4; border-left:4px solid #c48a12;
+            border-radius:6px; padding:.9rem 1rem; margin:1rem 0; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:.75rem; }
+    .card { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:.8rem .9rem; }
+    .card h3 { margin-top:0; }
+    table { border-collapse:collapse; width:100%; font-size:.88rem; font-family:system-ui,sans-serif; background:var(--card); }
+    th,td { border-bottom:1px solid var(--line); padding:.4rem .55rem; text-align:left; vertical-align:top; }
+    th { font-size:.72rem; text-transform:uppercase; color:var(--muted); background:var(--soft); }
+    .scroll { overflow-x:auto; }
+    .tag { font-family:system-ui,sans-serif; font-size:.72rem; color:var(--muted); }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <p class="nav">
+    <a href="index.html">Reports index</a> ·
+    <a href="dementia_intro.html">Introduction</a> ·
+    <a href="dementia_datasets.html">Datasets</a>
+  </p>
+
+  <h1>Where the narrative measures could be applied</h1>
+  <p class="muted">
+    Note for Doron. These are measurement hypotheses for healthy aging, MCI, and dementia.
+    A group difference would not by itself be a screening test or a diagnosis.
+  </p>
+
+  <div class="callout">
+    <strong>Three questions a story score mixes together.</strong>
+    Mapping can ask which units return, how abstract each recalled clause is, and how faithfully wording and order are kept.
+    Healthy aging and Alzheimer’s-spectrum disease are different shifts.
+    Healthy aging often keeps gist and loses detail.
+    MCI and mild Alzheimer’s disease can lose gist as well, so a more abstract retelling is not automatically a preserved memory.
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <h3>Healthy aging</h3>
+      <p>Gist clauses stay relatively high. Detail clauses fall. After matching recall length, fan-out rises. Wording becomes less verbatim. Intrusions rise, especially for familiar stories.</p>
+    </div>
+    <div class="card">
+      <h3>MCI and Alzheimer’s disease</h3>
+      <p>Coverage falls, including some high-importance clauses. Delay costs more. Unmapped clauses rise. A higher fan-out can be a vague sentence rather than a successful gist.</p>
+    </div>
+    <div class="card">
+      <h3>Keep the measures separate</h3>
+      <p>Abstraction, omission, and intrusion answer different questions. A short vague recall can look gist-like on fan-out and still have lost the story.</p>
+    </div>
+  </div>
+
+  <h2>Core questions</h2>
+
+  <h3>1. Age and memory impairment change the tree <span class="tag">Core</span></h3>
+  <p><strong>Question.</strong> Does healthy aging prune the leaves while the gist skeleton stays, and do MCI or Alzheimer’s disease also lose the skeleton?</p>
+  <p><strong>Signature.</strong> Healthy older adults keep high-importance clauses and drop details. Recalls end earlier. Remaining clauses cover larger chunks. MCI and Alzheimer’s disease also lose high-importance clauses, branches, and order.</p>
+  <p><strong>Why.</strong> Older adults often recall a story more interpretively and less propositionally. Gist discourse is already weaker in MCI and mild Alzheimer’s disease than in healthy aging. Older adults may also organize a recalled event more by topic than by time.</p>
+  <p><strong>Contrast.</strong> Young vs older, then cognitively normal older adults vs MCI vs Alzheimer’s disease, on the same story.</p>
+  <p><strong>Limit.</strong> A clinical paragraph is too short to show a deep tree. Education and vocabulary can look like a gist style.</p>
+
+  <h3>2. Fan-out: gist compression or thin recall <span class="tag">Core</span></h3>
+  <p><strong>Question.</strong> After matching recall length, does recall become more abstract, or just shorter?</p>
+  <p><strong>Signature.</strong> Healthy aging: length-matched fan-out rises, and coverage concentrates on important clauses. MCI and Alzheimer’s disease: coverage falls. A vague clause can be mapped to many segments and inflate fan-out, so high-fan-out clauses need a human check.</p>
+  <p><strong>Why.</strong> In our healthy sample, short recalls and delayed recalls already use higher fan-out. Healthy aging often loses detail more than gist. In Alzheimer’s disease, gist itself can be degraded.</p>
+  <p><strong>Contrast.</strong> Length-matched fan-out among clauses that map to at least one segment. Young vs old; normal cognition vs MCI vs Alzheimer’s disease; immediate vs delayed.</p>
+  <p><strong>Limit.</strong> Impaired groups talk less, and short recalls already have higher fan-out.</p>
+
+  <h3>3. Intrusions, schema errors, and confabulation <span class="tag">Core</span></h3>
+  <p><strong>Question.</strong> Can unmapped clauses serve as a scalable intrusion screen, and which errors does that screen miss?</p>
+  <p><strong>Signature.</strong> Fan-out = 0 above our healthy baseline of about 2.7%. Also score clauses that map to the story but change the event, content brought in from another story, and restorations of a familiar schema. Leave “I don’t remember” out of the intrusion count.</p>
+  <p><strong>Why.</strong> Older adults and people with Alzheimer’s disease can import the usual fairy tale when the studied version was altered. False memory and failures of source monitoring rise with age, and more so in Alzheimer’s disease.</p>
+  <p><strong>Contrast.</strong> Immediate vs delayed; normal cognition vs MCI vs Alzheimer’s disease; an unknown story vs a well-known story vs an altered well-known story.</p>
+  <p><strong>Limit.</strong> A mapping miss on a paraphrase or a transcription error can look like an intrusion. Fan-out = 0 is a screen, not a confabulation diagnosis.</p>
+
+  <h3>4. Wording after the remembered content is held fixed <span class="tag">Core</span></h3>
+  <p><strong>Question.</strong> Do older and impaired speakers keep the event while losing the original wording?</p>
+  <p><strong>Signature.</strong> On clauses that are still caught: less overlap with the story’s words, more paraphrase, more evaluative comments. In Alzheimer’s disease, more repetition and emptier speech. If coverage is similar but m-bits fall, the wording is carrying less of the story.</p>
+  <p><strong>Why.</strong> Older adults are disadvantaged more when recall is scored verbatim than when it is scored for gist. Connected speech in Alzheimer’s disease can carry less information even when the person is still talking.</p>
+  <p><strong>Contrast.</strong> Caught clauses only, so wording is separated from omission. Add primary progressive aphasia when the question is language rather than memory.</p>
+  <p><strong>Limit.</strong> Hearing loss, speech recognition, bilingualism, and aphasia change wording without a memory change.</p>
+
+  <h2>Further questions</h2>
+
+  <h3>5. Delay as a forgetful model <span class="tag">High</span></h3>
+  <p>Within a person, delay should lower coverage, raise fan-out among the clauses that survive, and raise unmapped clauses. MCI delayed recall may look like an exaggerated healthy delay. If immediate coverage is already low, the deficit is encoding or organization rather than later forgetting. Our own delay was a week or a month. Clinical delay is usually 20–30 minutes, often filled with other tests. Logical Memory and Craft Story 21 should be analyzed separately.</p>
+
+  <h3>6. A normative importance map <span class="tag">High</span></h3>
+  <p>Build p-caught on healthy older recalls of that story, then score each person by how much of the high-importance material they kept. Losing details first suggests an intact hierarchy. Losing gist units suggests the hierarchy itself failed. The norm should come from older adults. A GPT summary map is a secondary comparison, because older adults may keep interpretive content that summaries drop. Check that the healthy ranking is stable before scoring individuals. A short story has too few units for a fine rank correlation.</p>
+
+  <h3>7. Which clauses drop first <span class="tag">High</span></h3>
+  <p>Low-importance details and mid-story elaborations may drop first in healthy aging. Openings and causal peaks may drop later in healthy aging and earlier in MCI or Alzheimer’s disease. Early stopping weakens the ending. Position and importance are correlated, so both should be plotted.</p>
+
+  <h3>8. Length scaling and working memory <span class="tag">Needs new data</span></h3>
+  <p>The random-tree model predicts more compression per clause as a story grows. If working memory is reduced, recall length should grow more slowly with story length, fan-out should rise faster, and detail coverage should fall faster on long stories. No public dementia corpus found here crosses long stories of our kind with a diagnosis.</p>
+
+  <h3>9. Memory failure versus language failure <span class="tag">Later</span></h3>
+  <p>In Alzheimer’s disease, fewer segments are caught, the delay drop is larger, and unmapped or schema-wrong clauses rise, while clause form may stay relatively intact early on. In primary progressive aphasia, wording and syntax fail, while a recognition probe may show that more of the story was encoded. Logopenic aphasia is the hard case, because word finding and memory both fail. A mapper trained on fluent paraphrase may score agrammatic recall as unmapped.</p>
+
+  <h3>10. Recognition after free recall <span class="tag">Needs new data</span></h3>
+  <p>When a high-importance clause is missing, recognition can ask whether it was never stored or only not retrieved. Successful recognition points to a retrieval or output failure. Failed recognition points to encoding or storage. Recognition can itself be inflated by familiarity.</p>
+
+  <h3>11. Longitudinal change, training, and communication <span class="tag">Later</span></h3>
+  <p>Within a person, loss of details and a wider delay gap may come first. Loss of gist units and more intrusions may come later. After training, a real memory gain would raise delayed gist coverage without raising intrusions. A strategy-only gain would be a shorter, more abstract retelling. Pitt visits are already longitudinal. Practice effects and alternate story forms have to be controlled.</p>
+
+  <h3>12. Screening claims stay downstream <span class="tag">Later</span></h3>
+  <p>Mapping features might add information beyond the usual delayed story score, after age, education, fluency, and that score. That is a later prediction study, on held-out people. Published language scores from paragraph recall approach traditional Logical Memory scoring. They do not replace it. Small dementia speech sets overfit easily. A methods result is the right first product.</p>
+
+  <h3>Picture description as a language control</h3>
+  <p>
+    Cookie Theft can still be scored after the picture is turned into a fixed inventory of people, actions, and objects.
+    Coverage then means scene units, and extra content means talk outside that inventory.
+    The task loads naming and looking more than memory for a heard story, so it belongs beside the story-recall analysis as a language control.
+  </p>
+
+  <h2>A first study</h2>
+  <p>Start with measurement on stories that have a source text. Leave diagnostic classification for later.</p>
+  <div class="scroll">
+    <table>
+      <thead>
+        <tr><th>Step</th><th>Data</th><th>Analysis</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1</td>
+          <td>Open Lucia and Wallet transcripts</td>
+          <td>Map recalls to the source story. Wallet gives immediate vs delayed recall in MCI and healthy older adults. These samples are pilots.</td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td>Open Curbage recall segments</td>
+          <td>Use the 37 annotated events as units. Compare younger and older adults on coverage, order, and clauses that match no event.</td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td>DementiaBank membership</td>
+          <td>Pitt: map dementia recalls of George and Melanie, and confirm whether delayed files are in the download. Delaware: MCI vs neurotypical Cinderella, with picture support recorded as part of the design.</td>
+        </tr>
+        <tr>
+          <td>4</td>
+          <td>Request clinical transcripts</td>
+          <td>Framingham or Long Life Family Study Logical Memory, or an Alzheimer’s center that stores Craft Story 21 transcripts.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Primary outcomes</h3>
+  <p>
+    Delayed coverage. Within-person delay cost. Delayed coverage of high-importance vs low-importance units on a healthy older-adult map.
+    Length-matched fan-out among mapped clauses. Intrusion rate after removing comments such as “I don’t remember.”
+  </p>
+  <h3>Sample logic</h3>
+  <p>
+    The Portuguese sets can show whether mapping works and whether delay moves fan-out and intrusions.
+    Nine Alzheimer’s Lucia recalls and 12 healthy Wallet controls cannot support a group claim.
+    Delaware is the first larger MCI contrast. Pitt is the first dementia story-recall set with repeat visits.
+    Estimate variance on the pilot, then size a confirmatory contrast from those variances.
+    If the healthy older importance ranking is unstable across split halves, individual deviation scores are not interpretable.
+  </p>
+  <h3>What this can decide</h3>
+  <p>
+    Whether impaired delayed recall is mainly less coverage, more gist-like compression, more unmapped output, or a mix.
+    Whether gist units are already lost in MCI.
+    Tree depth on long stories, length scaling, forgetting after several days, and an Alzheimer’s vs aphasia dissociation need a new collection or a specialist clinic sample.
+  </p>
+
+  <div class="note">
+    Length-match before interpreting fan-out.
+    Audit a sample of high-fan-out and unmapped clauses by diagnosis.
+    Keep age, education, naming, hearing, and depression as covariates when they are available.
+    Treat automatic maps as noisy on vague or poorly transcribed speech.
+  </div>
+</div>
+</body>
+</html>
