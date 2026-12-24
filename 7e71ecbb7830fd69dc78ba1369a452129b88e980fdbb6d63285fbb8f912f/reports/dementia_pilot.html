@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Wallet story recall: a dementia proof of concept</title>
+  <style>
+    :root {
+      --ink:#1a2332; --muted:#5a6577; --line:#d8dee8; --bg:#f7f8fa;
+      --card:#fff; --accent:#1f4e79; --soft:#eef2f7; --ok:#1e7a46;
+    }
+    body { margin:0; font-family: Georgia, "Times New Roman", serif; color:var(--ink);
+           background:var(--bg); line-height:1.6; }
+    .wrap { max-width:980px; margin:0 auto; padding:1.5rem 1.1rem 3rem; }
+    h1,h2,h3 { font-family: system-ui, -apple-system, sans-serif; font-weight:600; }
+    h1 { font-size:1.65rem; line-height:1.25; }
+    h2 { font-size:1.2rem; margin-top:2.1rem; padding-top:.55rem; border-top:1px solid var(--line); }
+    h3 { font-size:1.02rem; margin:1.3rem 0 .4rem; }
+    .muted { color:var(--muted); }
+    .nav { font-family:system-ui,sans-serif; font-size:.85rem; }
+    a { color:#0645ad; }
+    .callout { background:#e8f6ee; border:1px solid #b7dfc6; border-left:4px solid var(--ok);
+                border-radius:6px; padding:.9rem 1rem; margin:1rem 0; }
+    .note { background:#fff8e8; border:1px solid #ead7a4; border-left:4px solid #c48a12;
+            border-radius:6px; padding:.9rem 1rem; margin:1rem 0; }
+    table { border-collapse:collapse; width:100%; font-size:.88rem; font-family:system-ui,sans-serif; background:var(--card); }
+    th,td { border-bottom:1px solid var(--line); padding:.4rem .55rem; text-align:left; vertical-align:top; }
+    th { font-size:.72rem; text-transform:uppercase; color:var(--muted); background:var(--soft); }
+    .scroll { overflow-x:auto; }
+    img { width:100%; height:auto; background:#fff; border:1px solid var(--line); border-radius:8px; }
+    .caption { font-size:.9rem; color:var(--muted); margin:.2rem 0 1rem; }
+    ul { padding-left:1.2rem; }
+    li { margin:.3rem 0; }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <p class="nav">
+    <a href="index.html">Reports index</a> ·
+    <a href="dementia_intro.html">Introduction</a> ·
+    <a href="dementia_datasets.html">Datasets</a> ·
+    <a href="dementia_applications.html">Applications</a>
+  </p>
+
+  <h1>Wallet story recall: a proof of concept for Misha</h1>
+  <p class="muted">
+    Exploratory note. The question is whether pathological forgetting differs from healthy forgetting in which story units survive, not only in how many units a clinic score counts.
+    This page is not a screening result and not a diagnosis.
+  </p>
+
+  <div class="callout">
+    <strong>What the open pilot shows.</strong>
+    On the five-sentence Wallet story, healthy older adults and people with MCI catch about the same share of the story, immediately and after the delay.
+    Recall length is also similar.
+    The same mapping, applied to Lucia, does separate 9 Alzheimer’s recalls from 80 healthy older recalls, but that Alzheimer’s cell is too small for a group claim.
+    Wallet is usable as a measurement check. It is too short, and this sample is too small, to show the gist and delay effects reported in the clinical literature.
+  </div>
+
+  <h2>The established phenomenon, and the gap</h2>
+  <p>
+    Story recall already shows that impaired memory is not only a lower total.
+    The quantitative gap is that the published scores stop at predefined units, gist codes, or recall order.
+  </p>
+  <ul>
+    <li><strong>Hudon et al. 2006.</strong> On a read narrative, both gist propositions and detail propositions fell in MCI and in Alzheimer’s disease. The story result does not support a simple claim that gist is spared.</li>
+    <li><strong>Taler et al. 2021.</strong> Healthy older adults shifted toward gist. After a 20–30 minute delay, gist rose in healthy older adults and fell in MCI. Those stories and transcripts are not public.</li>
+    <li><strong>Drummond et al. 2019.</strong> On a heard story, aMCI already recalled fewer main ideas than controls, and more than the Alzheimer’s group. Full-recount means were 11.5, 8.4, and 4.2 out of 13.</li>
+    <li><strong>Delarazan, March, and colleagues, 2026.</strong> In healthy aging, recall of a sitcom kept a similar amount of event-linked speech, while organization shifted from temporal order toward topic. There is no MCI or dementia group.</li>
+  </ul>
+  <p>
+    None of these scores asks whether the units healthy older adults usually keep are the ones MCI loses, whether a delay cost remains after length is visible, or whether units that survive together are still packed into one clause.
+  </p>
+
+  <h2>Why Wallet, and what was actually mapped</h2>
+  <p>
+    The open DNLT-BP release is the only heard-story set found here with transcripts and a diagnosis label.
+    Wallet has 12 healthy older adults and 23 people with MCI, each with immediate and delayed recall: 70 transcripts, none empty.
+    The Portuguese story is five sentences. It was split into 12 segments for mapping.
+    Lucia has 80 healthy older recalls and 9 Alzheimer’s recalls. It is a second check.
+  </p>
+  <p>
+    The published Wallet unit list has 17 clinical units. Those units were used as a paraphrase check, not as a hierarchy imposed on the maps.
+    Raw transcripts stay in the local research folder. They are not on this page.
+  </p>
+  <div class="note">
+    Clauses were mapped with the pipeline mapper, GPT-4.1, and then audited by hand.
+    The audit corrected missed Wallet events and Lucia clauses that the mapper tagged as a taxi or as arriving on time when the clause did not say that.
+    These maps are a pilot measurement. They use the same mapper as the narrative papers, on a short clinical story.
+  </div>
+
+  <h2>Wallet coverage</h2>
+  <p>
+    Coverage is the fraction of the 12 story segments caught by at least one recall clause.
+    Mean coverage was 0.80 for controls immediately and 0.79 after the delay.
+    For MCI it was 0.83 and 0.82.
+    Mean length was about 67 words in controls and 69 words in MCI.
+    The MCI recalls are not shorter, and they do not cover less of this story.
+  </p>
+  <p><img src="dementia_pilot_figures/wallet_unit_catch.png" alt="Wallet segment catch rates for controls and MCI, immediate and delayed"/></p>
+  <p class="caption">
+    Segment catch rates. Both groups keep the shopping, the cashier, going home, the phone call, and the girl finding the wallet.
+    Controls often drop the closing relief sentence. MCI recalls mention that positive ending more often, immediately and after the delay.
+    After the delay, MCI catch of the wallet falling and of “she did not notice” is lower than the control delayed catch. Immediate coverage of those two segments is similar.
+    The relief difference is on the evaluative last segment. It is not evidence that MCI preserved the story better.
+  </p>
+
+  <div class="scroll">
+    <table>
+      <thead>
+        <tr><th>Group</th><th>Recall</th><th>N</th><th>Mean coverage</th><th>Mean words</th><th>Often-caught segments</th><th>Often-dropped segments</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Healthy older</td><td>Immediate</td><td>12</td><td>0.80</td><td>67</td><td>0.95</td><td>0.58</td></tr>
+        <tr><td>Healthy older</td><td>Delayed</td><td>12</td><td>0.79</td><td>66</td><td>0.90</td><td>0.63</td></tr>
+        <tr><td>MCI</td><td>Immediate</td><td>23</td><td>0.83</td><td>69</td><td>0.91</td><td>0.71</td></tr>
+        <tr><td>MCI</td><td>Delayed</td><td>23</td><td>0.82</td><td>69</td><td>0.94</td><td>0.64</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="caption">
+    Often-caught segments are the seven segments with control immediate catch at or above the control median: shopping, the cashier, putting the purchases aside, going home, the phone, the girl, and finding the wallet.
+    Often-dropped segments are the wallet falling, not noticing, being unable to pay, opening the door, and the relief sentence.
+    MCI coverage of the often-dropped segments is not lower in this sample.
+  </p>
+
+  <h2>Delay and length</h2>
+  <p>
+    Delay cost is immediate coverage minus delayed coverage.
+    The median cost is 0 in both groups. The mean is about 0.01, so delayed coverage is not lower in a way that separates the groups.
+    Length does not separate the people who lose coverage from the people who do not.
+    On this short story, the Taler delay pattern is not visible.
+  </p>
+  <p><img src="dementia_pilot_figures/wallet_delay_cost.png" alt="Delay cost against immediate recall length for controls and MCI"/></p>
+  <p class="caption">Each point is one person. Most points sit on zero. A few people lose coverage after the delay, in both groups, and a few cover more segments on the second recall.</p>
+
+  <h2>Unmapped clauses</h2>
+  <p>
+    After setting aside comments such as not remembering, the share of clauses that map to no story segment was 1% for controls immediately and 5% for MCI immediately.
+    After the delay the rates were 2% and 3%.
+    The extra MCI clauses include distress the story does not contain, personal asides, and incomplete fragments.
+    This is a screen, not a count of confabulations.
+  </p>
+
+  <h2>Pairwise packing</h2>
+  <p>
+    Joint catch is common enough to read. In the MCI recalls every segment pair is jointly caught at least 5 times.
+    In the 12 control recalls the median joint-catch count is 7 immediately.
+    Co-compression is much rarer than joint catch, and it sits on neighboring segments in both groups.
+  </p>
+  <p><img src="dementia_pilot_figures/wallet_pairwise_g.png" alt="Conditional co-compression for neighboring and distant Wallet segments"/></p>
+  <p class="caption">
+    Mean G is the chance that a jointly caught pair is represented inside one clause.
+    Neighboring segments are packed together more often than distant segments.
+    Controls and MCI show the same pattern. On this story, co-compression does not separate the groups.
+    Co-compression is not treated here as evidence of cognitive integration.
+  </p>
+
+  <h2>Lucia, feasibility only</h2>
+  <p>
+    Lucia is a longer event chain, still a short clinical story.
+    Mean coverage was 0.63 in 80 healthy older recalls and 0.28 in 9 Alzheimer’s recalls.
+    Mean length was 67 words versus 33 words.
+    Several Alzheimer’s recalls keep only the bus station, the ride, or the taxi, and some leave the story.
+    After the audit, none of the 9 Alzheimer’s recalls catches arriving on time. Catch of the bus station is similar in the two groups. The Alzheimer’s curve is lower on the other segments.
+    The coverage gap is large, and it travels with a much shorter output.
+    Nine recalls, and lower education in the Alzheimer’s files, cannot support a claim about Alzheimer’s disease.
+  </p>
+  <p><img src="dementia_pilot_figures/lucia_unit_catch.png" alt="Lucia segment catch rates for healthy older adults and Alzheimer’s disease"/></p>
+  <p class="caption">Lucia coverage by segment. The Alzheimer’s curve is lower on most segments. Segment 4, the bus station, is caught at a similar rate. Segment 2, the Monday morning, and segment 6, the rain, are rarely caught even by controls. Segment 11 is arriving on time, and it is not caught in the Alzheimer’s recalls.</p>
+
+  <h2>What to pursue next</h2>
+  <p>
+    The useful result for Misha is a negative selection, plus a measurement that can be repeated.
+    Wallet shows that clause mapping can be applied to open clinical recalls, and that this particular story does not carry the gist, delay, or packing question.
+    Both groups are near the top of a five-sentence story, and the delay does not reduce coverage.
+  </p>
+  <p>The next demonstration should keep the same observables and change the data:</p>
+  <ul>
+    <li>A larger MCI or Alzheimer’s story-recall set, with immediate and delayed transcripts. Pitt is the first shared dementia set; Delaware is the larger MCI set, with picture support.</li>
+    <li>A longer heard story, if the question is which units drop, or whether packing changes. A clinical paragraph cannot show a memory tree.</li>
+  </ul>
+  <div class="note">
+    Keep clinical populations separate.
+    Read any later group difference beside recall length, education, and language.
+    Treat the present numbers as exploratory.
+  </div>
+</div>
+</body>
+</html>
