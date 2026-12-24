@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Cinderella and Dog Story: picture-supported telling</title>
+  <style>
+    :root {
+      --ink:#1a2332; --muted:#5a6577; --line:#d8dee8; --bg:#f7f8fa;
+      --card:#fff; --accent:#1f4e79; --soft:#eef2f7;
+    }
+    body { margin:0; font-family: Georgia, "Times New Roman", serif; color:var(--ink);
+           background:var(--bg); line-height:1.6; }
+    .wrap { max-width:980px; margin:0 auto; padding:1.5rem 1.1rem 3rem; }
+    h1,h2,h3 { font-family: system-ui, -apple-system, sans-serif; font-weight:600; }
+    h1 { font-size:1.65rem; line-height:1.25; }
+    h2 { font-size:1.2rem; margin-top:2.1rem; padding-top:.55rem; border-top:1px solid var(--line); }
+    h3 { font-size:1.02rem; margin:1.3rem 0 .4rem; }
+    .muted { color:var(--muted); }
+    .nav { font-family:system-ui,sans-serif; font-size:.85rem; }
+    a { color:#0645ad; }
+    .note { background:#fff8e8; border:1px solid #ead7a4; border-left:4px solid #c48a12;
+            border-radius:6px; padding:.9rem 1rem; margin:1rem 0; }
+    table { border-collapse:collapse; width:100%; font-size:.88rem; font-family:system-ui,sans-serif; background:var(--card); }
+    th,td { border-bottom:1px solid var(--line); padding:.4rem .55rem; text-align:left; vertical-align:top; }
+    th { font-size:.72rem; text-transform:uppercase; color:var(--muted); background:var(--soft); }
+    .scroll { overflow-x:auto; }
+    img { width:100%; height:auto; background:#fff; border:1px solid var(--line); border-radius:8px; }
+    .caption { font-size:.9rem; color:var(--muted); margin:.2rem 0 1rem; }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <p class="nav">
+    <a href="index.html">Reports index</a> ·
+    <a href="dementia_intro.html">Introduction</a> ·
+    <a href="dementia_datasets.html">Datasets</a> ·
+    <a href="dementia_access.html">Where to apply</a> ·
+    <a href="dementia_applications.html">Applications</a>
+  </p>
+
+  <h1>Cinderella and Dog Story: picture-supported telling</h1>
+  <p class="muted">
+    Exploratory mapping of the open DNLT-BP picture narratives.
+    These tasks are not heard-story recall. The pictures stay available while the person tells the story.
+    This page is not a screening result and not a diagnosis.
+    Raw transcripts are not on this page.
+  </p>
+
+  <div class="note">
+    Coverage is the fraction of frozen units caught by at least one clause.
+    Cinderella uses the 28 published propositions. Dog Story uses the 12 published macropropositions.
+    MCI and Alzheimer’s disease are kept separate.
+    The tree was not fitted. There is no delayed condition.
+  </div>
+
+  <h2>How the canonical text was made</h2>
+  <p>
+    These tasks have no heard source story, and the DNLT-BP release does not include the picture books.
+    No language model was asked to look at the pictures and write a story.
+    The canonical text is the published clinical unit list for each task, written as short sentences in story order and frozen before any transcript was scored.
+    Participant tellings were not used to build the lists.
+  </p>
+  <p>
+    Cinderella uses the 28 propositions in Toledo et al., Table 2, and the matching Portuguese annotation list.
+    Each proposition became one sentence, from “A mãe da Cinderela morre” through “A Cinderela e o príncipe se casam.”
+    The release says the story is told from 23 sequenced pictures.
+  </p>
+  <p>
+    Dog Story uses the 12 macropropositions in Jerônimo and Hübner, Signo, 2019, Appendix 1.
+    Those units were written by judges who told the seven-picture story.
+    Each proposition became one sentence, from “O menino está andando na rua” through “Eles fazem uma casinha para o cachorro.”
+    The published paraphrases, such as guri, cachorrinho, roupeiro, and guarda-roupa, were kept as acceptable wordings.
+  </p>
+  <p>
+    The lab mapper then maps each telling clause to these sentences.
+    Coverage is the share of those sentences caught by at least one clause.
+  </p>
+  <h3>Cinderella units</h3>
+  <p>
+    1 mother dies; 2 father remarries; 3 father dies; 4 rich girl; 5 envy; 6 servant; 7 mistreatment; 8 ball invitation; 9 not allowed to go; 10 animals help make the dress; 11 happy with the dress; 12 dress torn; 13 forest, crying; 14 fairy appears; 15 fairy takes measurements; 16 pumpkin becomes a carriage; 17 fairy gives a dress; 18 midnight warning; 19 goes to the ball; 20 prince meets her; 21 they dance; 22 loses the shoe at midnight; 23 prince searches; 24 locked in the attic; 25 stepsister’s shoe does not fit; 26 animals free her; 27 shoe fits; 28 marriage.
+  </p>
+  <h3>Dog Story units</h3>
+  <p>
+    1 boy walking on the street; 2 sees a dog; 3 calls the dog; 4 takes the dog home; 5 asks for silence; 6 hides the dog in the wardrobe; 7 mother opens the wardrobe; 8 mother finds the dog; 9 mother questions the boy; 10 boy asks to keep the dog; 11 mother allows it; 12 they make a doghouse.
+  </p>
+
+  <h2>What was mapped</h2>
+  <p>
+    Cinderella has 20 healthy older adults, 20 people with MCI, and 20 people with Alzheimer’s disease.
+    Mean education is 11.7, 10.8, and 8.6 years.
+    Dog Story has 82 healthy older adults, 12 people with MCI, and 12 people with Alzheimer’s disease.
+    Mean education is 10.8, 5.7, and 3.7 years.
+    The Dog Story clinical cells are small, and they have much less schooling than the controls.
+  </p>
+  <p>
+    Clauses were split on periods and mapped with the lab mapper, then audited.
+    The mapper often treated a picture label as several story units. The audited maps keep a unit only when the clause states that unit.
+  </p>
+
+  <h2>Coverage</h2>
+  <div class="scroll">
+  <table>
+    <thead>
+      <tr><th>Story</th><th>Group</th><th>N</th><th>Mean coverage</th><th>Mean units caught</th><th>Mean words</th><th>Mean fan-out</th><th>Unmapped clauses</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Cinderella</td><td>Healthy older</td><td>20</td><td>0.77</td><td>21.6 / 28</td><td>438</td><td>1.23</td><td>10%</td></tr>
+      <tr><td>Cinderella</td><td>MCI</td><td>20</td><td>0.70</td><td>19.6 / 28</td><td>426</td><td>1.21</td><td>13%</td></tr>
+      <tr><td>Cinderella</td><td>Alzheimer’s disease</td><td>20</td><td>0.52</td><td>14.6 / 28</td><td>430</td><td>1.35</td><td>35%</td></tr>
+      <tr><td>Dog Story</td><td>Healthy older</td><td>82</td><td>0.76</td><td>9.1 / 12</td><td>135</td><td>1.19</td><td>20%</td></tr>
+      <tr><td>Dog Story</td><td>MCI</td><td>12</td><td>0.57</td><td>6.8 / 12</td><td>134</td><td>1.26</td><td>43%</td></tr>
+      <tr><td>Dog Story</td><td>Alzheimer’s disease</td><td>12</td><td>0.39</td><td>4.7 / 12</td><td>110</td><td>1.09</td><td>55%</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="caption">
+    Fan-out is the mean number of units attached to a mapped clause.
+    Unmapped clauses include comments and picture descriptions that do not state a frozen unit.
+  </p>
+
+  <h2>Cinderella</h2>
+  <p>
+    Mean telling length is almost the same in the three Cinderella groups, about 430 words.
+    Alzheimer’s tellings still catch fewer units, 0.52 against 0.77 in controls.
+    Among tellings of at least 300 words, coverage is 0.84 in 12 controls, 0.75 in 17 MCI tellings, and 0.65 in 10 Alzheimer’s tellings.
+    Length does not remove the Alzheimer’s gap, and the longer Alzheimer’s tellings still sit below the longer control tellings.
+  </p>
+  <p><img src="dementia_pictures/cinderella_unit_catch.png" alt="Cinderella unit catch rates for controls, MCI, and Alzheimer’s disease"/></p>
+  <p class="caption">
+    Unit 4, the rich girl, is not caught in the control tellings. The published unit is wealth, and these tellings do not say that.
+    Controls almost always catch the ball, midnight, the lost shoe, the fitting shoe, and the marriage.
+    Alzheimer’s catch is lower on the opening deaths, on being kept from the ball (0.30 against 1.00), and on the midnight warning (0.55 against 1.00).
+    The fitting shoe stays high in the Alzheimer’s tellings (0.95). The familiar ending is kept more often than the opening.
+    MCI is closer to the controls, with a lower catch on the father’s remarriage and on being kept from the ball.
+  </p>
+  <p><img src="dementia_pictures/cinderella_coverage_length.png" alt="Cinderella coverage against telling length"/></p>
+  <p class="caption">Each point is one telling. Short tellings cover less in every group. Several Alzheimer’s tellings are long and still miss units.</p>
+
+  <h2>Dog Story</h2>
+  <p>
+    Dog Story is a seven-picture story the person has not heard as a text.
+    Control coverage is 0.76. MCI coverage is 0.57, with the same mean length as the controls.
+    Alzheimer’s coverage is 0.39, and mean length is shorter, 110 words against 135.
+    Two of the 12 Alzheimer’s tellings catch no frozen unit.
+    Among tellings of at least 100 words, coverage is 0.80 in 54 controls, 0.63 in 8 MCI tellings, and 0.42 in 6 Alzheimer’s tellings.
+  </p>
+  <p><img src="dementia_pictures/dog_unit_catch.png" alt="Dog Story unit catch rates for controls, MCI, and Alzheimer’s disease"/></p>
+  <p class="caption">
+    Controls usually catch finding the dog, taking it home, asking to keep it, and the doghouse.
+    The silence gesture is uncommon even in controls (0.26).
+    Alzheimer’s catch is low on the mother finding the dog (0.17 against 0.77) and on the doghouse (0.17 against 0.83).
+    MCI catch is low on taking the dog home (0.50 against 0.94) and on the mother allowing the dog to stay (0.33 against 0.73).
+    These clinical curves use 12 tellings each.
+  </p>
+  <p><img src="dementia_pictures/dog_coverage_length.png" alt="Dog Story coverage against telling length"/></p>
+  <p class="caption">Each point is one telling. Several Alzheimer’s and MCI tellings are as long as control tellings and still cover fewer units.</p>
+
+  <h2>Fan-out and packing</h2>
+  <p>
+    Mean fan-out stays near 1.2 in the control and MCI groups.
+    Cinderella Alzheimer’s fan-out is a little higher, 1.35. Dog Story Alzheimer’s fan-out is 1.09.
+    Fan-out does not separate the groups in one direction.
+  </p>
+  <p>
+    On Cinderella and on the Dog Story controls, units that are caught together are packed into one clause more often when they are neighbors than when they are far apart.
+    Dog Story Alzheimer’s joint catch is too sparse to read packing: the median joint-catch count is 2.
+    Packing on a picture task is not a memory-tree result.
+  </p>
+
+  <h2>How to read this</h2>
+  <p>
+    The mapping can be applied to these open picture narratives after a frozen unit list and an audit.
+    Cinderella shows an Alzheimer’s drop in unit coverage at a similar word count. MCI is closer to the controls.
+    Dog Story shows lower coverage in both clinical groups, with a larger drop in Alzheimer’s disease.
+    Both clinical Dog Story groups also have much less schooling.
+  </p>
+  <p>
+    These numbers are exploratory. They do not show delayed forgetting, and they are not a biomarker.
+    A caught Cinderella unit can come from the pictures or from prior knowledge of the tale.
+    A caught Dog Story unit can come from describing the picture in front of the person.
+  </p>
+</div>
+</body>
+</html>
