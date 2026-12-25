@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Picture narratives and the PRL parameters</title>
+  <style>
+    :root { --ink:#1a2332; --muted:#5a6577; --line:#d8dee8; --bg:#f7f8fa; --card:#fff; --soft:#eef2f7; }
+    body { margin:0; font-family: Georgia, "Times New Roman", serif; color:var(--ink); background:var(--bg); line-height:1.6; }
+    .wrap { max-width:980px; margin:0 auto; padding:1.5rem 1.1rem 3rem; }
+    h1,h2 { font-family: system-ui, -apple-system, sans-serif; font-weight:600; }
+    h1 { font-size:1.65rem; line-height:1.25; }
+    h2 { font-size:1.2rem; margin-top:2.1rem; padding-top:.55rem; border-top:1px solid var(--line); }
+    .muted { color:var(--muted); }
+    .nav { font-family:system-ui,sans-serif; font-size:.85rem; }
+    a { color:#0645ad; }
+    .note { background:#fff8e8; border:1px solid #ead7a4; border-left:4px solid #c48a12; border-radius:6px; padding:.9rem 1rem; margin:1rem 0; }
+    table { border-collapse:collapse; width:100%; font-size:.88rem; font-family:system-ui,sans-serif; background:var(--card); }
+    th,td { border-bottom:1px solid var(--line); padding:.4rem .55rem; text-align:left; vertical-align:top; }
+    th { font-size:.72rem; text-transform:uppercase; color:var(--muted); background:var(--soft); }
+    img { width:100%; height:auto; background:#fff; border:1px solid var(--line); border-radius:8px; }
+    .caption { font-size:.9rem; color:var(--muted); margin:.2rem 0 1rem; }
+    .scroll { overflow-x:auto; }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <p class="nav">
+    <a href="index.html">Reports index</a> ·
+    <a href="dementia_pictures.html">Picture telling</a> ·
+    <a href="dementia_datasets.html">Datasets</a> ·
+    <a href="dementia_access.html">Where to apply</a>
+  </p>
+
+  <h1>Picture narratives and the PRL parameters</h1>
+  <p class="muted">
+    Exploratory check on the audited Cinderella and Dog Story maps.
+    MCI and Alzheimer’s disease are kept separate.
+    This page is not a screening result and not a diagnosis.
+    Raw transcripts are not on this page.
+  </p>
+
+  <div class="note">
+    In the PRL paper, K is the branching ratio of the memory tree and D is the retrieval depth.
+    Both were set to 4. N is the number of units caught by a telling.
+    C is the number of retrieval chunks.
+    A retrieval chunk collapses consecutive mapped clauses that stay on the same unit, or on one neighboring pair already packed into a clause.
+    These tasks keep the pictures visible, and Cinderella is a familiar tale.
+  </div>
+
+  <h2>What was counted</h2>
+  <p>
+    The counts use the audited maps. A mapped clause is a clause that catches at least one frozen unit.
+    Word count and unmapped clauses are kept beside the PRL counts, because Alzheimer’s Cinderella tellings are as long as control tellings and many of their clauses catch no unit.
+  </p>
+  <div class="scroll">
+  <table>
+    <thead>
+      <tr><th>Story</th><th>Group</th><th>N</th><th>Mean N</th><th>Mean mapped clauses</th><th>Mean chunks</th><th>Mean words</th><th>Mean unmapped clauses</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Cinderella</td><td>Healthy older</td><td>20</td><td>21.6</td><td>29.4</td><td>22.8</td><td>438</td><td>3.4</td></tr>
+      <tr><td>Cinderella</td><td>MCI</td><td>20</td><td>19.6</td><td>27.0</td><td>20.8</td><td>426</td><td>4.0</td></tr>
+      <tr><td>Cinderella</td><td>Alzheimer’s disease</td><td>20</td><td>14.6</td><td>26.0</td><td>19.4</td><td>430</td><td>13.7</td></tr>
+      <tr><td>Dog Story</td><td>Healthy older</td><td>82</td><td>9.1</td><td>11.4</td><td>8.7</td><td>135</td><td>2.9</td></tr>
+      <tr><td>Dog Story</td><td>MCI</td><td>12</td><td>6.8</td><td>8.2</td><td>6.5</td><td>134</td><td>6.3</td></tr>
+      <tr><td>Dog Story</td><td>Alzheimer’s disease</td><td>12</td><td>4.7</td><td>5.8</td><td>4.5</td><td>110</td><td>7.2</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="caption">
+    Bootstrap 95% intervals for mean N are 20.2–23.0, 17.4–21.4, and 12.3–17.1 on Cinderella, and 8.6–9.5, 5.8–7.8, and 2.7–6.8 on Dog Story.
+    Alzheimer’s minus control N is −7.1 units on Cinderella (−9.8 to −4.4) and −4.4 units on Dog Story (−6.7 to −2.2).
+  </p>
+
+  <h2>Chunks against units caught</h2>
+  <p>
+    On Cinderella, mean chunks stay high while N falls.
+    Alzheimer’s tellings have 19.4 chunks against 22.8 in controls. The bootstrap interval for that difference, −8.1 to 1.7, includes zero.
+    At the observed N, the K=4, D=4 curve predicts about 13.8 chunks for controls and 10.6 for Alzheimer’s tellings.
+    The mean residual above that curve is +9.2 in controls, +8.2 in MCI, and +9.3 in Alzheimer’s disease.
+    The Alzheimer’s cloud does not sit on a lower curve after N is taken into account.
+    The lower N is a smaller caught set. It is not, by itself, a change in K or D.
+  </p>
+  <p><img src="dementia_prl/cinderella_c_vs_n.png" alt="Cinderella retrieval chunks against units caught, with PRL curves"/></p>
+  <p class="caption">
+    Each point is one Cinderella telling. All three groups lie above the K=4, D=4 curve and above the neighboring curves.
+    A grid search over K from 2 to 6 and D from 2 to 5 prefers K=6, D=5 in every Cinderella group. That pair is the edge of the grid, and the remaining error is still about 5 to 8 chunks. The search is not used as an estimate of K or D.
+  </p>
+  <p>
+    Dog Story sits closer to the curves. Mean chunks are 8.7 in controls, 6.5 in MCI, and 4.5 in Alzheimer’s disease.
+    The mean residual above the K=4, D=4 curve is +1.5, +0.8, and +0.6.
+    MCI and Alzheimer’s tellings have fewer chunks because they catch fewer units.
+    Their points do not fall onto a clearly lower curve.
+    Dog Story N is below the shortest story in the PRL paper, and each clinical cell has 12 tellings, so a fitted K or D here is descriptive only.
+    The clinical Dog Story groups also have much less schooling than the controls.
+  </p>
+  <p><img src="dementia_prl/dog_c_vs_n.png" alt="Dog Story retrieval chunks against units caught, with PRL curves"/></p>
+  <p class="caption">Each point is one Dog Story telling. The clinical points are shifted toward smaller N and smaller chunk counts, along the same rising band as the controls.</p>
+
+  <h2>Compression ratios</h2>
+  <p>
+    Compression ratio is the number of frozen units attached to one mapped clause.
+    Most clauses map to one unit. On Cinderella, that share is 0.80 in controls, 0.82 in MCI, and 0.70 in Alzheimer’s disease.
+    Mean compression is 1.23, 1.21, and 1.35.
+    On Dog Story, the share at ratio 1 is 0.83, 0.77, and 0.91, and mean compression is 1.19, 1.26, and 1.09.
+    The histograms stay near 1 in every group. They cannot separate K from D.
+  </p>
+  <p><img src="dementia_prl/cinderella_compression.png" alt="Cinderella compression-ratio shares by group"/></p>
+  <p class="caption">Cinderella compression ratios. Alzheimer’s clauses more often catch two units. Ratios of 4 or more are rare.</p>
+  <p><img src="dementia_prl/dog_compression.png" alt="Dog Story compression-ratio shares by group"/></p>
+  <p class="caption">Dog Story compression ratios. Alzheimer’s mapped clauses are concentrated at one unit.</p>
+
+  <h2>Peak sharpness</h2>
+  <p>
+    Sharpness is measured on the group catch curve.
+    Peak prominence is the height of a local peak above the mean of its two neighbors.
+    A second prominence divides the curve by its mean, so a lower Alzheimer’s curve is not called sharper only because the mean is lower.
+    On Cinderella, 13 of 28 control units are caught by at least 95% of tellings. A peak cannot rise above neighbors that are already at that ceiling.
+  </p>
+  <div class="scroll">
+  <table>
+    <thead>
+      <tr><th>Story</th><th>Group</th><th>Catch SD</th><th>Units at ceiling</th><th>Peak prominence</th><th>Prominence after dividing by the mean</th><th>Within-person transition rate</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Cinderella</td><td>Healthy older</td><td>0.28</td><td>13 / 28</td><td>0.30</td><td>0.39</td><td>0.32</td></tr>
+      <tr><td>Cinderella</td><td>MCI</td><td>0.25</td><td>4 / 28</td><td>0.28</td><td>0.41</td><td>0.33</td></tr>
+      <tr><td>Cinderella</td><td>Alzheimer’s disease</td><td>0.24</td><td>1 / 28</td><td>0.22</td><td>0.42</td><td>0.34</td></tr>
+      <tr><td>Dog Story</td><td>Healthy older</td><td>0.17</td><td>0 / 12</td><td>0.17</td><td>0.23</td><td>0.31</td></tr>
+      <tr><td>Dog Story</td><td>MCI</td><td>0.22</td><td>0 / 12</td><td>0.28</td><td>0.49</td><td>0.46</td></tr>
+      <tr><td>Dog Story</td><td>Alzheimer’s disease</td><td>0.15</td><td>0 / 12</td><td>0.23</td><td>0.59</td><td>0.29</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p><img src="dementia_prl/peak_prominence.png" alt="Peak prominence of the unit-catch curves"/></p>
+  <p class="caption">
+    Absolute prominence and prominence after the curve is divided by its mean.
+    Bootstrap intervals for absolute prominence overlap across Cinderella groups: controls 0.23–0.35, MCI 0.21–0.34, Alzheimer’s disease 0.19–0.30.
+    On Dog Story the intervals also overlap: controls 0.12–0.23, MCI 0.19–0.40, Alzheimer’s disease 0.12–0.40.
+  </p>
+  <p>
+    The healthy Cinderella curve is not less sharp. Its absolute prominence is the highest of the three groups, and 13 units sit at the ceiling.
+    After dividing by the mean, the three Cinderella prominences are close: 0.39, 0.41, and 0.42.
+    The within-person transition rate, the share of neighboring units where one is caught and the next is missed, is 0.32, 0.33, and 0.34.
+    Those intervals overlap.
+  </p>
+  <p>
+    The healthy Dog Story curve is the flattest of the three on absolute prominence and on prominence after dividing by the mean.
+    That matches a high, fairly even catch across most units, with the silence unit as the main valley.
+    The bootstrap intervals still overlap, and each clinical cell has 12 tellings.
+    Within a telling, MCI sequences switch between caught and missed units more often than control sequences: 0.46 against 0.31, difference 0.15, interval 0.06 to 0.25.
+    Alzheimer’s Dog Story transitions, 0.29, are close to the control rate.
+    The less sharp healthy profile is a Dog Story group-curve pattern. It is not a Cinderella result, and it is not a within-person result for Alzheimer’s disease.
+  </p>
+
+  <h2>How to read this</h2>
+  <p>
+    The picture maps show a smaller caught set in Alzheimer’s disease, and on Dog Story in MCI as well.
+    They do not show that K or D falls when the caught set is smaller.
+    On Cinderella, chunk counts stay above the K=4, D=4 curve by about the same amount in every group.
+    On Dog Story, the groups stay near that curve, and the clinical drop follows the drop in N.
+  </p>
+  <p>
+    Healthy catch peaks are less sharp on the Dog Story group curve. They are not less sharp on Cinderella, where the control curve has the higher peaks and a ceiling on 13 units.
+    These numbers are exploratory. The pictures stay visible, Cinderella can be told from prior knowledge of the tale, and a caught unit is not the same event as a unit retrieved from a heard story.
+  </p>
+</div>
+</body>
+</html>
