@@ -1,0 +1,648 @@
+{
+  "purpose": "Manual mapping check: segmented Park story and five human recalls of different lengths.",
+  "story_id": "hester_v1-park",
+  "story_label": "Park",
+  "why_this_story": "Park is the closest non-Panic story by segment count (54 vs Panic 56) and is closer in character length than Church.",
+  "n_segments": 54,
+  "segments": [
+    {
+      "segment_id": 1,
+      "text": "Let me share a story from when I was twenty-one years old."
+    },
+    {
+      "segment_id": 2,
+      "text": "I was living in a small apartment near the city center."
+    },
+    {
+      "segment_id": 3,
+      "text": "I had just started my first job."
+    },
+    {
+      "segment_id": 4,
+      "text": "And uh I was working as a graphic designer."
+    },
+    {
+      "segment_id": 5,
+      "text": "My father, who was recovering from a surgery, hadn't been out in – in uh – well I'd say about eight months."
+    },
+    {
+      "segment_id": 6,
+      "text": "He had to use a wheelchair to get around."
+    },
+    {
+      "segment_id": 7,
+      "text": "The only person there with him during the day was a kind neighbor, a lady in her sixties."
+    },
+    {
+      "segment_id": 8,
+      "text": "My younger sister was away at college –"
+    },
+    {
+      "segment_id": 9,
+      "text": "so it was just my dad and the neighbor lady at home during the day."
+    },
+    {
+      "segment_id": 10,
+      "text": "One day, I got this strong feeling while I was at work."
+    },
+    {
+      "segment_id": 11,
+      "text": "It told me: \"If you go to the nearby park during your lunch break and pray for your father's recovery, he'll start to improve.\""
+    },
+    {
+      "segment_id": 12,
+      "text": "I looked around my office."
+    },
+    {
+      "segment_id": 13,
+      "text": "I didn't see anyone nearby."
+    },
+    {
+      "segment_id": 14,
+      "text": "So, I went to the park during my break"
+    },
+    {
+      "segment_id": 15,
+      "text": "and found a quiet spot there."
+    },
+    {
+      "segment_id": 16,
+      "text": "That feeling came back again."
+    },
+    {
+      "segment_id": 17,
+      "text": "I looked around once more."
+    },
+    {
+      "segment_id": 18,
+      "text": "I still didn't see anyone nearby"
+    },
+    {
+      "segment_id": 19,
+      "text": "but I decided to take a chance."
+    },
+    {
+      "segment_id": 20,
+      "text": "I wasn't too far from my office, maybe a ten-minute walk."
+    },
+    {
+      "segment_id": 21,
+      "text": "I found a bench to sit on and closed my eyes – uh – uh –"
+    },
+    {
+      "segment_id": 22,
+      "text": "that feeling came back once more."
+    },
+    {
+      "segment_id": 23,
+      "text": "I just took a deep breath."
+    },
+    {
+      "segment_id": 24,
+      "text": "I was sitting under a big oak tree now."
+    },
+    {
+      "segment_id": 25,
+      "text": "I looked up at the branches above me."
+    },
+    {
+      "segment_id": 26,
+      "text": "Nobody was around."
+    },
+    {
+      "segment_id": 27,
+      "text": "And uh I said to myself, well now,"
+    },
+    {
+      "segment_id": 28,
+      "text": "I had been taught that prayers can make a difference."
+    },
+    {
+      "segment_id": 29,
+      "text": "And that it doesn't hurt to try."
+    },
+    {
+      "segment_id": 30,
+      "text": "I knew I wasn't perfect, but I wanted to help my dad."
+    },
+    {
+      "segment_id": 31,
+      "text": "I'd admit that to anyone."
+    },
+    {
+      "segment_id": 32,
+      "text": "But I was willing to give it a try."
+    },
+    {
+      "segment_id": 33,
+      "text": "I looked around one more time"
+    },
+    {
+      "segment_id": 34,
+      "text": "and then I closed my eyes"
+    },
+    {
+      "segment_id": 35,
+      "text": "and said a quiet prayer."
+    },
+    {
+      "segment_id": 36,
+      "text": "I whispered, \"God, I don't know if you're listening."
+    },
+    {
+      "segment_id": 37,
+      "text": "But I ask you to please help my father recover."
+    },
+    {
+      "segment_id": 38,
+      "text": "So he can regain his independence and enjoy life again.\""
+    },
+    {
+      "segment_id": 39,
+      "text": "I opened my eyes"
+    },
+    {
+      "segment_id": 40,
+      "text": "and went back to work."
+    },
+    {
+      "segment_id": 41,
+      "text": "Suddenly, I received a text message from my father."
+    },
+    {
+      "segment_id": 42,
+      "text": "It said, \"I just took a few steps with my walker.\""
+    },
+    {
+      "segment_id": 43,
+      "text": "I – I couldn't believe it."
+    },
+    {
+      "segment_id": 44,
+      "text": "It felt like a sign that my prayer had been heard."
+    },
+    {
+      "segment_id": 45,
+      "text": "I rushed home after work"
+    },
+    {
+      "segment_id": 46,
+      "text": "and saw my father standing in the living room with the help of his walker."
+    },
+    {
+      "segment_id": 47,
+      "text": "He hadn't been able to do that in months without assistance."
+    },
+    {
+      "segment_id": 48,
+      "text": "And there he was, taking small steps."
+    },
+    {
+      "segment_id": 49,
+      "text": "That was the turning point in his recovery."
+    },
+    {
+      "segment_id": 50,
+      "text": "He continued to improve"
+    },
+    {
+      "segment_id": 51,
+      "text": "and regained most of his mobility within a year."
+    },
+    {
+      "segment_id": 52,
+      "text": "It's been, what, six or seven years since then?"
+    },
+    {
+      "segment_id": 53,
+      "text": "My father is now able to walk without any assistance."
+    },
+    {
+      "segment_id": 54,
+      "text": "He's living life to the fullest, even in his seventies."
+    }
+  ],
+  "recalls": [
+    {
+      "recall_id": "H0510",
+      "length_bin": "shortest",
+      "n_clauses": 2,
+      "char_len": 54,
+      "text": "He is living life to the fullest even in his seventies.",
+      "clauses": [
+        {
+          "clause_id": 1,
+          "text": "He is living life to the fullest"
+        },
+        {
+          "clause_id": 2,
+          "text": "even in his seventies."
+        }
+      ]
+    },
+    {
+      "recall_id": "H0460",
+      "length_bin": "short",
+      "n_clauses": 9,
+      "char_len": 483,
+      "text": "The story I was 21 living in the city with my dad who had major surgery. My sister was at college. In the daytime, a neighbour and my dad was home. I got this feeling one day that I should go and pray at the park for my dad. No one was watching at work. So I went to the park and sat under the tree. And prayed for my dad's recovery. After I prayed, I got a text saying my dad had taken some steps on his own with a walker. He is now recovered and can live his life to full in his seventies.",
+      "clauses": [
+        {
+          "clause_id": 1,
+          "text": "The story I was 21 living in the city with my dad who had major surgery."
+        },
+        {
+          "clause_id": 2,
+          "text": "My sister was at college."
+        },
+        {
+          "clause_id": 3,
+          "text": "In the daytime, a neighbour and my dad was home."
+        },
+        {
+          "clause_id": 4,
+          "text": "I got this feeling one day that I should go and pray at the park for my dad."
+        },
+        {
+          "clause_id": 5,
+          "text": "No one was watching at work."
+        },
+        {
+          "clause_id": 6,
+          "text": "So I went to the park and sat under the tree."
+        },
+        {
+          "clause_id": 7,
+          "text": "And prayed for my dad's recovery."
+        },
+        {
+          "clause_id": 8,
+          "text": "After I prayed, I got a text saying my dad had taken some steps on his own with a walker."
+        },
+        {
+          "clause_id": 9,
+          "text": "He is now recovered and can live his life to full in his seventies."
+        }
+      ]
+    },
+    {
+      "recall_id": "H0470",
+      "length_bin": "medium",
+      "n_clauses": 22,
+      "char_len": 694,
+      "text": "Let me tell you a story about when I was 21. I lived in the city center and worked a job as a graphic designer. I lived with my dad and my younger sister. There was also an old lady in her 60s that lived nearby. One day while at work i had a feeling that i should go pray in the nearby park and my dad would recover. When i went to go pray i kept having this reoccurring feeling, and as I tried it despite being skeptical i kept having that feeling. As soon as i finished praying a got a message from my dad saying that he was able to take a few steps. this was surprising, when i got home i saw him standing with his walker. now 6 years later, he is able to walk again unassisted and is living life to the fullest.",
+      "clauses": [
+        {
+          "clause_id": 1,
+          "text": "Let me tell you a story about when I was 21."
+        },
+        {
+          "clause_id": 2,
+          "text": "I lived in the city center"
+        },
+        {
+          "clause_id": 3,
+          "text": "and worked a job as a graphic designer."
+        },
+        {
+          "clause_id": 4,
+          "text": "I lived with my dad"
+        },
+        {
+          "clause_id": 5,
+          "text": "and my younger sister."
+        },
+        {
+          "clause_id": 6,
+          "text": "There was also an old lady in her 60s that lived nearby."
+        },
+        {
+          "clause_id": 7,
+          "text": "One day while at work i had a feeling"
+        },
+        {
+          "clause_id": 8,
+          "text": "that i should go pray in the nearby park"
+        },
+        {
+          "clause_id": 9,
+          "text": "and my dad would recover."
+        },
+        {
+          "clause_id": 10,
+          "text": "When i went to go pray"
+        },
+        {
+          "clause_id": 11,
+          "text": "i kept having this reoccurring feeling,"
+        },
+        {
+          "clause_id": 12,
+          "text": "and as I tried it despite being skeptical"
+        },
+        {
+          "clause_id": 13,
+          "text": "i kept having that feeling."
+        },
+        {
+          "clause_id": 14,
+          "text": "As soon as i finished praying"
+        },
+        {
+          "clause_id": 15,
+          "text": "a got a message from my dad"
+        },
+        {
+          "clause_id": 16,
+          "text": "saying that he was able to take a few steps."
+        },
+        {
+          "clause_id": 17,
+          "text": "this was surprising,"
+        },
+        {
+          "clause_id": 18,
+          "text": "when i got home"
+        },
+        {
+          "clause_id": 19,
+          "text": "i saw him standing with his walker."
+        },
+        {
+          "clause_id": 20,
+          "text": "now 6 years later,"
+        },
+        {
+          "clause_id": 21,
+          "text": "he is able to walk again unassisted"
+        },
+        {
+          "clause_id": 22,
+          "text": "and is living life to the fullest."
+        }
+      ]
+    },
+    {
+      "recall_id": "H0509",
+      "length_bin": "long",
+      "n_clauses": 25,
+      "char_len": 866,
+      "text": "I was living in an apartment in the near the city center and her twenties working as a graphic designer with a sister away at college. She has a sick father who is using a wheel chair and is taken care by the neighbor. One day while at the office she heard a voice that told her to go to the park and pray, she looked around and there was no one. She decided to go to the park which was a few minutes away from her office, while at the park she heard that voice again encouraging her to pray still there was no one. she found a spot to pray at which was under an oak tree she sat on the bench and prayed\" God please heal my father\", after she prayed she got a text from her father telling her, he was able to walk. After work she rushed home only to find her father standing up with that walker. It has been six to seven years now and her father is completely healed and living a full life.",
+      "clauses": [
+        {
+          "clause_id": 1,
+          "text": "I was living in an apartment in the near the city center"
+        },
+        {
+          "clause_id": 2,
+          "text": "and her twenties working as a graphic designer"
+        },
+        {
+          "clause_id": 3,
+          "text": "with a sister away at college."
+        },
+        {
+          "clause_id": 4,
+          "text": "She has a sick father"
+        },
+        {
+          "clause_id": 5,
+          "text": "who is using a wheel chair"
+        },
+        {
+          "clause_id": 6,
+          "text": "and is taken care by the neighbor."
+        },
+        {
+          "clause_id": 7,
+          "text": "One day while at the office"
+        },
+        {
+          "clause_id": 8,
+          "text": "she heard a voice that told her to go to the park and pray,"
+        },
+        {
+          "clause_id": 9,
+          "text": "she looked around"
+        },
+        {
+          "clause_id": 10,
+          "text": "and there was no one."
+        },
+        {
+          "clause_id": 11,
+          "text": "She decided to go to the park"
+        },
+        {
+          "clause_id": 12,
+          "text": "which was a few minutes away from her office,"
+        },
+        {
+          "clause_id": 13,
+          "text": "while at the park"
+        },
+        {
+          "clause_id": 14,
+          "text": "she heard that voice again encouraging her to pray"
+        },
+        {
+          "clause_id": 15,
+          "text": "still there was no one."
+        },
+        {
+          "clause_id": 16,
+          "text": "she found a spot to pray at"
+        },
+        {
+          "clause_id": 17,
+          "text": "which was under an oak tree"
+        },
+        {
+          "clause_id": 18,
+          "text": "she sat on the bench and prayed\" God please heal my father\","
+        },
+        {
+          "clause_id": 19,
+          "text": "after she prayed"
+        },
+        {
+          "clause_id": 20,
+          "text": "she got a text from her father telling her, he was able to walk."
+        },
+        {
+          "clause_id": 21,
+          "text": "After work she rushed home"
+        },
+        {
+          "clause_id": 22,
+          "text": "only to find her father standing up with that walker."
+        },
+        {
+          "clause_id": 23,
+          "text": "It has been six to seven years now"
+        },
+        {
+          "clause_id": 24,
+          "text": "and her father is completely healed"
+        },
+        {
+          "clause_id": 25,
+          "text": "and living a full life."
+        }
+      ]
+    },
+    {
+      "recall_id": "H0548",
+      "length_bin": "longest",
+      "n_clauses": 36,
+      "char_len": 1696,
+      "text": "Story from when I was twenty-one years old. Living in a small apartment near the city center. First job. Graphic designer. My father, recovering from a surgery, hadn't been out in about eight months. Used a wheelchair to get around. Kind neighbor, lady in her sixties. My younger sister at college – just my dad and the neighbor lady at home. One day, strong feeling while I was at work. It told me: \"If you go to the nearby park during your lunch break and pray for your father's recovery, he'll start to improve.\" I looked around my office. I didn't see anyone nearby. So, I went to the park during my break and found a quiet spot there. Feeling came back again. I looked around once more. I still didn't see anyone nearby but I decided to take a chance. I wasn't too far from my office, maybe a ten-minute walk. I found a bench to sit on and closed my eyes feeling came back once more. Took a deep breath. A big oak tree now. Nobody was around I said to myself, well now, I had been taught that prayers can make a difference. Wanted to help my dad give it a try. Closed my eyes and said a quiet prayer. I whispered, \"God, I don't know if you're listening. But I ask you to please help my father recover. So he can enjoy life again. Went back to work. Suddenly,received a text message from my father. It said, \"I just took a few steps with my walker.\" I couldn't believe it. Sign that my prayer had been heard. Rushed home and saw my father standing in the living room. And there he was, taking small steps. Turning point in his recovery. Continued to improve and regained most of his mobility. Six or seven years since then? My father now able to walk without any assistance. He's living life to the full, even in his seventies.",
+      "clauses": [
+        {
+          "clause_id": 1,
+          "text": "Story from when I was twenty-one years old."
+        },
+        {
+          "clause_id": 2,
+          "text": "Living in a small apartment near the city center."
+        },
+        {
+          "clause_id": 3,
+          "text": "First job."
+        },
+        {
+          "clause_id": 4,
+          "text": "Graphic designer."
+        },
+        {
+          "clause_id": 5,
+          "text": "My father, recovering from a surgery, hadn't been out in about eight months."
+        },
+        {
+          "clause_id": 6,
+          "text": "Used a wheelchair to get around."
+        },
+        {
+          "clause_id": 7,
+          "text": "Kind neighbor, lady in her sixties."
+        },
+        {
+          "clause_id": 8,
+          "text": "My younger sister at college – just my dad and the neighbor lady at home."
+        },
+        {
+          "clause_id": 9,
+          "text": "One day, strong feeling while I was at work."
+        },
+        {
+          "clause_id": 10,
+          "text": "It told me: \"If you go to the nearby park during your lunch break and pray for your father's recovery, he'll start to improve.\""
+        },
+        {
+          "clause_id": 11,
+          "text": "I looked around my office."
+        },
+        {
+          "clause_id": 12,
+          "text": "I didn't see anyone nearby."
+        },
+        {
+          "clause_id": 13,
+          "text": "So, I went to the park during my break and found a quiet spot there."
+        },
+        {
+          "clause_id": 14,
+          "text": "Feeling came back again."
+        },
+        {
+          "clause_id": 15,
+          "text": "I looked around once more."
+        },
+        {
+          "clause_id": 16,
+          "text": "I still didn't see anyone nearby but I decided to take a chance."
+        },
+        {
+          "clause_id": 17,
+          "text": "I wasn't too far from my office, maybe a ten-minute walk."
+        },
+        {
+          "clause_id": 18,
+          "text": "I found a bench to sit on and closed my eyes feeling came back once more."
+        },
+        {
+          "clause_id": 19,
+          "text": "Took a deep breath."
+        },
+        {
+          "clause_id": 20,
+          "text": "A big oak tree now."
+        },
+        {
+          "clause_id": 21,
+          "text": "Nobody was around I said to myself, well now, I had been taught that prayers can make a difference."
+        },
+        {
+          "clause_id": 22,
+          "text": "Wanted to help my dad give it a try."
+        },
+        {
+          "clause_id": 23,
+          "text": "Closed my eyes and said a quiet prayer."
+        },
+        {
+          "clause_id": 24,
+          "text": "I whispered, \"God, I don't know if you're listening. But I ask you to please help my father recover. So he can enjoy life again."
+        },
+        {
+          "clause_id": 25,
+          "text": "Went back to work."
+        },
+        {
+          "clause_id": 26,
+          "text": "Suddenly,received a text message from my father."
+        },
+        {
+          "clause_id": 27,
+          "text": "It said, \"I just took a few steps with my walker.\""
+        },
+        {
+          "clause_id": 28,
+          "text": "I couldn't believe it."
+        },
+        {
+          "clause_id": 29,
+          "text": "Sign that my prayer had been heard."
+        },
+        {
+          "clause_id": 30,
+          "text": "Rushed home and saw my father standing in the living room."
+        },
+        {
+          "clause_id": 31,
+          "text": "And there he was, taking small steps."
+        },
+        {
+          "clause_id": 32,
+          "text": "Turning point in his recovery."
+        },
+        {
+          "clause_id": 33,
+          "text": "Continued to improve and regained most of his mobility."
+        },
+        {
+          "clause_id": 34,
+          "text": "Six or seven years since then?"
+        },
+        {
+          "clause_id": 35,
+          "text": "My father now able to walk without any assistance."
+        },
+        {
+          "clause_id": 36,
+          "text": "He's living life to the full, even in his seventies."
+        }
+      ]
+    }
+  ]
+}
