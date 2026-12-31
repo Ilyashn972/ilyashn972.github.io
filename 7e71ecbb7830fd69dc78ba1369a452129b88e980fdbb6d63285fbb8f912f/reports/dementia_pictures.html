@@ -58,7 +58,7 @@
   <div class="note">
     <strong>Update, 31 December 2026.</strong>
     The Cinderella maps on this page credit more units than published manual scoring, most of all in Alzheimer’s disease (14.55 against 5.50 of 28).
-    A second prompt comes closer but still credits too many. See <a href="#two-prompts">Two prompts against manual scores</a>.
+    A second prompt, “recognized”, comes closer but still credits too many. See <a href="#two-prompts">Two prompts against manual scores</a>.
     Read the Cinderella group differences below as provisional.
   </div>
 
@@ -133,13 +133,25 @@
     We compared them with two automatic scorings of the same 60 tellings, both run with GPT-4.1 at temperature 0.
   </p>
   <ul>
-    <li><strong>Current prompt.</strong> The lab mapper reads numbered clauses and assigns each one to units. The maps were then audited. All other Cinderella numbers and figures on this page use these maps.</li>
-    <li><strong>Paper prompt.</strong> The recall-scoring prompt from the lab’s earlier study (Georgiou, Can, Katkov and Tsodyks) reads the whole telling and asks, for each unit, whether it is given and in which passage. Its output was not audited.</li>
+    <li><strong>Caught.</strong> The lab mapper reads numbered clauses and assigns each one to units. A unit is caught if at least one clause is assigned to it.</li>
+    <li><strong>Recognized (rec).</strong> The recall-scoring prompt from the lab’s earlier study (Georgiou, Can, Katkov and Tsodyks) reads the whole telling and asks, for each unit, whether it is given and in which passage. A unit is recognized if the model lists it as given.</li>
   </ul>
+  <h3>What “raw” means</h3>
+  <p>
+    <strong>Raw</strong> is GPT-4.1’s output exactly as returned, with no corrections.
+    <strong>Audited</strong> is the same output after a second step with fixed text rules and some corrections to single clauses.
+    The audit removes units from clauses that only name a character or object, such as a clause that just points out the prince. It also restores a few events the mapper missed.
+    It is not independent manual scoring.
+  </p>
+  <p>
+    On Cinderella the audit lowers the mean by 0.85 units in healthy adults, 1.15 in MCI and 2.05 in Alzheimer’s disease. The drop is largest in Alzheimer’s disease, where more clauses only name what is in the picture.
+    Recognized was not audited, so its like-for-like comparison is with caught, raw.
+    All other Cinderella numbers and figures on this page use caught, audited.
+  </p>
   <div class="scroll">
   <table>
     <thead>
-      <tr><th>Mean units, of 28</th><th>N</th><th>Current prompt, raw</th><th>Current prompt, audited</th><th>Paper prompt</th><th>Manual (Toledo)</th><th>Paper prompt minus manual</th></tr>
+      <tr><th>Mean units, of 28</th><th>N</th><th>Caught, raw</th><th>Caught, audited</th><th>Rec, raw</th><th>Manual (Toledo)</th><th>Rec minus manual</th></tr>
     </thead>
     <tbody>
       <tr><td>Healthy older</td><td>20</td><td>22.45</td><td>21.60</td><td>19.45</td><td>17.15</td><td>+2.30</td></tr>
@@ -150,21 +162,21 @@
   </div>
   <p class="caption">N is the number of tellings scored automatically. The manual column is the published group mean.</p>
   <p>
-    The paper prompt is closer to the manual mean in every group. The excess is still about twice as large in Alzheimer’s disease as in healthy adults, so scoring error can still distort group differences.
+    Recognized is closer than caught, raw or audited, to the manual mean in every group. The excess is still about twice as large in Alzheimer’s disease as in healthy adults, so scoring error can still distort group differences.
     Both prompts keep the order healthy, MCI, Alzheimer’s disease.
   </p>
   <p>
-    In the Alzheimer’s tellings, the paper prompt credits the animals making the dress in 1 of 20 tellings, against 11 in the audited maps, and the dance in 4 against 14.
-    The ending changes less: the fitting shoe is credited in 17 against 19, and the marriage in 14 against 17.
+    In the Alzheimer’s tellings, the animals making the dress are recognized in 1 of 20 tellings and caught (audited) in 11, and the dance is recognized in 4 and caught in 14.
+    The ending changes less: the fitting shoe is recognized in 17 and caught in 19, and the marriage is recognized in 14 and caught in 17.
   </p>
   <p>
-    Limits: this is one run. Cinderella has no source text, so the 28 units were also used as the original text in the paper prompt.
+    Limits: this is one run. Cinderella has no source text, so the 28 units were also used as the original text in the recognized prompt.
     The two prompts differ in input as well as wording, so the cause of the difference is not isolated.
     Manual scores are available only as group means, so agreement on single units has not been tested. A blind manual check is prepared but not yet scored.
   </p>
 
   <h2>Cinderella</h2>
-  <p class="muted">This section uses the audited maps from the current prompt.</p>
+  <p class="muted">This section uses caught, audited.</p>
   <p>
     Mean telling length is almost the same in the three Cinderella groups, about 430 words.
     Alzheimer’s tellings still catch fewer units, 0.52 against 0.77 in controls.
