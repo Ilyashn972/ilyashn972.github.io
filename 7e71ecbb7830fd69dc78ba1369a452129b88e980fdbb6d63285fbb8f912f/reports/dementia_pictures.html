@@ -55,6 +55,13 @@
     The tree was not fitted. There is no delayed condition.
   </div>
 
+  <div class="note">
+    <strong>Update, 31 December 2026.</strong>
+    The Cinderella maps on this page credit more units than published manual scoring, most of all in Alzheimer’s disease (14.55 against 5.50 of 28).
+    A second prompt comes closer but still credits too many. See <a href="#two-prompts">Two prompts against manual scores</a>.
+    Read the Cinderella group differences below as provisional.
+  </div>
+
   <h2>How the canonical text was made</h2>
   <p>
     These tasks have no heard source story, and the DNLT-BP release does not include the picture books.
@@ -120,7 +127,44 @@
     Unmapped clauses include comments and picture descriptions that do not state a frozen unit.
   </p>
 
+  <h2 id="two-prompts">Cinderella: two prompts against manual scores</h2>
+  <p>
+    Toledo et al. (2018) report mean manual totals for the same 28 propositions.
+    We compared them with two automatic scorings of the same 60 tellings, both run with GPT-4.1 at temperature 0.
+  </p>
+  <ul>
+    <li><strong>Current prompt.</strong> The lab mapper reads numbered clauses and assigns each one to units. The maps were then audited. All other Cinderella numbers and figures on this page use these maps.</li>
+    <li><strong>Paper prompt.</strong> The recall-scoring prompt from the lab’s earlier study (Georgiou, Can, Katkov and Tsodyks) reads the whole telling and asks, for each unit, whether it is given and in which passage. Its output was not audited.</li>
+  </ul>
+  <div class="scroll">
+  <table>
+    <thead>
+      <tr><th>Mean units, of 28</th><th>N</th><th>Current prompt, raw</th><th>Current prompt, audited</th><th>Paper prompt</th><th>Manual (Toledo)</th><th>Paper prompt minus manual</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Healthy older</td><td>20</td><td>22.45</td><td>21.60</td><td>19.45</td><td>17.15</td><td>+2.30</td></tr>
+      <tr><td>MCI</td><td>20</td><td>20.75</td><td>19.60</td><td>17.10</td><td>14.25</td><td>+2.85</td></tr>
+      <tr><td>Alzheimer’s disease</td><td>20</td><td>16.60</td><td>14.55</td><td>9.95</td><td>5.50</td><td>+4.45</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="caption">N is the number of tellings scored automatically. The manual column is the published group mean.</p>
+  <p>
+    The paper prompt is closer to the manual mean in every group. The excess is still about twice as large in Alzheimer’s disease as in healthy adults, so scoring error can still distort group differences.
+    Both prompts keep the order healthy, MCI, Alzheimer’s disease.
+  </p>
+  <p>
+    In the Alzheimer’s tellings, the paper prompt credits the animals making the dress in 1 of 20 tellings, against 11 in the audited maps, and the dance in 4 against 14.
+    The ending changes less: the fitting shoe is credited in 17 against 19, and the marriage in 14 against 17.
+  </p>
+  <p>
+    Limits: this is one run. Cinderella has no source text, so the 28 units were also used as the original text in the paper prompt.
+    The two prompts differ in input as well as wording, so the cause of the difference is not isolated.
+    Manual scores are available only as group means, so agreement on single units has not been tested. A blind manual check is prepared but not yet scored.
+  </p>
+
   <h2>Cinderella</h2>
+  <p class="muted">This section uses the audited maps from the current prompt.</p>
   <p>
     Mean telling length is almost the same in the three Cinderella groups, about 430 words.
     Alzheimer’s tellings still catch fewer units, 0.52 against 0.77 in controls.
@@ -132,7 +176,7 @@
     Unit 4, the rich girl, is not caught in the control tellings. The published unit is wealth, and these tellings do not say that.
     Controls almost always catch the ball, midnight, the lost shoe, the fitting shoe, and the marriage.
     Alzheimer’s catch is lower on the opening deaths, on being kept from the ball (0.30 against 1.00), and on the midnight warning (0.55 against 1.00).
-    The fitting shoe stays high in the Alzheimer’s tellings (0.95). The familiar ending is kept more often than the opening.
+    The fitting shoe stays high in the Alzheimer’s tellings (0.95). The ending is credited more often than the opening, but some of those credits may come from picture descriptions, so this does not show that the ending is preserved.
     MCI is closer to the controls, with a lower catch on the father’s remarriage and on being kept from the ball.
   </p>
   <p><img src="dementia_pictures/cinderella_coverage_length.png" alt="Cinderella coverage against telling length"/></p>
@@ -172,7 +216,7 @@
   <h2>How to read this</h2>
   <p>
     The mapping can be applied to these open picture narratives after a frozen unit list and an audit.
-    Cinderella shows an Alzheimer’s drop in unit coverage at a similar word count. MCI is closer to the controls.
+    Cinderella shows an Alzheimer’s drop in unit coverage at a similar word count, and MCI is closer to the controls. The size of these differences depends on the prompt, and both prompts credit more units than manual scoring.
     Dog Story shows lower coverage in both clinical groups, with a larger drop in Alzheimer’s disease.
     Both clinical Dog Story groups also have much less schooling.
   </p>
