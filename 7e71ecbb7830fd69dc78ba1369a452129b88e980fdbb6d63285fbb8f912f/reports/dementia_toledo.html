@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Emulating Toledo’s Cinderella scoring</title>
+  <style>
+    :root {
+      --ink:#1a2332; --muted:#5a6577; --line:#d8dee8; --bg:#f7f8fa;
+      --card:#fff; --accent:#1f4e79; --soft:#eef2f7;
+    }
+    body { margin:0; font-family: Georgia, "Times New Roman", serif; color:var(--ink);
+           background:var(--bg); line-height:1.6; }
+    .wrap { max-width:980px; margin:0 auto; padding:1.5rem 1.1rem 3rem; }
+    h1,h2,h3 { font-family: system-ui, -apple-system, sans-serif; font-weight:600; }
+    h1 { font-size:1.65rem; line-height:1.25; }
+    h2 { font-size:1.2rem; margin-top:2.1rem; padding-top:.55rem; border-top:1px solid var(--line); }
+    h3 { font-size:1.02rem; margin:1.3rem 0 .4rem; }
+    .muted { color:var(--muted); }
+    .nav { font-family:system-ui,sans-serif; font-size:.85rem; }
+    a { color:#0645ad; }
+    .note { background:#fff8e8; border:1px solid #ead7a4; border-left:4px solid #c48a12;
+            border-radius:6px; padding:.9rem 1rem; margin:1rem 0; }
+    table { border-collapse:collapse; width:100%; font-size:.88rem; font-family:system-ui,sans-serif; background:var(--card); }
+    th,td { border-bottom:1px solid var(--line); padding:.4rem .55rem; text-align:left; vertical-align:top; }
+    th { font-size:.72rem; text-transform:uppercase; color:var(--muted); background:var(--soft); }
+    .scroll { overflow-x:auto; }
+    img { width:100%; height:auto; background:#fff; border:1px solid var(--line); border-radius:8px; }
+    .caption { font-size:.9rem; color:var(--muted); margin:.2rem 0 1rem; }
+    pre { white-space:pre-wrap; overflow-wrap:anywhere; background:var(--card); border:1px solid var(--line); border-radius:6px; padding:.8rem 1rem; font-size:.8rem; line-height:1.5; }
+    details { margin:.7rem 0; } summary { cursor:pointer; font-family:system-ui,sans-serif; font-weight:600; }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <p class="nav">
+    <a href="index.html">Reports index</a> ·
+    <a href="dementia_pictures.html">Cinderella and Dog Story</a> ·
+    <a href="dementia_prl.html">PRL parameters</a>
+  </p>
+
+  <h1>Emulating Toledo’s Cinderella scoring</h1>
+  <p class="muted">How the human judges worked, the prompt we built to follow them, what it gives on the same 60 tellings, and how the procedure differs from our caught and recognized prompts. Exploratory. No transcript text is on this page.</p>
+
+  <div class="note">
+    <strong>In short.</strong>
+    The judges cleaned each transcript, split it into sentences and marked story units sentence by sentence. A related paper says that only well-formed sentences were marked. Our two prompts do not have that rule.
+    A prompt with these steps is within 1 unit of the manual mean for healthy adults, but still credits 3.0 units too many in MCI and 3.6 too many in Alzheimer’s disease.
+    We do not have the judges’ manual. The prompt is a reconstruction from two papers.
+  </div>
+
+  <h2>How the judges worked</h2>
+  <p>Sixty people (20 healthy older adults, 20 with amnestic MCI, 20 with mild Alzheimer’s disease) looked through a Cinderella picture book without text. They told the story in their own words, as if to someone who did not know it, with the book in front of them. The recordings were transcribed by hand. Annotation then had three phases.</p>
+  <div class="scroll"><table>
+    <thead><tr><th>Phase</th><th>What was done</th><th>Source</th></tr></thead>
+    <tbody>
+      <tr><td>1. Remove “nonwords”</td><td>Ten types: neologisms; comments off the topic of narration, or confirmations such as “né”; false starts; coordinating conjunctions joining complete sentences; direct discourse markers (“He said, …”); repetitions; interruptions; corrections; elaborations; and deictics such as “aqui” (here) and “ali” (there).</td><td>A lists them, B defines them</td></tr>
+      <tr><td>2. Split into sentences</td><td>Sentences were set by syntactic and semantic cues.</td><td>A, B</td></tr>
+      <tr><td></td><td>Each sentence was judged (+) well formed in prosody, syntax, semantics and argument structure, or (−) not.</td><td>B only</td></tr>
+      <tr><td>3. Mark the propositions</td><td>Sentences were marked with the story’s 28 propositions, which had been chosen as its main ideas.</td><td>A, B</td></tr>
+      <tr><td></td><td>Propositions were marked in the well-formed sentences.</td><td>B only</td></tr>
+    </tbody>
+  </table></div>
+  <p class="caption">A is Toledo et al., 2018. B is a paper on sentence segmentation from the same research group, which describes a manual with the same three phases for the same transcripts. We treat them as one manual. That is our inference, not confirmed by the authors.</p>
+  <p>In paper A, four professionals did phases 1 and 2 and two did phase 3. They worked in pairs on a sample from each group, agreement was checked with kappa, and the data were adjusted. The paper does not print the kappa values.</p>
+  <p>Paper B reports kappa of 0.81 for selecting nonwords, 0.91 for their type and 0.84 for sentence boundaries, but only <strong>0.14</strong> for whether a sentence is well formed. The judges strongly disagreed on that step.</p>
+  <p>The judges also counted sentences that match no proposition (“empty emissions”) and comments or doubts about the story or the telling (“modalizations”).</p>
+
+  <h3>What we do not know</h3>
+  <ul>
+    <li>How judges treated borderline cases, such as naming a horse or a couple in a picture without stating the event.</li>
+    <li>Whether a proposition told twice counted once in the total. The published means for the four story parts add up to more than the published totals.</li>
+    <li>Whether the well-formed rule was applied to the published totals, and how disagreements were settled.</li>
+    <li>The score of each telling. Only group statistics are published.</li>
+  </ul>
+
+  <h2>The prompt we used to emulate them</h2>
+  <p>GPT-4.1 (gpt-4.1-2025-04-14, temperature 0) read each whole transcript and returned a list of sentences, each with its propositions and flags. Our score is the number of <em>distinct</em> propositions marked.</p>
+  <ul>
+    <li><strong>Version 1</strong> used paper A only: the three phases, without the ten definitions and without the well-formed rule.</li>
+    <li><strong>Version 2</strong> added the ten definitions and the well-formed rule from paper B. It was written after we saw the version 1 totals, but adds only rules reported in print.</li>
+  </ul>
+  <p>The 28 labels follow paper A, with small wording edits and two corrected translations (“mockery” in unit 7 and “stairs” in unit 22). We added no criteria for borderline cases.</p>
+  <details open><summary>Version 2, full prompt</summary><pre>You are a trained annotator of narratives told by older adults. Each person told the Cinderella story in Brazilian Portuguese while looking through a book of sequenced pictures without subtitles. They were asked to narrate the story in their own words, as if telling it to someone who did not know it.
+
+Annotate the transcript in three phases, in this order.
+
+Phase 1. Remove these ten types of "nonwords":
+1. Neologisms (word creation).
+2. Patient comments not related to the topic of narration, or confirmations, for example "né".
+3. False starts: "then", "well then", "so".
+4. Coordinating conjunctions ("and", "but", "or") that join two complete sentences.
+5. Direct discourse markers, such as "He said, X" or "The prince said, Y".
+6. Repetitions: [Cinderella wanted] Cinderella wanted.
+7. Interruptions: [The dad hates Romeo] the dad hates Romeo's dad.
+8. Corrections: the dad hates [Romeo's mom] Romeo's dad.
+9. Elaborations: Dad hates [dad] Romeo's dad.
+10. Deictics, mainly spatial, for example "aqui", "ali", "cá", "lá".
+
+Phase 2. Segment the remaining text into sentences, using syntactic and semantic characteristics. Keep the speaker's own words and order. Judge each sentence as (+) or (-). (+) is for sentences that are prosodically, syntactically and semantically well formed in the argument structure of the sentence. Otherwise it is (-).
+
+Phase 3. Annotate the narrative propositions in the well-formed (+) sentences only. Leave the propositions of (-) sentences empty. For each (+) sentence, mark the propositions from the list below that the sentence refers to. The list contains the main ideas that tell the story. A sentence can refer to one proposition, to several, or to none.
+
+Also mark each sentence that is:
+- "modalization": a comment on the content of the story, or a doubt or concern about its production;
+- "empty": a sentence that does not refer to any proposition in the list.
+
+List of propositions:
+1. Cinderella's mother dies
+2. Cinderella's father marries again
+3. Cinderella and her father / her father's death
+4. Rich girl
+5. Envy (stepmother and daughters)
+6. Cleaning the attic / being a servant
+7. Mockery and wickedness
+8. Invitation to the ball
+9. They do not let Cinderella go to the ball
+10. Animals help make the dress
+11. Cinderella is happy with the dress
+12. Stepmother's daughters tear Cinderella's dress
+13. Refuge in the forest / crying
+14. Fairy godmother appears
+15. Fairy godmother measures Cinderella for a new dress
+16. Moment of transformation / pumpkin-carriage
+17. Fairy godmother makes/gives a dress to Cinderella
+18. Fairy godmother warns Cinderella to return before midnight
+19. Went to the ball
+20. Prince meets Cinderella
+21. Prince dances with Cinderella
+22. Midnight / Cinderella loses her shoe on the stairs
+23. Prince picks up the shoe and looks for Cinderella
+24. Stepmother holds Cinderella in the attic
+25. The stepmother's daughter tries the shoe and it does not fit
+26. Animals free Cinderella
+27. Cinderella tries the shoe and it fits
+28. Marriage
+
+Return JSON only, with one entry per sentence from phase 2:
+{"sentences": [{"text": "...", "well_formed": true, "propositions": [2], "modalization": false, "empty": false}]}</pre></details>
+  <details><summary>Version 1, full prompt</summary><pre>You are a trained annotator of narratives told by older adults. Each person told the Cinderella story in Brazilian Portuguese while looking through a book of sequenced pictures without subtitles. They were asked to narrate the story in their own words, as if telling it to someone who did not know it.
+
+Annotate the transcript in three phases, in this order.
+
+Phase 1. Remove nonwords: neologisms, empty comments, false starts, direct discourse markers, repetitions, interruptions, alterations, elaborations, and coordinating and deictic conjunctions.
+
+Phase 2. Segment the remaining text into sentences, using syntactic and semantic characteristics. Keep the speaker's own words and order.
+
+Phase 3. Annotate the narrative propositions from the sentences. For each sentence, mark the propositions from the list below that the sentence refers to. The list contains the main ideas that tell the story. A sentence can refer to one proposition, to several, or to none.
+
+Also mark each sentence that is:
+- "modalization": a comment on the content of the story, or a doubt or concern about its production;
+- "empty": a sentence that does not refer to any proposition in the list.
+
+List of propositions:
+1. Cinderella's mother dies
+2. Cinderella's father marries again
+3. Cinderella and her father / her father's death
+4. Rich girl
+5. Envy (stepmother and daughters)
+6. Cleaning the attic / being a servant
+7. Mockery and wickedness
+8. Invitation to the ball
+9. They do not let Cinderella go to the ball
+10. Animals help make the dress
+11. Cinderella is happy with the dress
+12. Stepmother's daughters tear Cinderella's dress
+13. Refuge in the forest / crying
+14. Fairy godmother appears
+15. Fairy godmother measures Cinderella for a new dress
+16. Moment of transformation / pumpkin-carriage
+17. Fairy godmother makes/gives a dress to Cinderella
+18. Fairy godmother warns Cinderella to return before midnight
+19. Went to the ball
+20. Prince meets Cinderella
+21. Prince dances with Cinderella
+22. Midnight / Cinderella loses her shoe on the stairs
+23. Prince picks up the shoe and looks for Cinderella
+24. Stepmother holds Cinderella in the attic
+25. The stepmother's daughter tries the shoe and it does not fit
+26. Animals free Cinderella
+27. Cinderella tries the shoe and it fits
+28. Marriage
+
+Return JSON only, with one entry per sentence from phase 2:
+{"sentences": [{"text": "...", "propositions": [2], "modalization": false, "empty": false}]}</pre></details>
+
+  <h2>Results</h2>
+  <h3>Units credited, of 28</h3>
+  <div class="scroll"><table>
+    <thead><tr><th>Group (N = 20 each)</th><th>Manual</th><th>Toledo-style v2</th><th>Toledo-style v1</th><th>Recognized, raw</th><th>Caught, raw</th><th>Caught, audited</th></tr></thead>
+    <tbody><tr><td>Healthy older</td><td>17.15</td><td>17.80 <span class="muted">(+0.65)</span></td><td>21.40 <span class="muted">(+4.25)</span></td><td>19.45 <span class="muted">(+2.30)</span></td><td>22.45 <span class="muted">(+5.30)</span></td><td>21.60 <span class="muted">(+4.45)</span></td></tr>
+<tr><td>MCI</td><td>14.25</td><td>17.25 <span class="muted">(+3.00)</span></td><td>19.20 <span class="muted">(+4.95)</span></td><td>17.10 <span class="muted">(+2.85)</span></td><td>20.75 <span class="muted">(+6.50)</span></td><td>19.60 <span class="muted">(+5.35)</span></td></tr>
+<tr><td>Alzheimer’s disease</td><td>5.50</td><td>9.05 <span class="muted">(+3.55)</span></td><td>10.90 <span class="muted">(+5.40)</span></td><td>9.95 <span class="muted">(+4.45)</span></td><td>16.60 <span class="muted">(+11.10)</span></td><td>14.55 <span class="muted">(+9.05)</span></td></tr>
+<tr><td><strong>Healthy minus Alzheimer’s</strong></td><td>11.65</td><td>8.75</td><td>10.50</td><td>9.50</td><td>5.85</td><td>7.05</td></tr></tbody>
+  </table></div>
+  <p class="caption">Means per telling. The difference from the manual mean is in brackets. Audited means corrected after the model’s output with fixed rules and some edits to single clauses.</p>
+  <ul>
+    <li>Version 2 is closest to the manual mean in healthy adults and Alzheimer’s disease. In MCI, recognized is slightly closer.</li>
+    <li>Only the healthy mean is within 1.5 units of the manual one, the tolerance we had set for our maps.</li>
+    <li>Version 2 has a smaller healthy to Alzheimer’s gap than the manual scores. Version 1 is nearer on the gap, although its totals are further off.</li>
+  </ul>
+
+  <h3>Other published counts, per telling</h3>
+  <div class="scroll"><table>
+    <thead><tr><th rowspan="2">Measure</th><th colspan="3">Healthy older</th><th colspan="3">MCI</th><th colspan="3">Alzheimer’s disease</th></tr>
+    <tr><th>Published</th><th>v2</th><th>v1</th><th>Published</th><th>v2</th><th>v1</th><th>Published</th><th>v2</th><th>v1</th></tr></thead>
+    <tbody><tr><td>Sentences</td><td>31.05</td><td>31.80</td><td>31.10</td><td>27.60</td><td>30.10</td><td>28.75</td><td>33.50</td><td>36.30</td><td>26.45</td></tr>
+<tr><td>Empty sentences</td><td>12.55</td><td>10.95</td><td>4.75</td><td>11.40</td><td>10.25</td><td>4.80</td><td>27.10</td><td>24.70</td><td>10.35</td></tr>
+<tr><td>Modalizations</td><td>0.40</td><td>0.40</td><td>0.00</td><td>0.90</td><td>1.75</td><td>0.65</td><td>5.90</td><td>7.15</td><td>2.15</td></tr>
+</tbody>
+  </table></div>
+  <p class="caption">Empty sentences and modalizations are from paper A. Sentence counts are from paper B, computed from its totals, and may come from a slightly different segmentation.</p>
+  <p>Version 2 comes much closer than version 1 to the published number of empty sentences. It judged 7.2 sentences per telling not well formed in healthy adults, 5.5 in MCI and 14.7 in Alzheimer’s disease.</p>
+
+  <h3>Median and spread</h3>
+  <div class="scroll"><table>
+    <thead><tr><th>Group</th><th>Manual median</th><th>v2 median</th><th>Manual SD</th><th>v2 SD</th></tr></thead>
+    <tbody><tr><td>Healthy older</td><td>18</td><td>19.0</td><td>3.07</td><td>5.06</td></tr>
+<tr><td>MCI</td><td>15.5</td><td>18.5</td><td>4.94</td><td>5.76</td></tr>
+<tr><td>Alzheimer’s disease</td><td>4</td><td>8.5</td><td>5.34</td><td>5.70</td></tr>
+</tbody>
+  </table></div>
+  <p class="caption">Healthy scores vary more in version 2 than in the manual scoring, so a close mean does not show that single tellings agree.</p>
+
+  <h2>How our two prompts differ from the judges’ procedure</h2>
+  <div class="scroll"><table>
+    <thead><tr><th></th><th>Toledo’s judges</th><th>Caught</th><th>Recognized (rec)</th></tr></thead>
+    <tbody>
+      <tr><td>Question</td><td>Which propositions does this sentence state?</td><td>Which units does this clause map to?</td><td>Is this unit given anywhere in the telling?</td></tr>
+      <tr><td>Starts from</td><td>The telling</td><td>The telling</td><td>The list of units</td></tr>
+      <tr><td>Cleaning</td><td>Ten types of text removed</td><td>None</td><td>None</td></tr>
+      <tr><td>Pieces of text</td><td>Sentences set by the judges</td><td>Clauses split at periods in the transcript, up to 30 per request</td><td>Whole telling, not split</td></tr>
+      <tr><td>Sentence quality</td><td>Only well-formed sentences marked (paper B)</td><td>Not considered</td><td>Not considered</td></tr>
+      <tr><td>Evidence</td><td>The marked sentence</td><td>The mapped clause</td><td>A quoted passage is requested for each unit</td></tr>
+      <tr><td>Unit counts if</td><td>Marked in a sentence</td><td>At least one clause maps to it</td><td>The model lists it as given</td></tr>
+      <tr><td>Correction</td><td>Agreement checked between judges, data adjusted</td><td>Reported raw and audited</td><td>None</td></tr>
+      <tr><td>Also gives</td><td>Empty sentences, modalizations</td><td>Unmapped clauses, and how many units one clause packs (fan-out)</td><td>Passages only</td></tr>
+    </tbody>
+  </table></div>
+  <p><strong>Caught</strong> asks for links between clauses and units, and gives no rule on how much a clause must state. In our audit, clauses that only name something in a picture were often linked to story events.</p>
+  <p><strong>Recognized</strong> looks for each unit across the whole telling, so badly formed or scattered speech can still count. Asking for a passage may make it stricter than caught, but we did not test that separately.</p>
+  <p><strong>The judges’ procedure</strong>, if the well-formed rule was applied, can leave out content that is understandable but badly expressed. Its Alzheimer’s mean would then reflect sentence form as well as story content. Part of what we called over-crediting could be this difference in definition.</p>
+  <details><summary>Caught, full prompt</summary><pre>You are an AI designed to map a human recall split into clauses and an original narrative split into segments, both provided in JSON format. Your task is to generate a JSON output that maps the clauses to the relevant segments. Clauses can be mapped to multiple segments, and the same segment can be mapped multiple times. If a recall clause can not be mapped to any narrative segment, return an empty list. Here is an example of the desired output format:
+
+Output example:
+```json
+{
+  "mappings": [
+    { "clause": 1, "segments": [1] },
+    { "clause": 2, "segments": [3, 7] },
+    { "clause": 3, "segments": [] },
+    { "clause": 4, "segments": [2, 4, 5, 7] }
+  ]
+}
+```
+
+[user message]
+Input JSON for Recall Clauses: {"clauses": ["1. ...", "2. ..."]}
+Input JSON for Narrative Segments: {"segments": ["1. ...", "2. ..."]}</pre></details>
+  <details><summary>Recognized, full prompt</summary><pre>This is the original text:
+
+{narrative}
+
+It can be broken down into the following independent pieces of information:
+
+{segmentation}
+
+Here is an alternative version of the original text where some of the above pieces
+of information may be missing:
+
+{recall}
+
+For each of the numbered information pieces of the list above, evaluate whether
+the information of each piece is given in the alternative version of the story,
+stating the number and showing the corresponding passage from the alternative story
+it is given in. After, write all the numbers of the pieces that are given in the
+alternative version of the story in a set of brackets at the end of the response.</pre><p class="caption">Cinderella has no source text, so the 28 units joined as sentences filled the {narrative} slot.</p></details>
+
+  <h2>Limits</h2>
+  <ul>
+    <li>The judges’ manual is not available to us, and the well-formed rule comes from paper B only.</li>
+    <li>Each prompt was run once. Only group statistics can be compared, not single tellings or units.</li>
+    <li>The prompts differ in several ways at once, so no single difference can be named as the cause.</li>
+    <li>This is picture-supported telling of a familiar tale, not a memory test or a diagnosis.</li>
+  </ul>
+  <p>The next step is to ask the authors for the manual and the score of each telling.</p>
+
+  <h2>Sources</h2>
+  <ul>
+    <li>A. Toledo et al., 2018. Analysis of macrolinguistic aspects of narratives from individuals with Alzheimer’s disease, mild cognitive impairment, and no cognitive impairment. <a href="https://doi.org/10.1016/j.dadm.2017.08.005">doi:10.1016/j.dadm.2017.08.005</a>. Text retrieved through PubMed.</li>
+    <li>B. <a href="https://www.scielo.br/j/lh/a/9WJDnJjG6J7m3kgQRFNtvMx/?lang=en">Detecting mild cognitive impairment in narratives in Brazilian Portuguese: first steps towards a fully automated system</a>, section 4.3 and Table 1.</li>
+    <li>Transcripts: <a href="https://github.com/nilc-nlp/DNLT-BP">DNLT-BP</a>.</li>
+  </ul>
+</div>
+</body>
+</html>
